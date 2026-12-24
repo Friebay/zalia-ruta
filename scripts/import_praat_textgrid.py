@@ -1,4 +1,5 @@
 import argparse
+import json
 import re
 from pathlib import Path
 
@@ -78,11 +79,36 @@ def parse_praat_textgrid(tg_path: Path, target_tier_name: str = "Etalonas"):
     return intervals
 
 
-def import_textgrid_to_reference(clip_id: str, target_tier: str = "Etalonas"):
+def mark_clip_timing_audited(clip_id: str, manifest_path: Path = Path("benchmark/manifest.json")) -> bool:
+    """Sets timing_audited=True for clip_id in benchmark/manifest.json. Returns True if updated."""
+    if not manifest_path.exists():
+        return False
+    data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    updated = False
+    for c in data.get("clips", []):
+        if c.get("id") == clip_id:
+            if c.get("timing_audited") is not True:
+                c["timing_audited"] = True
+                updated = True
+            break
+    if updated:
+        manifest_path.write_text(
+            json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+    return updated
+
+
+def import_textgrid_to_reference(
+    clip_id: str,
+    target_tier: str = "Etalonas",
+    mark_audited: bool = False,
+    bench_dir: Path = Path("benchmark"),
+    praat_dir: Path = Path("praat_samples"),
+):
     # Strip _adjusted if present to target the true base clip ID
     base_id = clip_id.replace("_adjusted", "")
 
-    praat_dir = Path("praat_samples")
     adj_path = praat_dir / f"{base_id}_adjusted.TextGrid"
     norm_path = praat_dir / f"{base_id}.TextGrid"
 
@@ -99,7 +125,7 @@ def import_textgrid_to_reference(clip_id: str, target_tier: str = "Etalonas"):
         for idx, (s, e, txt) in enumerate(intervals)
     ]
 
-    ref_path = Path("benchmark/references") / f"{base_id}.srt"
+    ref_path = bench_dir / "references" / f"{base_id}.srt"
     write_srt(cues, ref_path)
     print(f"[{base_id}] Imported {len(cues)} cues from {tg_path.name} -> {ref_path}")
 
@@ -111,17 +137,26 @@ def import_textgrid_to_reference(clip_id: str, target_tier: str = "Etalonas"):
             print(f"   - {err}")
     else:
         print(f"[{base_id}] SUCCESS: Validated reference strictly OK.")
+        if mark_audited:
+            if mark_clip_timing_audited(base_id, bench_dir / "manifest.json"):
+                print(f"[{base_id}] Updated benchmark/manifest.json: timing_audited = true")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Import edited Praat TextGrid into benchmark reference SRT.")
     parser.add_argument("--clip", default=None, help="Clip ID to import (e.g. karalius_10s_01)")
-    parser.add_argument("--all", action="store_true", default=False, help="Import all 5 adjusted 10s clips")
+    parser.add_argument("--all", action="store_true", default=False, help="Import all adjusted clips in praat_samples")
     parser.add_argument("--tier", default="Etalonas", help="Tier name to extract (default: Etalonas)")
+    parser.add_argument(
+        "--mark-audited",
+        action="store_true",
+        default=False,
+        help="Also set timing_audited=true in benchmark/manifest.json when validation passes.",
+    )
     args = parser.parse_args()
 
     if args.clip:
-        import_textgrid_to_reference(args.clip, target_tier=args.tier)
+        import_textgrid_to_reference(args.clip, target_tier=args.tier, mark_audited=args.mark_audited)
     else:
         # Default: auto-discover all adjusted files in praat_samples
         praat_dir = Path("praat_samples")
@@ -131,6 +166,6 @@ if __name__ == "__main__":
         for f in adj_files:
             cid = f.name.replace("_adjusted.TextGrid", "")
             try:
-                import_textgrid_to_reference(cid, target_tier=args.tier)
+                import_textgrid_to_reference(cid, target_tier=args.tier, mark_audited=args.mark_audited)
             except Exception as e:
                 print(f"[{cid}] Error: {e}")

@@ -130,10 +130,10 @@ Do **Phase 0 (Baseline Audit & Clean-Speech Guard)** first, then **Phase 1 (Prio
     4. Export balanced candidate batch (`~15–25` Bucket A/B + `~15–25` Bucket C) into `incoming_podcasts/review/` as paired `<clip_id>.wav`, `<clip_id>.mp4` (FFmpeg H.264/AAC for Subtitle Edit), and initial `<clip_id>.draft.srt` (generated via [`create_disagreement_draft`](src/zalia_ruta/bench/draft.py) so reviewer sees `paprika` vs `upelis` diffs inline!).
 
 ### Phase 2B: Human Review & Benchmark Promotion
-- [ ] **P2-2.1 — Human Subtitle Edit pass (transcript & profanity spelling verification):**
+- [x] **P2-2.1 — Human Subtitle Edit pass (transcript & profanity spelling verification):**
   - Human reviews `incoming_podcasts/review/*.draft.srt` in Subtitle Edit alongside `<clip_id>.mp4`:
     - Strip `#` disagreement tags, ensure 1 word per cue, mark noise/unintelligible spans with `#SKIP` / `???` per repo convention, verify clean vs profane spellings.
-- [ ] **P2-2.2 — Promote audited batch into `benchmark/`:**
+- [x] **P2-2.2 — Promote audited batch into `benchmark/`:**
   - Verify all incoming `.srt` files pass [`validate_reference_file`](src/zalia_ruta/bench/validate.py).
   - Copy WAVs to `benchmark/audio/`, validated SRTs to `benchmark/references/`, append entries to [`benchmark/manifest.json`](benchmark/manifest.json) with `"timing_audited": false` (until Praat-audited), `"category": "podcast_profanity"` / `"podcast_clean"` (or `"profanity"` / `"speech"` consistent with existing [`manifest.json`](benchmark/manifest.json) schema — check `analyze_errors.py` / `export_hf_dataset.py` before choosing category strings).
   - Clean/archive temporary `incoming_podcasts/` working artifacts cleanly before commit.
@@ -141,7 +141,7 @@ Do **Phase 0 (Baseline Audit & Clean-Speech Guard)** first, then **Phase 1 (Prio
   - Run `upelis` and all Priority 1 / baseline repo systems (locally or via updated Colab script) on the new `30–50` clips so all active columns in `benchmark/hyp/` cover `100%` of clips (`200–220` clips total).
 
 ### Phase 2C: Targeted Praat Timing Audits (15–25 Clips)
-- [ ] **P2-3.1 — Parameterize TextGrid export script:**
+- [x] **P2-3.1 — Parameterize TextGrid export script:**
   - Update [`scripts/export_praat_textgrid.py`](scripts/export_praat_textgrid.py) to accept `--clip` (or `--clips`) CLI arguments instead of hardcoded `"karalius_short_04"`.
 - [ ] **P2-3.2 — Export stratified `15–25` clip batch to `praat_samples/`:**
   - Select mix of:

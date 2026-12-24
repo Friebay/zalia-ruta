@@ -1276,6 +1276,262 @@
       "category": "profanity",
       "timing_audited": false,
       "notes": "Full clip; source: https://www.tiktok.com/@ragnaraslt/video/7681312161813024022 (53.2s, 11 profanity tokens)"
+    },
+    {
+      "id": "etasofija_01",
+      "file": "incoming_podcasts/review/etasofija_01.mp4",
+      "youtube_id": "968Q8sc34zw",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "EtaSofija - Vertinam zaidimus 3; bucket A; 1062.0s-1077.8s; source: https://www.youtube.com/watch?v=968Q8sc34zw; 15.8s, 2 profanity tokens"
+    },
+    {
+      "id": "etasofija_04",
+      "file": "incoming_podcasts/review/etasofija_04.mp4",
+      "youtube_id": "968Q8sc34zw",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "EtaSofija - Vertinam zaidimus 3; bucket A; 3028.8s-3050.4s; source: https://www.youtube.com/watch?v=968Q8sc34zw; 21.6s, 1 profanity tokens"
+    },
+    {
+      "id": "etasofija_05",
+      "file": "incoming_podcasts/review/etasofija_05.mp4",
+      "youtube_id": "968Q8sc34zw",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "EtaSofija - Vertinam zaidimus 3; bucket C; 7239.9s-7264.2s; source: https://www.youtube.com/watch?v=968Q8sc34zw; 24.3s, 0 profanity tokens"
+    },
+    {
+      "id": "etasofija_06",
+      "file": "incoming_podcasts/review/etasofija_06.mp4",
+      "youtube_id": "968Q8sc34zw",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "EtaSofija - Vertinam zaidimus 3; bucket C; 8344.2s-8369.4s; source: https://www.youtube.com/watch?v=968Q8sc34zw; 25.2s, 0 profanity tokens"
+    },
+    {
+      "id": "etasofija_08",
+      "file": "incoming_podcasts/review/etasofija_08.mp4",
+      "youtube_id": "968Q8sc34zw",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "EtaSofija - Vertinam zaidimus 3; bucket B; 10257.2s-10273.1s; source: https://www.youtube.com/watch?v=968Q8sc34zw; 15.9s, 3 profanity tokens"
+    },
+    {
+      "id": "etasofija_09",
+      "file": "incoming_podcasts/review/etasofija_09.mp4",
+      "youtube_id": "968Q8sc34zw",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "EtaSofija - Vertinam zaidimus 3; bucket C; 10807.9s-10834.4s; source: https://www.youtube.com/watch?v=968Q8sc34zw; 26.6s, 0 profanity tokens"
+    },
+    {
+      "id": "etasofija_10",
+      "file": "incoming_podcasts/review/etasofija_10.mp4",
+      "youtube_id": "968Q8sc34zw",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "EtaSofija - Vertinam zaidimus 3; bucket C; 11881.8s-11895.6s; source: https://www.youtube.com/watch?v=968Q8sc34zw; 13.9s, 0 profanity tokens"
+    },
+    {
+      "id": "matulis_gtav_01",
+      "file": "incoming_podcasts/review/matulis_gtav_01.mp4",
+      "youtube_id": "xl5D8R3p7LU",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "MATULIS ZAIDZIA - GTA V PLATINA DONE; bucket B; 2170.2s-2196.0s; source: https://www.youtube.com/watch?v=xl5D8R3p7LU; 25.8s, 1 profanity tokens"
+    },
+    {
+      "id": "matulis_gtav_02",
+      "file": "incoming_podcasts/review/matulis_gtav_02.mp4",
+      "youtube_id": "xl5D8R3p7LU",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "MATULIS ZAIDZIA - GTA V PLATINA DONE; bucket A; 5112.4s-5138.7s; source: https://www.youtube.com/watch?v=xl5D8R3p7LU; 26.3s, 5 profanity tokens"
+    },
+    {
+      "id": "matulis_gtav_03",
+      "file": "incoming_podcasts/review/matulis_gtav_03.mp4",
+      "youtube_id": "xl5D8R3p7LU",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "MATULIS ZAIDZIA - GTA V PLATINA DONE; bucket A; 5341.6s-5366.2s; source: https://www.youtube.com/watch?v=xl5D8R3p7LU; 24.6s, 5 profanity tokens"
+    },
+    {
+      "id": "matulis_gtav_04",
+      "file": "incoming_podcasts/review/matulis_gtav_04.mp4",
+      "youtube_id": "xl5D8R3p7LU",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "MATULIS ZAIDZIA - GTA V PLATINA DONE; bucket C; 9927.9s-9943.4s; source: https://www.youtube.com/watch?v=xl5D8R3p7LU; 15.6s, 0 profanity tokens"
+    },
+    {
+      "id": "matulis_gtav_05",
+      "file": "incoming_podcasts/review/matulis_gtav_05.mp4",
+      "youtube_id": "xl5D8R3p7LU",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "MATULIS ZAIDZIA - GTA V PLATINA DONE; bucket C; 11407.6s-11443.1s; source: https://www.youtube.com/watch?v=xl5D8R3p7LU; 35.5s, 0 profanity tokens"
+    },
+    {
+      "id": "osrs_twitch_01",
+      "file": "incoming_podcasts/review/osrs_twitch_01.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "taupau and osrs bondo (Twitch VOD 2918578451); bucket A; 919.6s-948.6s; source: https://www.twitch.tv/videos/2918578451; 29.0s, 1 profanity tokens"
+    },
+    {
+      "id": "osrs_twitch_02",
+      "file": "incoming_podcasts/review/osrs_twitch_02.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "taupau and osrs bondo (Twitch VOD 2918578451); bucket C; 1901.3s-1940.5s; source: https://www.twitch.tv/videos/2918578451; 39.2s, 0 profanity tokens"
+    },
+    {
+      "id": "osrs_twitch_03",
+      "file": "incoming_podcasts/review/osrs_twitch_03.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "taupau and osrs bondo (Twitch VOD 2918578451); bucket A; 2468.4s-2492.4s; source: https://www.twitch.tv/videos/2918578451; 24.0s, 1 profanity tokens"
+    },
+    {
+      "id": "osrs_twitch_05",
+      "file": "incoming_podcasts/review/osrs_twitch_05.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "taupau and osrs bondo (Twitch VOD 2918578451); bucket C; 3792.5s-3828.1s; source: https://www.twitch.tv/videos/2918578451; 35.6s, 0 profanity tokens"
+    },
+    {
+      "id": "osrs_twitch_06",
+      "file": "incoming_podcasts/review/osrs_twitch_06.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "taupau and osrs bondo (Twitch VOD 2918578451); bucket C; 3857.7s-3885.1s; source: https://www.twitch.tv/videos/2918578451; 27.4s, 0 profanity tokens"
+    },
+    {
+      "id": "osrs_twitch_07",
+      "file": "incoming_podcasts/review/osrs_twitch_07.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "taupau and osrs bondo (Twitch VOD 2918578451); bucket C; 4604.8s-4639.6s; source: https://www.twitch.tv/videos/2918578451; 34.9s, 0 profanity tokens"
+    },
+    {
+      "id": "osrs_twitch_09",
+      "file": "incoming_podcasts/review/osrs_twitch_09.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "taupau and osrs bondo (Twitch VOD 2918578451); bucket A; 4843.7s-4880.2s; source: https://www.twitch.tv/videos/2918578451; 36.5s, 2 profanity tokens"
+    },
+    {
+      "id": "osrs_twitch_10",
+      "file": "incoming_podcasts/review/osrs_twitch_10.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "taupau and osrs bondo (Twitch VOD 2918578451); bucket A; 6614.5s-6631.1s; source: https://www.twitch.tv/videos/2918578451; 16.6s, 1 profanity tokens"
+    },
+    {
+      "id": "pvs_stonkus_01",
+      "file": "incoming_podcasts/review/pvs_stonkus_01.mp4",
+      "youtube_id": "26i_yTd7hBY",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "PVS Roast of Mantas Stonkus; bucket C; 497.8s-528.3s; source: https://www.youtube.com/watch?v=26i_yTd7hBY; 30.5s, 0 profanity tokens"
+    },
+    {
+      "id": "pvs_stonkus_02",
+      "file": "incoming_podcasts/review/pvs_stonkus_02.mp4",
+      "youtube_id": "26i_yTd7hBY",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "PVS Roast of Mantas Stonkus; bucket C; 5104.6s-5134.3s; source: https://www.youtube.com/watch?v=26i_yTd7hBY; 29.6s, 0 profanity tokens"
+    },
+    {
+      "id": "pvs_stonkus_03",
+      "file": "incoming_podcasts/review/pvs_stonkus_03.mp4",
+      "youtube_id": "26i_yTd7hBY",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "PVS Roast of Mantas Stonkus; bucket A; 5523.8s-5552.5s; source: https://www.youtube.com/watch?v=26i_yTd7hBY; 28.7s, 3 profanity tokens"
+    },
+    {
+      "id": "pvs_stonkus_04",
+      "file": "incoming_podcasts/review/pvs_stonkus_04.mp4",
+      "youtube_id": "26i_yTd7hBY",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "PVS Roast of Mantas Stonkus; bucket C; 9880.5s-9915.4s; source: https://www.youtube.com/watch?v=26i_yTd7hBY; 34.9s, 0 profanity tokens"
+    },
+    {
+      "id": "pvs_stonkus_05",
+      "file": "incoming_podcasts/review/pvs_stonkus_05.mp4",
+      "youtube_id": "26i_yTd7hBY",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "PVS Roast of Mantas Stonkus; bucket B; 10107.8s-10144.2s; source: https://www.youtube.com/watch?v=26i_yTd7hBY; 36.4s, 4 profanity tokens"
+    },
+    {
+      "id": "pvs_stonkus_06",
+      "file": "incoming_podcasts/review/pvs_stonkus_06.mp4",
+      "youtube_id": "26i_yTd7hBY",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "PVS Roast of Mantas Stonkus; bucket A; 10434.9s-10472.8s; source: https://www.youtube.com/watch?v=26i_yTd7hBY; 37.9s, 5 profanity tokens"
+    },
+    {
+      "id": "pvs_stonkus_07",
+      "file": "incoming_podcasts/review/pvs_stonkus_07.mp4",
+      "youtube_id": "26i_yTd7hBY",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "PVS Roast of Mantas Stonkus; bucket C; 10520.0s-10548.6s; source: https://www.youtube.com/watch?v=26i_yTd7hBY; 28.6s, 0 profanity tokens"
+    },
+    {
+      "id": "pvs_stonkus_08",
+      "file": "incoming_podcasts/review/pvs_stonkus_08.mp4",
+      "youtube_id": "26i_yTd7hBY",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "PVS Roast of Mantas Stonkus; bucket A; 10684.2s-10725.1s; source: https://www.youtube.com/watch?v=26i_yTd7hBY; 40.9s, 7 profanity tokens"
+    },
+    {
+      "id": "vitaziba_01",
+      "file": "incoming_podcasts/review/vitaziba_01.mp4",
+      "youtube_id": "Wj76geqgd-M",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "VITA ZIBA STAND-UP : PIKTA TETA (2025); bucket B; 273.4s-301.1s; source: https://www.youtube.com/watch?v=Wj76geqgd-M; 27.8s, 3 profanity tokens"
+    },
+    {
+      "id": "vitaziba_02",
+      "file": "incoming_podcasts/review/vitaziba_02.mp4",
+      "youtube_id": "Wj76geqgd-M",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "VITA ZIBA STAND-UP : PIKTA TETA (2025); bucket C; 403.6s-424.8s; source: https://www.youtube.com/watch?v=Wj76geqgd-M; 21.2s, 0 profanity tokens"
+    },
+    {
+      "id": "vitaziba_03",
+      "file": "incoming_podcasts/review/vitaziba_03.mp4",
+      "youtube_id": "Wj76geqgd-M",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "VITA ZIBA STAND-UP : PIKTA TETA (2025); bucket A; 669.0s-691.2s; source: https://www.youtube.com/watch?v=Wj76geqgd-M; 22.1s, 2 profanity tokens"
+    },
+    {
+      "id": "vitaziba_05",
+      "file": "incoming_podcasts/review/vitaziba_05.mp4",
+      "youtube_id": "Wj76geqgd-M",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "VITA ZIBA STAND-UP : PIKTA TETA (2025); bucket C; 1059.4s-1091.9s; source: https://www.youtube.com/watch?v=Wj76geqgd-M; 32.6s, 0 profanity tokens"
+    },
+    {
+      "id": "vitaziba_07",
+      "file": "incoming_podcasts/review/vitaziba_07.mp4",
+      "youtube_id": "Wj76geqgd-M",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "VITA ZIBA STAND-UP : PIKTA TETA (2025); bucket A; 1923.3s-1955.6s; source: https://www.youtube.com/watch?v=Wj76geqgd-M; 32.2s, 4 profanity tokens"
     }
   ]
 }

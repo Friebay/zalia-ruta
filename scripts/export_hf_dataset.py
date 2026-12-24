@@ -183,8 +183,8 @@ Atrinktas ir patikrintas vertinimo duomenų rinkinys, kurį sudaro **{total_clip
   - `verbatim_transcript`: Tikslus sakytinis tekstas su autentiška fonetika ir šnekamosios kalbos ypatumais.
   - `normalized_transcript`: Standartizuota skolinių rašyba (*blet*, *nachui*, *pyzda*, *chuj*), išvengiant dirbtinai išpūsto WER rodiklio dėl rašybos variantų.
 - **Laiko žymų lygiavimas (Forced Alignment):**
-  - **25 įrašai** turi žmogaus patikrintas ir „Praat“ akustiniu lygiu suderintas žodžių lygio laiko žymas (`words` masyvas, `alignment_tier = "human_praat_audited"`).
-  - Likę **145 įrašai** turi `words = null` (`alignment_tier = "none"`), užtikrinant, kad automatinis mašininis lygiavimas (MMS) nebūtų painiojamas su žmogaus patikrintu etalonu.
+  - **{praat_clips} įrašai** turi žmogaus patikrintas ir „Praat“ akustiniu lygiu suderintas žodžių lygio laiko žymas (`words` masyvas, `alignment_tier = "human_praat_audited"`).
+  - Likę **{unaudited_clips} įrašai** turi `words = null` (`alignment_tier = "none"`), užtikrinant, kad automatinis mašininis lygiavimas (MMS) nebūtų painiojamas su žmogaus patikrintu etalonu.
 
 ---
 
@@ -308,8 +308,8 @@ def load_and_validate_records() -> List[Dict[str, Any]]:
         info = sf.info(str(wav_path))
         duration = round(info.duration, 3)
 
-        cues = parse_srt(srt_path.read_text(encoding="utf-8"))
-        is_praat_audited = cid in PRAAT_AUDITED_CLIPS
+        cues = parse_srt(srt_path.read_text(encoding="utf-8-sig"))
+        is_praat_audited = (cid in PRAAT_AUDITED_CLIPS) or (c.get("timing_audited") is True)
 
         spoken_tokens = []
         words_list = []
@@ -453,7 +453,14 @@ def export_dataset(
 
     # Write README.md (Dataset Card)
     readme_file = output_dir / "README.md"
-    readme_text = DATASET_CARD_TEMPLATE.replace("{total_clips}", str(len(records))).strip() + "\n"
+    readme_text = (
+        DATASET_CARD_TEMPLATE
+        .replace("{total_clips}", str(len(records)))
+        .replace("{praat_clips}", str(praat_count))
+        .replace("{unaudited_clips}", str(len(records) - praat_count))
+        .strip()
+        + "\n"
+    )
     readme_file.write_text(readme_text, encoding="utf-8")
     click.echo(f"Saved dataset card: {readme_file}")
 
