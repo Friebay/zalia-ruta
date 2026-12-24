@@ -105,3 +105,112 @@ def test_compute_profanity_metrics(tmp_path):
     assert pm.f1_pct == 50.0
 
 
+def test_score_and_profanity_postprocess_replay(tmp_path):
+    from unittest.mock import MagicMock
+    from zalia_ruta.bench.score import compute_profanity_metrics_for_system
+    from zalia_ruta.bench.srt_io import write_srt
+
+    ref_cues = [
+        Cue(index=1, start=1.0, end=1.4, text="kurva"),
+        Cue(index=2, start=1.5, end=1.9, text="nachui"),
+    ]
+    hyp_words = [
+        WordTimestamp(word="kur", start=1.0, end=1.18),
+        WordTimestamp(word="va", start=1.21, end=1.4),
+        WordTimestamp(word="na", start=1.5, end=1.65),
+        WordTimestamp(word="chui", start=1.68, end=1.9),
+    ]
+
+    # Without postprocess: split words cause 200% WER (2 subs + 2 ins over 2 ref words) / 0 caught
+    res_raw = score_system("test_sys", "c2", ref_cues, hyp_words, postprocess=False)
+    assert res_raw.wer == 200.0
+    assert res_raw.hyp_words_count == 4
+
+    # With postprocess replay: merged words achieve 0% WER
+    res_pp = score_system("test_sys", "c2", ref_cues, hyp_words, postprocess=True)
+    assert res_pp.wer == 0.0
+    assert res_pp.hyp_words_count == 2
+
+    refs_dir = tmp_path / "references"
+    refs_dir.mkdir(parents=True)
+    write_srt(ref_cues, refs_dir / "c2.srt")
+
+    mock_runner = MagicMock()
+    mock_runner.load_cached.return_value = hyp_words
+
+    pm_raw = compute_profanity_metrics_for_system([{"id": "c2"}], tmp_path, mock_runner, "test_sys", postprocess=False)
+    assert pm_raw.caught == 0
+    assert pm_raw.missed == 2
+
+    pm_pp = compute_profanity_metrics_for_system([{"id": "c2"}], tmp_path, mock_runner, "test_sys", postprocess=True)
+    assert pm_pp.caught == 2
+    assert pm_pp.missed == 0
+    assert pm_pp.false_alarms == 0
+    assert pm_pp.f1_pct == 100.0
+
+
+def test_slang_and_particle_equivalences():
+    from zalia_ruta.bench.score import normalize_word
+
+    assert normalize_word("blėt") == normalize_word("ble") == normalize_word("blet") == "blet"
+    assert normalize_word("vat") == normalize_word("va") == "va"
+
+    ref_cues = [
+        Cue(index=1, start=1.0, end=1.4, text="vat"),
+        Cue(index=2, start=1.5, end=1.9, text="blėt"),
+    ]
+    hyp_words = [
+        WordTimestamp(word="va", start=1.0, end=1.4),
+        WordTimestamp(word="ble", start=1.5, end=1.9),
+    ]
+    res = score_system("test_sys", "c_equiv", ref_cues, hyp_words)
+    assert res.wer == 0.0
+    assert res.cer == 0.0
+
+
+def test_vocal_fillers_and_contextual_letter_a():
+    # Multi-vowel/nasal vocal fillers + standalone hesitation "a" are ignored when
+    # the reference has no contextual letter "A".
+    ref_hesitation = [
+        Cue(index=1, start=0.2, end=0.6, text="a"),
+        Cue(index=2, start=0.7, end=1.1, text="blemba"),
+        Cue(index=3, start=1.2, end=1.5, text="aaa"),
+        Cue(index=4, start=1.6, end=2.0, text="a"),
+        Cue(index=5, start=2.1, end=2.5, text="va"),
+    ]
+    hyp_omits_fillers = [
+        WordTimestamp(word="blemba", start=0.7, end=1.1),
+        WordTimestamp(word="va", start=2.1, end=2.5),
+    ]
+    hyp_includes_fillers = [
+        WordTimestamp(word="a", start=0.2, end=0.6),
+        WordTimestamp(word="blemba", start=0.7, end=1.1),
+        WordTimestamp(word="ėė", start=1.2, end=1.5),
+        WordTimestamp(word="hmm", start=1.6, end=2.0),
+        WordTimestamp(word="va", start=2.1, end=2.5),
+    ]
+    res_omit = score_system("test_sys", "c_hes_omit", ref_hesitation, hyp_omits_fillers)
+    res_incl = score_system("test_sys", "c_hes_incl", ref_hesitation, hyp_includes_fillers)
+    assert res_omit.ref_words_count == 2
+    assert res_omit.wer == 0.0
+    assert res_incl.wer == 0.0
+
+    # Contextual letter "A" (e.g. "vitaminas A") is preserved and required.
+    ref_letter_a = [
+        Cue(index=1, start=1.0, end=1.6, text="vitaminas"),
+        Cue(index=2, start=1.7, end=2.0, text="a"),
+    ]
+    hyp_with_a = [
+        WordTimestamp(word="vitaminas", start=1.0, end=1.6),
+        WordTimestamp(word="A", start=1.7, end=2.0),
+    ]
+    hyp_missing_a = [
+        WordTimestamp(word="vitaminas", start=1.0, end=1.6),
+    ]
+    res_with_a = score_system("test_sys", "c_vita_ok", ref_letter_a, hyp_with_a)
+    res_missing_a = score_system("test_sys", "c_vita_miss", ref_letter_a, hyp_missing_a)
+    assert res_with_a.ref_words_count == 2
+    assert res_with_a.wer == 0.0
+    assert res_missing_a.wer == 50.0
+
+

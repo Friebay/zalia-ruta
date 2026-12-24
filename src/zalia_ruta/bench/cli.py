@@ -226,7 +226,8 @@ def validate(clip: Optional[str]):
 @click.option("--model", default=None, help="Score only a specific model prefix (e.g. whisper_small_lt, paprika).")
 @click.option("--clip", default=None, help="Score only a specific clip ID.")
 @click.option("--all-systems", is_flag=True, default=False, help="Include legacy/experimental baselines (paprika_raw, youtube_auto).")
-def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_systems: bool):
+@click.option("--postprocess/--no-postprocess", default=True, show_default=True, help="Apply deterministic token post-processing over cached hypotheses.")
+def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_systems: bool, postprocess: bool):
     """Score systems against validated references and generate reports/results.md."""
     manifest = load_manifest()
     runner = BenchmarkRunner(BENCH_DIR)
@@ -284,7 +285,14 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
                 continue
 
             has_end = (sys_id != "youtube_auto")
-            res = score_system(sys_id, cid, ref_cues, hyp_words, has_end_times=has_end)
+            res = score_system(
+                sys_id,
+                cid,
+                ref_cues,
+                hyp_words,
+                has_end_times=has_end,
+                postprocess=postprocess,
+            )
             results.append(res)
 
     if not results:
@@ -353,7 +361,11 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
     prof_results = {}
     for sys_id in systems:
         prof_results[sys_id] = compute_profanity_metrics_for_system(
-            manifest.get("clips", []), BENCH_DIR, runner, sys_id
+            manifest.get("clips", []),
+            BENCH_DIR,
+            runner,
+            sys_id,
+            postprocess=postprocess,
         )
 
     click.echo("\n==================== Profanity Censorship Leaderboard (Swear Word Catch Rate) ====================")

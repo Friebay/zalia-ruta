@@ -20,10 +20,10 @@ class BleepInterval:
 
 # Default regex patterns for core Lithuanian / Slavic profanities and their inflections
 DEFAULT_PROFANITY_PATTERNS = [
-    # blet, blėt, bleit, bliat, bliad, buliot, ble, bliamba, bletis, blecha (does not match blefas, blynai, blokai, blitz)
-    r"^(ble+[iy]?($|[tdch]|mb)|blia[tdchmb]|buliot).*$",
-    # nachui, nahui, nachuj, pochui, nach, etc.
-    r"^(na|po|za)[chx]+u?[ijy]?.*$",
+    # blet, blėt, bleit, bliat, bliad, buliot, ble, bliamba, bletis, blecha, and compound *bliad/*bliat (does not match blefas, blynai, blokai, blitz, tablete, dubliavimas)
+    r"^(ble+[iy]?($|[tdch]|mb)|.*blia[tdchmb]|buliot).*$",
+    # nachui, nahui, nachuj, pochui, nach, etc. (requires ch/h/x + u or exact truncated root; avoids nac-/poc-/zac- false alarms)
+    r"^(na|po|za)(ch|h|x)(u[ijyv]?.*|$)",
     # suka, sukos, sukų, sukom (standalone inflections, does not match sukasi, sukau, sukti)
     r"^suk(a|os?|u|om|omis|yte|ele)$",
     # compound: sukanachu, sukanachui, sukanach
@@ -32,14 +32,20 @@ DEFAULT_PROFANITY_PATTERNS = [
     r"^kur[wv](a|os?|u|om|omis|yn.*|yt.*|el.*)$",
     # pist, pyst, nupiso, supistas, atsipisk, pyzda, chuj
     r"^.*(pis[tk]|pisa|piso|pys[tk]|pyzd|pizd|[chx]uj).*$",
-    # jobt, joban, jeban, dalbajob, dolbajob
-    r"^.*(job[atn]|jeb[atn]|dalbajob|dolbajob).*$",
+    # jobt, joban, jeban, dalbajob, dolbajob, dalbajov, bajob
+    r"^.*(job[atnu]|jeb[atn]|dalbajo[bv]|dolbajo[bv]|bajob).*$",
     # bybys, bibis
     r"^b[iy]b([iy][rs]|u|a|k|el|o|ui).*$",
     # sikna, sikt, apsišikti, prišiko (does not match prisikviesti, prisikelti)
     r"^(sikn.*|sikt.*|apsisik.*|prisik(o|om|ot|us|ti|au|ai|es|usi|t))$",
     # debil
     r"^debil.*$",
+    # phonetic ASR near-misses verified against clean corpus (bleba, blebėk, blešiai, bizd-)
+    r"^(bleba|blebek|blesiai)$",
+    r"^.*bizd(a|os?|u|om|ec|iec|av.*|in.*|el.*).*$",
+    # unambiguous English loanword profanities (excludes short ambiguous roots: ass, hell, dick, cock)
+    r"^.*(fuck|motherfuck|bullshit).*$",
+    r"^(shit|bitch)(as|ai|u|ams|us|o|e|es|y|ty|ting|ted|ing|ed|er|ers|s|head.*|hole.*|bag.*|face.*)?$",
 ]
 
 

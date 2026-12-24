@@ -11,13 +11,14 @@ def test_clean_token():
 def test_profanity_matches():
     detector = ProfanityDetector()
 
-    # Blet variations
+    # Blet variations & unambiguous compound prefixes
     assert detector.is_profanity("blet")
     assert detector.is_profanity("blėt")
     assert detector.is_profanity("bleit")
     assert detector.is_profanity("buliot")
     assert detector.is_profanity("bliat")
     assert detector.is_profanity("bliad")
+    assert detector.is_profanity("brutalubliad")
     assert detector.is_profanity("ble")
     assert detector.is_profanity("bleee")
     assert detector.is_profanity("bliacha")
@@ -30,7 +31,9 @@ def test_profanity_matches():
     assert detector.is_profanity("nahui")
     assert detector.is_profanity("nachui")
     assert detector.is_profanity("nachuj")
+    assert detector.is_profanity("nach")
     assert detector.is_profanity("pochui")
+    assert detector.is_profanity("pochų")
 
     # Suka variations
     assert detector.is_profanity("suka")
@@ -45,15 +48,33 @@ def test_profanity_matches():
     assert detector.is_profanity("kurvų")
     assert detector.is_profanity("kurvynas")
 
-    # Additional Slavic/Lithuanian roots
+    # Additional Slavic/Lithuanian roots & lenited/inflected variants
     assert detector.is_profanity("supistas")
     assert detector.is_profanity("atsipisk")
     assert detector.is_profanity("pyzda")
+    assert detector.is_profanity("bizda")
+    assert detector.is_profanity("dalbajobas")
+    assert detector.is_profanity("dalbajovams")
+    assert detector.is_profanity("dolbajovų")
+    assert detector.is_profanity("bajobų")
+    assert detector.is_profanity("bleba")
+    assert detector.is_profanity("blebėk")
+    assert detector.is_profanity("blešiai")
     assert detector.is_profanity("šikna")
     assert detector.is_profanity("šiknos")
     assert detector.is_profanity("šikną")
     assert detector.is_profanity("apsišiko")
     assert detector.is_profanity("prišiko")
+
+    # English loanword profanities
+    assert detector.is_profanity("fuck")
+    assert detector.is_profanity("fucking")
+    assert detector.is_profanity("motherfucker")
+    assert detector.is_profanity("shit")
+    assert detector.is_profanity("shitty")
+    assert detector.is_profanity("bullshit")
+    assert detector.is_profanity("bitch")
+    assert detector.is_profanity("bitches")
 
     # Clean non-profane words should NOT match (no false positives)
     assert not detector.is_profanity("labas")
@@ -62,6 +83,7 @@ def test_profanity_matches():
     assert not detector.is_profanity("sauka")
     assert not detector.is_profanity("kursa")
     assert not detector.is_profanity("blefas")
+    assert not detector.is_profanity("blevyzga")
     assert not detector.is_profanity("sukasi")
     assert not detector.is_profanity("sukau")
     assert not detector.is_profanity("sukti")
@@ -73,6 +95,36 @@ def test_profanity_matches():
     assert not detector.is_profanity("prisikviestum")
     assert not detector.is_profanity("prisikelti")
     assert not detector.is_profanity("nusikaltimas")
+
+    # False-positive traps from Phase 0 / Phase 1 audits
+    assert not detector.is_profanity("nacionalinis")
+    assert not detector.is_profanity("nacistas")
+    assert not detector.is_profanity("nachat")
+    assert not detector.is_profanity("pochod")
+    assert not detector.is_profanity("zachod")
+    assert not detector.is_profanity("pocentras")
+    assert not detector.is_profanity("urvas")
+    assert not detector.is_profanity("urvos")
+    assert not detector.is_profanity("tablete")
+    assert not detector.is_profanity("tabletė")
+    assert not detector.is_profanity("koplet")
+    assert not detector.is_profanity("dubliavimas")
+    assert not detector.is_profanity("publik")
+    assert not detector.is_profanity("šablon")
+    assert not detector.is_profanity("šablonas")
+    assert not detector.is_profanity("problema")
+    assert not detector.is_profanity("ple")
+    assert not detector.is_profanity("plėt")
+    assert not detector.is_profanity("lemba")
+    assert not detector.is_profanity("naku")
+    assert not detector.is_profanity("šitas")
+    assert not detector.is_profanity("hello")
+    assert not detector.is_profanity("class")
+    assert not detector.is_profanity("diktantas")
+    assert not detector.is_profanity("ass")
+    assert not detector.is_profanity("hell")
+    assert not detector.is_profanity("dick")
+    assert not detector.is_profanity("cock")
 
 
 def test_find_intervals_and_merging():

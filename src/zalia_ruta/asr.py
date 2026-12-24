@@ -444,7 +444,9 @@ class LithuanianASR:
                 time_offset=time_offset,
             )
 
-        return words
+        from zalia_ruta.postprocess import postprocess_words
+
+        return postprocess_words(words)
 
     def transcribe_chunks(
         self,
@@ -482,7 +484,9 @@ class LithuanianASR:
                     torch.cuda.empty_cache()
                 pbar.update(1)
 
-        return all_words
+        from zalia_ruta.postprocess import postprocess_words
+
+        return postprocess_words(all_words)
 
 
 def acoustic_refine_words(

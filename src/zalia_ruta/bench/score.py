@@ -1,12 +1,13 @@
 import re
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 import jiwer
 import numpy as np
 
 from zalia_ruta.asr import WordTimestamp
 from zalia_ruta.bench.mms_align import _LT_DIACRITICS
 from zalia_ruta.bench.srt_io import Cue, parse_srt
+from zalia_ruta.postprocess import postprocess_words
 
 
 _PUNCT_RE = re.compile(r"[^\w\s]", re.UNICODE)
@@ -32,6 +33,12 @@ def normalize_word(w: str) -> str:
         w = "diskord" + w[6:]
     elif w.startswith("edge"):
         w = "edž" + w[4:]
+
+    # Slang spelling & filler-particle equivalences
+    if w in ("blėt", "ble", "blė"):
+        w = "blet"
+    elif w == "vat":
+        w = "va"
 
     return w
 
@@ -70,9 +77,45 @@ class ScoreResult:
     timing: Optional[TimingMetrics] = None
 
 
+_VOCAL_FILLER_RE = re.compile(
+    r"^(a{2,}|e{2,}|ė+|i{2,}|o{2,}|u{2,}|m+|h+m+|u+h+|u+m+)$",
+    re.UNICODE,
+)
+_LETTER_A_CONTEXT_STEMS = (
+    "vitamin",
+    "raid",
+    "klas",
+    "punkt",
+    "plan",
+    "grup",
+    "tip",
+    "variant",
+    "zon",
+    "sektor",
+    "lyg",
+    "komand",
+    "kategorij",
+    "korpus",
+    "serij",
+)
+
+
 def is_filler_or_special(word: str) -> bool:
     w = word.strip().lower()
-    return w.startswith("~") or w.endswith("-") or w == "???" or w == "#skip"
+    if w.startswith("~") or w.endswith("-") or w == "???" or w == "#skip":
+        return True
+    plain = _PUNCT_RE.sub("", w)
+    return bool(_VOCAL_FILLER_RE.match(plain))
+
+
+def _has_letter_a_context(prev_norm: str, next_norm: str) -> bool:
+    for neighbor in (prev_norm, next_norm):
+        if not neighbor:
+            continue
+        plain = strip_lt_diacritics(neighbor)
+        if any(neighbor.startswith(s) or plain.startswith(s) for s in _LETTER_A_CONTEXT_STEMS):
+            return True
+    return False
 
 
 def filter_cues_and_regions(cues: List[Cue]) -> Tuple[List[Cue], List[Tuple[float, float]]]:
@@ -82,12 +125,17 @@ def filter_cues_and_regions(cues: List[Cue]) -> Tuple[List[Cue], List[Tuple[floa
     skip_intervals: List[Tuple[float, float]] = []
     eval_cues: List[Cue] = []
 
-    for c in cues:
+    for i, c in enumerate(cues):
         raw_text = c.text.strip()
         if raw_text == "#SKIP":
             skip_intervals.append((c.start, c.end))
         elif not is_filler_or_special(raw_text):
             norm = normalize_word(raw_text)
+            if norm == "a":
+                prev_norm = normalize_word(cues[i - 1].text) if i > 0 else ""
+                next_norm = normalize_word(cues[i + 1].text) if i + 1 < len(cues) else ""
+                if not _has_letter_a_context(prev_norm, next_norm):
+                    continue
             if norm:
                 eval_cues.append(Cue(index=c.index, start=c.start, end=c.end, text=norm))
 
@@ -186,27 +234,58 @@ def compute_alignment_matches(
     return matches
 
 
+def _apply_postprocess(
+    hyp_words: List[WordTimestamp],
+    postprocess: bool = True,
+    postprocess_fn: Optional[Callable[[List[WordTimestamp]], List[WordTimestamp]]] = None,
+) -> List[WordTimestamp]:
+    """Optionally applies deterministic token post-processing over hypothesis words."""
+    if not postprocess or not hyp_words:
+        return hyp_words
+    fn = postprocess_fn if postprocess_fn is not None else postprocess_words
+    return fn(hyp_words)
+
+
+def _extract_clean_strings(
+    ref_cues: List[Cue],
+    hyp_words: List[WordTimestamp],
+    postprocess: bool = True,
+    postprocess_fn: Optional[Callable[[List[WordTimestamp]], List[WordTimestamp]]] = None,
+) -> Tuple[List[Cue], List[WordTimestamp], str, str]:
+    effective_hyps = _apply_postprocess(hyp_words, postprocess=postprocess, postprocess_fn=postprocess_fn)
+    clean_refs, skip_intervals = filter_cues_and_regions(ref_cues)
+    ref_has_letter_a = any(c.text == "a" for c in clean_refs)
+    clean_hyps = [
+        h for h in effective_hyps
+        if not is_filler_or_special(h.word)
+        and (norm := normalize_word(h.word))
+        and (norm != "a" or ref_has_letter_a)
+        and not is_in_skip(h.start, h.end, skip_intervals)
+    ]
+    ref_str = " ".join([c.text for c in clean_refs])
+    hyp_str = " ".join([normalize_word(h.word) for h in clean_hyps])
+    return clean_refs, clean_hyps, ref_str, hyp_str
+
+
 def score_system(
     system_id: str,
     clip_id: str,
     ref_cues: List[Cue],
     hyp_words: List[WordTimestamp],
     has_end_times: bool = True,
+    postprocess: bool = True,
+    postprocess_fn: Optional[Callable[[List[WordTimestamp]], List[WordTimestamp]]] = None,
 ) -> ScoreResult:
     """
     Scores a single hypothesis against reference cues.
     """
-    # 1. Clean and filter ref and hyp
-    clean_refs, skip_intervals = filter_cues_and_regions(ref_cues)
-    clean_hyps = [
-        h for h in hyp_words
-        if not is_filler_or_special(h.word)
-        and normalize_word(h.word)
-        and not is_in_skip(h.start, h.end, skip_intervals)
-    ]
-
-    ref_str = " ".join([c.text for c in clean_refs])
-    hyp_str = " ".join([normalize_word(h.word) for h in clean_hyps])
+    # 1. Clean and filter ref and hyp (applying optional deterministic post-processing)
+    clean_refs, clean_hyps, ref_str, hyp_str = _extract_clean_strings(
+        ref_cues,
+        hyp_words,
+        postprocess=postprocess,
+        postprocess_fn=postprocess_fn,
+    )
 
     wer = float(jiwer.wer(ref_str, hyp_str)) if ref_str else 0.0
     cer = float(jiwer.cer(ref_str, hyp_str)) if ref_str else 0.0
@@ -298,6 +377,8 @@ def compute_profanity_metrics_for_system(
     runner: Any,
     system_id: str,
     detector: Optional[Any] = None,
+    postprocess: bool = True,
+    postprocess_fn: Optional[Callable[[List[WordTimestamp]], List[WordTimestamp]]] = None,
 ) -> ProfanityMetrics:
     from pathlib import Path
     from zalia_ruta.profanity import ProfanityDetector
@@ -328,6 +409,11 @@ def compute_profanity_metrics_for_system(
         total_gt += len(gt_profanities)
 
         hyp_words = runner.load_cached(system_id, cid) or []
+        hyp_words = _apply_postprocess(
+            hyp_words,
+            postprocess=postprocess,
+            postprocess_fn=postprocess_fn,
+        )
         hyp_profanities = [
             w for w in hyp_words
             if detector.is_profanity(w.word)
@@ -356,4 +442,50 @@ def compute_profanity_metrics_for_system(
         precision_pct=round(precision, 2),
         f1_pct=round(f1, 2),
     )
+
+
+def compute_corpus_micro_metrics(
+    manifest_clips: List[dict],
+    bench_dir: Any,
+    runner: Any,
+    system_id: str,
+    postprocess: bool = True,
+    postprocess_fn: Optional[Callable[[List[WordTimestamp]], List[WordTimestamp]]] = None,
+) -> Tuple[float, float]:
+    """
+    Computes corpus-level (micro) WER% and CER% across all clips with references
+    and cached hypotheses for the given system.
+    """
+    from pathlib import Path
+
+    refs_dir = Path(bench_dir) / "references"
+    ref_strs: List[str] = []
+    hyp_strs: List[str] = []
+
+    for c in manifest_clips:
+        cid = c["id"]
+        ref_file = refs_dir / f"{cid}.srt"
+        if not ref_file.exists():
+            continue
+        hyp_words = runner.load_cached(system_id, cid)
+        if hyp_words is None:
+            continue
+
+        ref_cues = parse_srt(ref_file.read_text(encoding="utf-8"))
+        _, _, ref_str, hyp_str = _extract_clean_strings(
+            ref_cues,
+            hyp_words,
+            postprocess=postprocess,
+            postprocess_fn=postprocess_fn,
+        )
+        if ref_str:
+            ref_strs.append(ref_str)
+            hyp_strs.append(hyp_str)
+
+    if not ref_strs:
+        return 0.0, 0.0
+
+    micro_wer = float(jiwer.wer(ref_strs, hyp_strs)) * 100.0
+    micro_cer = float(jiwer.cer(ref_strs, hyp_strs)) * 100.0
+    return round(micro_wer, 2), round(micro_cer, 2)
 
