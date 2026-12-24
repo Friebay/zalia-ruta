@@ -137,7 +137,7 @@ Do **Phase 0 (Baseline Audit & Clean-Speech Guard)** first, then **Phase 1 (Prio
   - Verify all incoming `.srt` files pass [`validate_reference_file`](src/zalia_ruta/bench/validate.py).
   - Copy WAVs to `benchmark/audio/`, validated SRTs to `benchmark/references/`, append entries to [`benchmark/manifest.json`](benchmark/manifest.json) with `"timing_audited": false` (until Praat-audited), `"category": "podcast_profanity"` / `"podcast_clean"` (or `"profanity"` / `"speech"` consistent with existing [`manifest.json`](benchmark/manifest.json) schema — check `analyze_errors.py` / `export_hf_dataset.py` before choosing category strings).
   - Clean/archive temporary `incoming_podcasts/` working artifacts cleanly before commit.
-- [ ] **P2-2.3 — Run baseline + Phase 1 models on new clips:**
+- [x] **P2-2.3 — Run baseline + Phase 1 models on new clips:**
   - Run `upelis` and all Priority 1 / baseline repo systems (locally or via updated Colab script) on the new `30–50` clips so all active columns in `benchmark/hyp/` cover `100%` of clips (`200–220` clips total).
 
 ### Phase 2C: Targeted Praat Timing Audits (15–25 Clips)
