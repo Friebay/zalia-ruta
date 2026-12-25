@@ -61,10 +61,32 @@ def test_refine_forward_decay_extension():
 
     # Start should be near 0.50
     assert abs(w.start - 0.50) < 0.03
-    # End should have extended beyond 0.70 into the decay (at least to 0.74 with 45ms cap)
-    assert w.end >= 0.74, f"Expected end >= 0.74, got {w.end}"
-    # But should NOT extend beyond max cap (0.70 + 0.045 = 0.745)
-    assert w.end <= 0.75, f"Expected end <= 0.75, got {w.end}"
+    # End should have extended beyond 0.70 into the pre-pause decay (up to 90ms cap)
+    assert w.end >= 0.77, f"Expected end >= 0.77, got {w.end}"
+    # But should NOT extend beyond pre-pause max cap (0.70 + 0.090 = 0.790)
+    assert w.end <= 0.795, f"Expected end <= 0.795, got {w.end}"
+
+
+def test_refine_highband_sibilant_extension():
+    sr = 16000
+    audio = np.zeros(int(2.0 * sr), dtype=np.float32)
+
+    # Vowel core (0.50s - 0.70s): strong 300 Hz tone + small 4 kHz component
+    t_core = np.linspace(0, 0.2, int(0.2 * sr), endpoint=False)
+    audio[int(0.50 * sr) : int(0.70 * sr)] = (
+        0.8 * np.sin(2 * np.pi * 300 * t_core) + 0.05 * np.sin(2 * np.pi * 4000 * t_core)
+    )
+
+    # Quiet final sibilant "-s" (0.70s - 0.77s): 4 kHz energy (~4% of vowel peak RMS, below 12% full-band threshold)
+    t_sib = np.linspace(0, 0.07, int(0.07 * sr), endpoint=False)
+    audio[int(0.70 * sr) : int(0.77 * sr)] = 0.04 * np.sin(2 * np.pi * 4000 * t_sib)
+
+    mms_words = [WordTimestamp(word="namas", start=0.50, end=0.70)]
+    refined_no_hf = refine_word_boundaries(audio, mms_words, sr=sr, use_highband=False)
+    refined_hf = refine_word_boundaries(audio, mms_words, sr=sr, use_highband=True)
+
+    assert refined_hf[0].end > refined_no_hf[0].end
+    assert refined_hf[0].end >= 0.75
 
 
 def test_refine_pause_protection_and_non_overlap():

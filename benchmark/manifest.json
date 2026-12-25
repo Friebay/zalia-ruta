@@ -328,7 +328,7 @@
       "file": "original_videos/karalius_prof_12.mp4",
       "youtube_id": "6hIRVqm5kdo",
       "category": "profanity",
-      "timing_audited": false,
+      "timing_audited": true,
       "notes": "Karalius rant on audience, '80% Lietuvos yra debilai... visą kontą debilams... žmonių yra debilai' (4 profanities)"
     },
     {
@@ -576,7 +576,7 @@
       "file": "original_videos/karalius_prof_68.mp4",
       "youtube_id": "U9zCzviOi-s",
       "category": "reaction",
-      "timing_audited": false,
+      "timing_audited": true,
       "notes": "Karalius reaction/commentary: 'konservatnikų informatnikas' (12.0s)"
     },
     {
@@ -1036,7 +1036,7 @@
       "id": "veltiepatys_02",
       "file": "incoming_clips/raw/veltiepatys_02.mp4",
       "category": "profanity",
-      "timing_audited": false,
+      "timing_audited": true,
       "notes": "First 3 seconds; source: https://www.tiktok.com/@veltiepatys/video/7296968999852592417 (2.4s, 1 profanity tokens)"
     },
     {
@@ -1064,7 +1064,7 @@
       "id": "ltu_clips_01",
       "file": "incoming_clips/raw/ltu_clips_01.mp4",
       "category": "profanity",
-      "timing_audited": false,
+      "timing_audited": true,
       "notes": "First 2-3 seconds; source: https://www.tiktok.com/@ltu_clips/video/7705475861356547361 (2.5s, 1 profanity tokens)"
     },
     {
@@ -1072,7 +1072,7 @@
       "file": "incoming_clips/raw/yt_shorts_1ymi.webm",
       "youtube_id": "1-yMI1SzNQQ",
       "category": "speech",
-      "timing_audited": false,
+      "timing_audited": true,
       "notes": "Full short; source: https://www.youtube.com/shorts/1-yMI1SzNQQ (29.0s)"
     },
     {
@@ -1120,7 +1120,7 @@
       "file": "incoming_clips/raw/yt_zl7f.webm",
       "youtube_id": "z-L7f0jxhts",
       "category": "profanity",
-      "timing_audited": false,
+      "timing_audited": true,
       "notes": "From ~12s onwards (segment ~18s); source: https://www.youtube.com/watch?v=z-L7f0jxhts (15.5s, 3 profanity tokens)"
     },
     {
@@ -1148,7 +1148,7 @@
       "id": "dzonis_01",
       "file": "incoming_clips/raw/dzonis_01.mp4",
       "category": "profanity",
-      "timing_audited": false,
+      "timing_audited": true,
       "notes": "Full clip; source: https://www.tiktok.com/@dzonis69/video/7649994303393058070 (7.1s, 1 profanity tokens)"
     },
     {
@@ -1260,7 +1260,7 @@
       "id": "driveris_05",
       "file": "incoming_clips/raw/driveris_05.mp4",
       "category": "profanity",
-      "timing_audited": false,
+      "timing_audited": true,
       "notes": "Full clip; source: https://www.tiktok.com/@driveris2/video/7666842276743679254 (13.2s, 5 profanity tokens)"
     },
     {
@@ -1282,7 +1282,7 @@
       "file": "incoming_podcasts/review/etasofija_01.mp4",
       "youtube_id": "968Q8sc34zw",
       "category": "profanity",
-      "timing_audited": false,
+      "timing_audited": true,
       "notes": "EtaSofija - Vertinam zaidimus 3; bucket A; 1062.0s-1077.8s; source: https://www.youtube.com/watch?v=968Q8sc34zw; 15.8s, 2 profanity tokens"
     },
     {
@@ -1330,7 +1330,7 @@
       "file": "incoming_podcasts/review/etasofija_10.mp4",
       "youtube_id": "968Q8sc34zw",
       "category": "speech",
-      "timing_audited": false,
+      "timing_audited": true,
       "notes": "EtaSofija - Vertinam zaidimus 3; bucket C; 11881.8s-11895.6s; source: https://www.youtube.com/watch?v=968Q8sc34zw; 13.9s, 0 profanity tokens"
     },
     {

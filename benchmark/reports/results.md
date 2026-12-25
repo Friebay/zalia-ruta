@@ -2,3795 +2,3795 @@
 
 ## Executive Summary
 
-| System | Clips | Macro WER% | Macro CER% | ≤50ms Precision* | Pause Bleed%* | RTF | Speed | Peak VRAM |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| paprika_acoustic | 203 | 21.41% | 8.13% | 76.4% | 7.5% | 0.186 | 5.4x | 6587 MB |
-| paprika_ct2_acoustic | 203 | 15.97% | 6.44% | 75.8% | 6.2% | 0.027 | 37.0x | 2243 MB |
-| paprika_ct2_prompt_acoustic | 41 | 16.47% | 8.27% | 78.0% | 7.5% | 0.602 | 1.7x | 2116 MB |
-| paprika_ct2_fp16_acoustic | 203 | 16.53% | 6.95% | 76.5% | 6.6% | 0.031 | 32.3x | 2243 MB |
-| whisper_small_lt_acoustic | 203 | 65.45% | 25.27% | 70.8% | 12.1% | 0.202 | 4.9x | 5310 MB |
-| azuolas_acoustic | 203 | 26.14% | 16.24% | 73.9% | 10.7% | 0.425 | 2.4x | 12331 MB |
-| turbo_acoustic | 203 | 37.22% | 14.48% | 76.0% | 4.4% | 0.189 | 5.3x | 6541 MB |
-| svogunas_acoustic | 203 | 30.45% | 15.37% | 77.9% | 7.9% | 0.182 | 5.5x | 6504 MB |
-| lt_ausys_acoustic | 203 | 21.25% | 10.01% | 78.1% | 6.4% | 0.046 | 21.7x | 2243 MB |
-| upelis_acoustic | 203 | 17.28% | 7.91% | 74.9% | 10.9% | 0.068 | 14.7x | 6380 MB |
-| paprika_refined | 203 | 21.41% | 8.13% | 68.5% | 6.3% | 0.186 | 5.4x | 6587 MB |
-| paprika_ct2_refined | 203 | 15.97% | 6.44% | 67.9% | 5.0% | 0.027 | 37.1x | 2243 MB |
-| paprika_ct2_prompt_refined | 41 | 16.47% | 8.27% | 68.9% | 6.0% | 0.601 | 1.7x | 2116 MB |
-| paprika_ct2_fp16_refined | 203 | 16.53% | 6.95% | 68.5% | 5.3% | 0.031 | 32.4x | 2243 MB |
-| whisper_small_lt_refined | 203 | 65.45% | 25.27% | 61.9% | 11.2% | 0.202 | 5.0x | 5310 MB |
-| azuolas_refined | 203 | 26.14% | 16.24% | 66.4% | 9.5% | 0.424 | 2.4x | 12331 MB |
-| turbo_refined | 203 | 37.22% | 14.48% | 67.8% | 3.2% | 0.189 | 5.3x | 6541 MB |
-| svogunas_refined | 203 | 30.45% | 15.37% | 69.1% | 6.3% | 0.181 | 5.5x | 6504 MB |
-| lt_ausys_refined | 203 | 21.25% | 10.01% | 71.4% | 5.0% | 0.046 | 21.8x | 2243 MB |
-| upelis_refined | 203 | 17.28% | 7.91% | 67.1% | 9.8% | 0.068 | 14.8x | 6380 MB |
+| System | Clips | Macro WER% | Macro CER% | ≤50ms Precision* | TikTok%* | Pause Bleed%* | RTF | Speed | Peak VRAM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| paprika_acoustic | 203 | 21.20% | 7.84% | 73.1% | 78.7% | 5.9% | 0.186 | 5.4x | 6587 MB |
+| paprika_ct2_acoustic | 203 | 15.72% | 6.12% | 72.6% | 78.1% | 4.8% | 0.027 | 37.0x | 2243 MB |
+| paprika_ct2_prompt_acoustic | 41 | 16.49% | 8.20% | 75.9% | 81.8% | 6.8% | 0.602 | 1.7x | 2116 MB |
+| paprika_ct2_fp16_acoustic | 203 | 16.38% | 6.67% | 73.3% | 78.4% | 5.1% | 0.031 | 32.3x | 2243 MB |
+| whisper_small_lt_acoustic | 203 | 65.20% | 25.01% | 69.1% | 73.7% | 12.7% | 0.202 | 4.9x | 5310 MB |
+| azuolas_acoustic | 203 | 25.90% | 15.92% | 70.9% | 76.2% | 9.9% | 0.425 | 2.4x | 12331 MB |
+| turbo_acoustic | 203 | 37.29% | 14.36% | 73.2% | 79.5% | 6.4% | 0.189 | 5.3x | 6541 MB |
+| svogunas_acoustic | 203 | 33.81% | 20.74% | 75.3% | 80.3% | 7.8% | 0.182 | 5.5x | 6504 MB |
+| lt_ausys_acoustic | 203 | 21.63% | 10.12% | 74.7% | 79.8% | 7.1% | 0.046 | 21.7x | 2243 MB |
+| upelis_acoustic | 203 | 17.01% | 7.61% | 71.9% | 76.9% | 12.1% | 0.068 | 14.7x | 6380 MB |
+| paprika_refined | 203 | 21.20% | 7.84% | 63.5% | 68.9% | 5.2% | 0.186 | 5.4x | 6587 MB |
+| paprika_ct2_refined | 203 | 15.72% | 6.12% | 62.4% | 67.6% | 4.1% | 0.027 | 37.1x | 2243 MB |
+| paprika_ct2_prompt_refined | 41 | 16.49% | 8.20% | 65.6% | 72.6% | 5.7% | 0.601 | 1.7x | 2116 MB |
+| paprika_ct2_fp16_refined | 203 | 16.38% | 6.67% | 62.5% | 67.4% | 4.4% | 0.031 | 32.4x | 2243 MB |
+| whisper_small_lt_refined | 203 | 65.20% | 25.01% | 59.1% | 63.9% | 12.1% | 0.202 | 5.0x | 5310 MB |
+| azuolas_refined | 203 | 25.90% | 15.92% | 60.9% | 66.1% | 9.3% | 0.424 | 2.4x | 12331 MB |
+| turbo_refined | 203 | 37.29% | 14.36% | 61.0% | 67.4% | 5.7% | 0.189 | 5.3x | 6541 MB |
+| svogunas_refined | 203 | 33.81% | 20.74% | 63.2% | 68.7% | 6.9% | 0.181 | 5.5x | 6504 MB |
+| lt_ausys_refined | 203 | 21.63% | 10.12% | 66.0% | 71.2% | 6.4% | 0.046 | 21.8x | 2243 MB |
+| upelis_refined | 203 | 17.01% | 7.61% | 61.1% | 66.3% | 11.5% | 0.068 | 14.8x | 6380 MB |
 
-> \*Timing precision and pause bleed metrics are evaluated exclusively on human-audited clips (`timing_audited: true`). Clips marked `timing_audited: false` are evaluated for WER%/CER% only to prevent circular ground-truth bias.
+> \*Timing precision, TikTok%, and pause bleed metrics are evaluated exclusively on human-audited clips (`timing_audited: true`). `TikTok%` measures words with start error in `[-100, +60] ms` and end error in `[-50, +150] ms` (tolerates slight early starts and longer holds; penalizes early pops and early vanishes). Clips marked `timing_audited: false` are evaluated for WER%/CER% only to prevent circular ground-truth bias.
 
 ## Profanity Censorship Leaderboard (Swear Word Catch Rate)
 
 | System | Caught / Total | Missed | False Alarm | Recall% (Catch Rate) | Precision% | F1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| paprika_acoustic | 384/477 | 93 | 2 | 80.50% | 99.48% | 88.99% |
-| paprika_ct2_acoustic | 406/477 | 71 | 0 | 85.12% | 100.00% | 91.96% |
-| paprika_ct2_prompt_acoustic | 24/477 | 453 | 1 | 5.03% | 96.00% | 9.56% |
-| paprika_ct2_fp16_acoustic | 415/477 | 62 | 2 | 87.00% | 99.52% | 92.84% |
-| whisper_small_lt_acoustic | 274/477 | 203 | 7 | 57.44% | 97.51% | 72.30% |
-| azuolas_acoustic | 363/477 | 114 | 3 | 76.10% | 99.18% | 86.12% |
-| turbo_acoustic | 337/477 | 140 | 5 | 70.65% | 98.54% | 82.30% |
-| svogunas_acoustic | 360/477 | 117 | 3 | 75.47% | 99.17% | 85.71% |
-| lt_ausys_acoustic | 339/477 | 138 | 2 | 71.07% | 99.41% | 82.89% |
-| upelis_acoustic | 338/477 | 139 | 0 | 70.86% | 100.00% | 82.94% |
-| paprika_refined | 384/477 | 93 | 2 | 80.50% | 99.48% | 88.99% |
-| paprika_ct2_refined | 406/477 | 71 | 0 | 85.12% | 100.00% | 91.96% |
-| paprika_ct2_prompt_refined | 24/477 | 453 | 1 | 5.03% | 96.00% | 9.56% |
-| paprika_ct2_fp16_refined | 413/477 | 64 | 2 | 86.58% | 99.52% | 92.60% |
-| whisper_small_lt_refined | 274/477 | 203 | 7 | 57.44% | 97.51% | 72.30% |
-| azuolas_refined | 362/477 | 115 | 3 | 75.89% | 99.18% | 85.99% |
-| turbo_refined | 337/477 | 140 | 5 | 70.65% | 98.54% | 82.30% |
-| svogunas_refined | 358/477 | 119 | 3 | 75.05% | 99.17% | 85.44% |
-| lt_ausys_refined | 338/477 | 139 | 2 | 70.86% | 99.41% | 82.74% |
-| upelis_refined | 336/477 | 141 | 0 | 70.44% | 100.00% | 82.66% |
+| paprika_acoustic | 383/476 | 93 | 2 | 80.46% | 99.48% | 88.97% |
+| paprika_ct2_acoustic | 405/476 | 71 | 0 | 85.08% | 100.00% | 91.94% |
+| paprika_ct2_prompt_acoustic | 24/476 | 452 | 1 | 5.04% | 96.00% | 9.58% |
+| paprika_ct2_fp16_acoustic | 414/476 | 62 | 2 | 86.97% | 99.52% | 92.83% |
+| whisper_small_lt_acoustic | 274/476 | 202 | 7 | 57.56% | 97.51% | 72.39% |
+| azuolas_acoustic | 362/476 | 114 | 3 | 76.05% | 99.18% | 86.09% |
+| turbo_acoustic | 337/476 | 139 | 5 | 70.80% | 98.54% | 82.40% |
+| svogunas_acoustic | 359/476 | 117 | 3 | 75.42% | 99.17% | 85.68% |
+| lt_ausys_acoustic | 338/476 | 138 | 2 | 71.01% | 99.41% | 82.84% |
+| upelis_acoustic | 337/476 | 139 | 0 | 70.80% | 100.00% | 82.90% |
+| paprika_refined | 383/476 | 93 | 2 | 80.46% | 99.48% | 88.97% |
+| paprika_ct2_refined | 405/476 | 71 | 0 | 85.08% | 100.00% | 91.94% |
+| paprika_ct2_prompt_refined | 24/476 | 452 | 1 | 5.04% | 96.00% | 9.58% |
+| paprika_ct2_fp16_refined | 412/476 | 64 | 2 | 86.55% | 99.52% | 92.58% |
+| whisper_small_lt_refined | 274/476 | 202 | 7 | 57.56% | 97.51% | 72.39% |
+| azuolas_refined | 361/476 | 115 | 3 | 75.84% | 99.18% | 85.95% |
+| turbo_refined | 337/476 | 139 | 5 | 70.80% | 98.54% | 82.40% |
+| svogunas_refined | 357/476 | 119 | 3 | 75.00% | 99.17% | 85.41% |
+| lt_ausys_refined | 337/476 | 139 | 2 | 70.80% | 99.41% | 82.70% |
+| upelis_refined | 336/476 | 140 | 0 | 70.59% | 100.00% | 82.76% |
 
 > Evaluates how reliably each ASR model catches swear words across human-audited ground-truth profanities. Essential for automated censorship and bleeping pipelines.
 
 ## Detailed Per-Clip Results
 
-| System | Clip | WER% | CER% | Start Med (ms) | End Med (ms) | ≤50ms% | End Bias (ms) | Pause Bleed% | RTF | Latency (s) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| paprika_acoustic | sinkevicius | 10.6 | 3.6 | 38.0 | 28.0 | 52.6 | +11.2 | 12.9% | N/A | N/A |
-| paprika_ct2_acoustic | sinkevicius | 4.8 | 2.4 | 38.0 | 29.0 | 52.4 | +12.5 | 12.9% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | sinkevicius | 3.9 | 1.9 | 38.0 | 29.0 | 52.4 | +13.1 | 12.9% | 0.175 | 8.41s |
-| paprika_ct2_fp16_acoustic | sinkevicius | 4.8 | 2.4 | 38.0 | 29.0 | 52.4 | +12.5 | 12.9% | N/A | N/A |
-| whisper_small_lt_acoustic | sinkevicius | 41.4 | 10.3 | 43.0 | 35.0 | 44.4 | +15.6 | 5.5% | N/A | N/A |
-| azuolas_acoustic | sinkevicius | 51.9 | 41.1 | 45.0 | 40.0 | 37.9 | -455.6 | 28.1% | N/A | N/A |
-| turbo_acoustic | sinkevicius | 31.7 | 9.6 | 34.5 | 27.5 | 56.9 | +12.6 | 5.7% | N/A | N/A |
-| svogunas_acoustic | sinkevicius | 11.5 | 3.5 | 38.0 | 29.0 | 51.6 | +11.3 | 12.9% | N/A | N/A |
-| lt_ausys_acoustic | sinkevicius | 8.7 | 3.2 | 36.5 | 29.0 | 52.0 | +13.3 | 12.9% | N/A | N/A |
-| upelis_acoustic | sinkevicius | 6.7 | 2.7 | 38.0 | 29.0 | 51.0 | +12.9 | 12.9% | N/A | N/A |
-| paprika_refined | sinkevicius | 10.6 | 3.6 | 41.0 | 21.0 | 50.5 | -7.9 | 10.7% | N/A | N/A |
-| paprika_ct2_refined | sinkevicius | 4.8 | 2.4 | 41.0 | 21.0 | 51.5 | -6.3 | 10.7% | N/A | N/A |
-| paprika_ct2_prompt_refined | sinkevicius | 3.9 | 1.9 | 41.0 | 21.0 | 51.5 | -6.3 | 10.7% | 0.174 | 8.40s |
-| paprika_ct2_fp16_refined | sinkevicius | 4.8 | 2.4 | 41.0 | 21.0 | 51.5 | -6.3 | 10.7% | N/A | N/A |
-| whisper_small_lt_refined | sinkevicius | 41.4 | 10.3 | 44.0 | 26.0 | 42.9 | -6.7 | 4.2% | N/A | N/A |
-| azuolas_refined | sinkevicius | 51.9 | 41.1 | 50.0 | 29.0 | 38.9 | -466.9 | 30.8% | N/A | N/A |
-| turbo_refined | sinkevicius | 31.7 | 9.6 | 39.0 | 20.0 | 54.2 | -6.8 | 4.4% | N/A | N/A |
-| svogunas_refined | sinkevicius | 11.5 | 3.5 | 41.0 | 21.0 | 50.5 | -9.0 | 10.7% | N/A | N/A |
-| lt_ausys_refined | sinkevicius | 8.7 | 3.2 | 40.5 | 21.5 | 51.0 | -6.4 | 10.7% | N/A | N/A |
-| upelis_refined | sinkevicius | 6.7 | 2.7 | 41.0 | 21.5 | 50.0 | -7.2 | 10.7% | N/A | N/A |
-| paprika_acoustic | stubbas | 4.3 | 1.2 | 23.5 | 13.5 | 81.8 | +7.1 | 13.8% | N/A | N/A |
-| paprika_ct2_acoustic | stubbas | 0.0 | 0.0 | 24.0 | 17.0 | 78.3 | +4.5 | 13.8% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | stubbas | 0.0 | 0.0 | 24.0 | 17.0 | 78.3 | +4.5 | 13.8% | 0.679 | 7.70s |
-| paprika_ct2_fp16_acoustic | stubbas | 0.0 | 0.0 | 24.0 | 17.0 | 78.3 | +4.5 | 13.8% | N/A | N/A |
-| whisper_small_lt_acoustic | stubbas | 34.8 | 7.0 | 35.0 | 19.0 | 73.3 | +0.3 | 13.8% | N/A | N/A |
-| azuolas_acoustic | stubbas | 13.0 | 1.2 | 23.0 | 17.0 | 85.7 | +8.1 | 11.8% | N/A | N/A |
-| turbo_acoustic | stubbas | 17.4 | 3.5 | 35.0 | 10.0 | 78.9 | +5.4 | 13.8% | N/A | N/A |
-| svogunas_acoustic | stubbas | 4.3 | 1.2 | 23.5 | 13.5 | 81.8 | +7.1 | 13.8% | N/A | N/A |
-| lt_ausys_acoustic | stubbas | 8.7 | 1.7 | 24.0 | 19.0 | 81.0 | +5.8 | 11.8% | N/A | N/A |
-| upelis_acoustic | stubbas | 4.3 | 1.2 | 29.5 | 18.0 | 77.3 | +4.9 | 13.8% | N/A | N/A |
-| paprika_refined | stubbas | 4.3 | 1.2 | 32.0 | 0.0 | 63.6 | -14.5 | 10.8% | N/A | N/A |
-| paprika_ct2_refined | stubbas | 0.0 | 0.0 | 33.0 | 0.0 | 60.9 | -18.0 | 10.8% | N/A | N/A |
-| paprika_ct2_prompt_refined | stubbas | 0.0 | 0.0 | 33.0 | 0.0 | 60.9 | -18.0 | 10.8% | 0.679 | 7.70s |
-| paprika_ct2_fp16_refined | stubbas | 0.0 | 0.0 | 33.0 | 0.0 | 60.9 | -18.0 | 10.8% | N/A | N/A |
-| whisper_small_lt_refined | stubbas | 34.8 | 7.0 | 36.0 | 0.0 | 46.7 | -27.3 | 10.8% | N/A | N/A |
-| azuolas_refined | stubbas | 13.0 | 1.2 | 31.0 | 0.0 | 66.7 | -13.1 | 7.5% | N/A | N/A |
-| turbo_refined | stubbas | 17.4 | 3.5 | 36.0 | 0.0 | 57.9 | -16.5 | 10.8% | N/A | N/A |
-| svogunas_refined | stubbas | 4.3 | 1.2 | 32.0 | 0.0 | 63.6 | -14.5 | 10.8% | N/A | N/A |
-| lt_ausys_refined | stubbas | 8.7 | 1.7 | 33.0 | 0.0 | 61.9 | -17.5 | 7.5% | N/A | N/A |
-| upelis_refined | stubbas | 4.3 | 1.2 | 34.5 | 0.0 | 59.1 | -18.6 | 10.8% | N/A | N/A |
-| paprika_acoustic | jav_kariai | 16.0 | 3.0 | 24.0 | 12.0 | 85.7 | +15.3 | 5.2% | N/A | N/A |
-| paprika_ct2_acoustic | jav_kariai | 8.0 | 1.5 | 17.0 | 12.0 | 87.0 | +12.5 | 5.2% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | jav_kariai | 12.0 | 3.0 | 17.0 | 12.0 | 87.0 | +9.2 | 5.2% | 0.850 | 10.78s |
-| paprika_ct2_fp16_acoustic | jav_kariai | 8.0 | 2.0 | 20.0 | 12.0 | 87.0 | +12.5 | 5.2% | N/A | N/A |
-| whisper_small_lt_acoustic | jav_kariai | 56.0 | 10.5 | 17.0 | 9.0 | 72.7 | +11.7 | 5.2% | N/A | N/A |
-| azuolas_acoustic | jav_kariai | 56.0 | 47.5 | 24.0 | 12.0 | 90.9 | +14.7 | 66.0% | N/A | N/A |
-| turbo_acoustic | jav_kariai | 28.0 | 6.5 | 20.0 | 12.0 | 84.2 | +14.4 | 5.2% | N/A | N/A |
-| svogunas_acoustic | jav_kariai | 16.0 | 3.0 | 20.0 | 12.0 | 85.7 | +15.3 | 5.2% | N/A | N/A |
-| lt_ausys_acoustic | jav_kariai | 0.0 | 0.0 | 17.0 | 12.0 | 88.0 | +11.0 | 5.2% | N/A | N/A |
-| upelis_acoustic | jav_kariai | 8.0 | 9.0 | 14.0 | 13.0 | 91.3 | +11.6 | 5.2% | N/A | N/A |
-| paprika_refined | jav_kariai | 16.0 | 3.0 | 14.0 | 0.0 | 81.0 | -10.9 | 1.8% | N/A | N/A |
-| paprika_ct2_refined | jav_kariai | 8.0 | 1.5 | 14.0 | 15.0 | 78.3 | -14.3 | 1.8% | N/A | N/A |
-| paprika_ct2_prompt_refined | jav_kariai | 12.0 | 3.0 | 14.0 | 15.0 | 78.3 | -14.3 | 1.8% | 0.849 | 10.78s |
-| paprika_ct2_fp16_refined | jav_kariai | 8.0 | 2.0 | 14.0 | 15.0 | 78.3 | -14.3 | 1.8% | N/A | N/A |
-| whisper_small_lt_refined | jav_kariai | 56.0 | 10.5 | 14.0 | 17.0 | 72.7 | -15.2 | 1.8% | N/A | N/A |
-| azuolas_refined | jav_kariai | 56.0 | 47.5 | 14.0 | 15.0 | 90.9 | -13.3 | 63.7% | N/A | N/A |
-| turbo_refined | jav_kariai | 28.0 | 6.5 | 14.0 | 15.0 | 78.9 | -12.1 | 1.8% | N/A | N/A |
-| svogunas_refined | jav_kariai | 16.0 | 3.0 | 14.0 | 0.0 | 81.0 | -10.9 | 1.8% | N/A | N/A |
-| lt_ausys_refined | jav_kariai | 0.0 | 0.0 | 14.0 | 15.0 | 76.0 | -15.2 | 1.8% | N/A | N/A |
-| upelis_refined | jav_kariai | 8.0 | 9.0 | 8.0 | 0.0 | 78.3 | -14.3 | 1.8% | N/A | N/A |
-| paprika_acoustic | paramedikas | 11.8 | 2.2 | 14.5 | 10.5 | 70.0 | +5.6 | 4.7% | N/A | N/A |
-| paprika_ct2_acoustic | paramedikas | 5.9 | 1.8 | 14.5 | 13.5 | 71.9 | +5.1 | 4.7% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | paramedikas | 2.9 | 0.5 | 15.0 | 11.0 | 72.7 | +5.5 | 4.7% | 0.421 | 6.11s |
-| paprika_ct2_fp16_acoustic | paramedikas | 0.0 | 0.0 | 14.5 | 12.0 | 73.5 | +4.2 | 4.7% | N/A | N/A |
-| whisper_small_lt_acoustic | paramedikas | 79.4 | 21.9 | 13.0 | 18.0 | 75.0 | -19.9 | 4.7% | N/A | N/A |
-| azuolas_acoustic | paramedikas | 8.8 | 2.2 | 14.0 | 10.0 | 71.0 | +3.5 | 4.7% | N/A | N/A |
-| turbo_acoustic | paramedikas | 47.1 | 11.6 | 16.5 | 10.0 | 60.0 | +6.0 | 4.7% | N/A | N/A |
-| svogunas_acoustic | paramedikas | 8.8 | 2.2 | 14.0 | 10.0 | 67.7 | +3.5 | 4.7% | N/A | N/A |
-| lt_ausys_acoustic | paramedikas | 8.8 | 4.0 | 10.0 | 10.0 | 71.0 | +1.6 | 4.7% | N/A | N/A |
-| upelis_acoustic | paramedikas | 2.9 | 0.5 | 14.0 | 13.0 | 72.7 | +4.0 | 4.7% | N/A | N/A |
-| paprika_refined | paramedikas | 11.8 | 2.2 | 20.5 | 0.0 | 70.0 | -11.2 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | paramedikas | 5.9 | 1.8 | 24.0 | 10.5 | 68.8 | -15.5 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | paramedikas | 2.9 | 0.5 | 22.0 | 0.0 | 69.7 | -13.8 | 0.0% | 0.421 | 6.10s |
-| paprika_ct2_fp16_refined | paramedikas | 0.0 | 0.0 | 20.5 | 4.5 | 70.6 | -14.6 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | paramedikas | 79.4 | 21.9 | 29.5 | 4.5 | 37.5 | -45.2 | 0.0% | N/A | N/A |
-| azuolas_refined | paramedikas | 8.8 | 2.2 | 19.0 | 0.0 | 67.7 | -16.4 | 0.0% | N/A | N/A |
-| turbo_refined | paramedikas | 47.1 | 11.6 | 33.0 | 0.0 | 60.0 | -9.8 | 0.0% | N/A | N/A |
-| svogunas_refined | paramedikas | 8.8 | 2.2 | 19.0 | 0.0 | 64.5 | -16.4 | 0.0% | N/A | N/A |
-| lt_ausys_refined | paramedikas | 8.8 | 4.0 | 16.0 | 9.0 | 67.7 | -17.3 | 0.0% | N/A | N/A |
-| upelis_refined | paramedikas | 2.9 | 0.5 | 19.0 | 0.0 | 69.7 | -16.3 | 0.0% | N/A | N/A |
-| paprika_acoustic | sinica | 9.8 | 1.6 | 11.5 | 15.0 | 91.3 | +12.2 | 12.7% | N/A | N/A |
-| paprika_ct2_acoustic | sinica | 0.0 | 0.0 | 11.0 | 18.0 | 92.2 | +10.6 | 12.7% | N/A | N/A |
-| paprika_ct2_fp16_acoustic | sinica | 2.0 | 1.0 | 11.0 | 18.5 | 92.0 | +10.9 | 12.7% | N/A | N/A |
-| whisper_small_lt_acoustic | sinica | 52.9 | 16.2 | 12.5 | 25.5 | 84.6 | -30.1 | 22.8% | N/A | N/A |
-| azuolas_acoustic | sinica | 15.7 | 8.3 | 11.0 | 19.0 | 89.1 | +11.0 | 39.6% | N/A | N/A |
-| turbo_acoustic | sinica | 23.5 | 8.9 | 12.5 | 11.0 | 92.5 | +15.9 | 8.3% | N/A | N/A |
-| svogunas_acoustic | sinica | 11.8 | 8.9 | 11.5 | 18.5 | 91.3 | +13.6 | 42.9% | N/A | N/A |
-| lt_ausys_acoustic | sinica | 2.0 | 2.2 | 11.0 | 18.0 | 92.2 | +10.6 | 39.7% | N/A | N/A |
-| upelis_acoustic | sinica | 2.0 | 1.3 | 11.0 | 18.0 | 92.2 | +10.6 | 33.4% | N/A | N/A |
-| paprika_refined | sinica | 9.8 | 1.6 | 14.5 | 3.0 | 87.0 | -2.9 | 5.3% | N/A | N/A |
-| paprika_ct2_refined | sinica | 0.0 | 0.0 | 14.0 | 3.0 | 86.3 | -5.1 | 5.3% | N/A | N/A |
-| paprika_ct2_fp16_refined | sinica | 2.0 | 1.0 | 14.5 | 3.0 | 86.0 | -5.1 | 5.3% | N/A | N/A |
-| whisper_small_lt_refined | sinica | 52.9 | 16.2 | 12.5 | 3.5 | 73.1 | -51.2 | 22.6% | N/A | N/A |
-| azuolas_refined | sinica | 15.7 | 8.3 | 15.0 | 3.0 | 84.8 | -4.6 | 27.7% | N/A | N/A |
-| turbo_refined | sinica | 23.5 | 8.9 | 12.5 | 3.0 | 90.0 | +1.3 | 5.3% | N/A | N/A |
-| svogunas_refined | sinica | 11.8 | 8.9 | 15.0 | 3.0 | 87.0 | -3.0 | 38.9% | N/A | N/A |
-| lt_ausys_refined | sinica | 2.0 | 2.2 | 14.0 | 3.0 | 86.3 | -5.1 | 32.2% | N/A | N/A |
-| upelis_refined | sinica | 2.0 | 1.3 | 14.0 | 3.0 | 86.3 | -5.1 | 21.0% | N/A | N/A |
-| paprika_acoustic | gecas | 10.5 | 3.2 | 11.5 | 27.5 | 98.5 | +23.5 | 10.3% | N/A | N/A |
-| paprika_ct2_acoustic | gecas | 0.0 | 0.0 | 13.0 | 27.0 | 98.7 | +20.8 | 9.9% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | gecas | 0.0 | 0.0 | 13.0 | 27.0 | 98.7 | +20.8 | 9.9% | 0.337 | 13.19s |
-| paprika_ct2_fp16_acoustic | gecas | 0.0 | 0.0 | 13.0 | 27.0 | 98.7 | +20.8 | 9.9% | N/A | N/A |
-| whisper_small_lt_acoustic | gecas | 44.7 | 17.8 | 13.5 | 26.0 | 97.6 | +24.6 | 33.2% | N/A | N/A |
-| azuolas_acoustic | gecas | 11.8 | 5.0 | 11.5 | 27.5 | 97.1 | +21.8 | 21.3% | N/A | N/A |
-| turbo_acoustic | gecas | 18.4 | 9.7 | 11.5 | 28.0 | 93.5 | -4.4 | 19.0% | N/A | N/A |
-| svogunas_acoustic | gecas | 11.8 | 3.2 | 12.0 | 27.0 | 100.0 | +22.6 | 11.4% | N/A | N/A |
-| lt_ausys_acoustic | gecas | 0.0 | 0.0 | 13.0 | 27.0 | 98.7 | +20.8 | 9.9% | N/A | N/A |
-| upelis_acoustic | gecas | 0.0 | 0.0 | 13.0 | 27.0 | 98.7 | +20.8 | 9.9% | N/A | N/A |
-| paprika_refined | gecas | 10.5 | 3.2 | 3.0 | 4.0 | 100.0 | -5.1 | 1.4% | N/A | N/A |
-| paprika_ct2_refined | gecas | 0.0 | 0.0 | 4.0 | 5.0 | 100.0 | -5.8 | 0.9% | N/A | N/A |
-| paprika_ct2_prompt_refined | gecas | 0.0 | 0.0 | 4.0 | 5.0 | 100.0 | -5.8 | 0.9% | 0.337 | 13.18s |
-| paprika_ct2_fp16_refined | gecas | 0.0 | 0.0 | 4.0 | 5.0 | 100.0 | -5.8 | 0.9% | N/A | N/A |
-| whisper_small_lt_refined | gecas | 44.7 | 17.8 | 3.5 | 5.0 | 100.0 | -4.5 | 25.6% | N/A | N/A |
-| azuolas_refined | gecas | 11.8 | 5.0 | 3.5 | 4.5 | 100.0 | -5.7 | 12.9% | N/A | N/A |
-| turbo_refined | gecas | 18.4 | 9.7 | 3.0 | 5.0 | 95.2 | -33.2 | 11.2% | N/A | N/A |
-| svogunas_refined | gecas | 11.8 | 3.2 | 3.0 | 5.0 | 100.0 | -5.4 | 2.8% | N/A | N/A |
-| lt_ausys_refined | gecas | 0.0 | 0.0 | 4.0 | 5.0 | 100.0 | -5.8 | 0.9% | N/A | N/A |
-| upelis_refined | gecas | 0.0 | 0.0 | 4.0 | 5.0 | 100.0 | -5.8 | 0.9% | N/A | N/A |
-| paprika_acoustic | tubelis_taiklumas | 15.0 | 3.2 | 1.0 | 28.0 | 100.0 | +23.7 | 4.0% | N/A | N/A |
-| paprika_ct2_acoustic | tubelis_taiklumas | 10.0 | 0.8 | 1.0 | 28.0 | 100.0 | +23.7 | 3.2% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | tubelis_taiklumas | 15.0 | 11.2 | 1.0 | 28.0 | 100.0 | +21.3 | 5.4% | 0.353 | 6.82s |
-| paprika_ct2_fp16_acoustic | tubelis_taiklumas | 0.0 | 0.0 | 1.0 | 28.0 | 100.0 | +23.1 | 3.2% | N/A | N/A |
-| whisper_small_lt_acoustic | tubelis_taiklumas | 70.0 | 21.6 | 0.5 | 19.5 | 100.0 | +20.6 | 7.8% | N/A | N/A |
-| azuolas_acoustic | tubelis_taiklumas | 30.0 | 30.4 | 1.0 | 28.0 | 95.0 | +0.3 | 7.5% | N/A | N/A |
-| turbo_acoustic | tubelis_taiklumas | 20.0 | 4.0 | 0.5 | 28.0 | 100.0 | +23.3 | 11.4% | N/A | N/A |
-| svogunas_acoustic | tubelis_taiklumas | 5.0 | 0.8 | 1.0 | 28.0 | 100.0 | +21.9 | 4.0% | N/A | N/A |
-| lt_ausys_acoustic | tubelis_taiklumas | 15.0 | 1.6 | 1.0 | 28.0 | 100.0 | +22.6 | 5.1% | N/A | N/A |
-| upelis_acoustic | tubelis_taiklumas | 15.0 | 4.0 | 1.0 | 28.0 | 100.0 | +22.6 | 5.1% | N/A | N/A |
-| paprika_refined | tubelis_taiklumas | 15.0 | 3.2 | 0.0 | 0.0 | 100.0 | -0.0 | 0.6% | N/A | N/A |
-| paprika_ct2_refined | tubelis_taiklumas | 10.0 | 0.8 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | tubelis_taiklumas | 15.0 | 11.2 | 0.0 | 0.0 | 100.0 | -0.0 | 2.1% | 0.353 | 6.81s |
-| paprika_ct2_fp16_refined | tubelis_taiklumas | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | tubelis_taiklumas | 70.0 | 21.6 | 0.0 | 0.0 | 100.0 | +0.0 | 5.7% | N/A | N/A |
-| azuolas_refined | tubelis_taiklumas | 30.0 | 30.4 | 0.0 | 0.0 | 95.0 | -19.0 | 4.0% | N/A | N/A |
-| turbo_refined | tubelis_taiklumas | 20.0 | 4.0 | 0.0 | 0.0 | 100.0 | +0.0 | 8.4% | N/A | N/A |
-| svogunas_refined | tubelis_taiklumas | 5.0 | 0.8 | 0.0 | 0.0 | 100.0 | -0.0 | 1.1% | N/A | N/A |
-| lt_ausys_refined | tubelis_taiklumas | 15.0 | 1.6 | 0.0 | 0.0 | 100.0 | +0.0 | 2.3% | N/A | N/A |
-| upelis_refined | tubelis_taiklumas | 15.0 | 4.0 | 0.0 | 0.0 | 100.0 | +0.0 | 2.3% | N/A | N/A |
-| paprika_acoustic | tubelis_komentaras | 47.4 | 34.5 | 1.0 | 27.0 | 70.6 | -9.5 | 72.6% | N/A | N/A |
-| paprika_ct2_acoustic | tubelis_komentaras | 31.6 | 11.8 | 15.0 | 19.0 | 64.7 | +46.0 | 4.9% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | tubelis_komentaras | 36.8 | 20.9 | 15.0 | 19.0 | 64.7 | +62.1 | 4.4% | 0.521 | 10.90s |
-| paprika_ct2_fp16_acoustic | tubelis_komentaras | 15.8 | 5.5 | 1.5 | 23.0 | 77.8 | +3.9 | 4.4% | N/A | N/A |
-| whisper_small_lt_acoustic | tubelis_komentaras | 79.0 | 37.3 | 26.0 | 11.0 | 75.0 | +19.0 | 1.0% | N/A | N/A |
-| azuolas_acoustic | tubelis_komentaras | 110.5 | 122.7 | 467.0 | 378.0 | 26.7 | +680.3 | 73.0% | N/A | N/A |
-| turbo_acoustic | tubelis_komentaras | 47.4 | 20.9 | 25.0 | 32.5 | 50.0 | -47.3 | 4.4% | N/A | N/A |
-| svogunas_acoustic | tubelis_komentaras | 15.8 | 6.4 | 8.0 | 24.5 | 62.5 | -36.8 | 4.4% | N/A | N/A |
-| lt_ausys_acoustic | tubelis_komentaras | 47.4 | 19.1 | 1.5 | 28.5 | 78.6 | +4.9 | 4.9% | N/A | N/A |
-| upelis_acoustic | tubelis_komentaras | 21.1 | 14.6 | 15.0 | 19.0 | 66.7 | -37.1 | 4.4% | N/A | N/A |
-| paprika_refined | tubelis_komentaras | 47.4 | 34.5 | 0.0 | 0.0 | 70.6 | -21.1 | 72.2% | N/A | N/A |
-| paprika_ct2_refined | tubelis_komentaras | 31.6 | 11.8 | 0.0 | 0.0 | 64.7 | +31.9 | 2.5% | N/A | N/A |
-| paprika_ct2_prompt_refined | tubelis_komentaras | 36.8 | 20.9 | 0.0 | 0.0 | 64.7 | +51.9 | 2.1% | 0.521 | 10.89s |
-| paprika_ct2_fp16_refined | tubelis_komentaras | 15.8 | 5.5 | 0.0 | 0.0 | 77.8 | -12.2 | 2.1% | N/A | N/A |
-| whisper_small_lt_refined | tubelis_komentaras | 79.0 | 37.3 | 0.0 | 0.0 | 75.0 | +0.0 | 0.0% | N/A | N/A |
-| azuolas_refined | tubelis_komentaras | 110.5 | 122.7 | 440.0 | 421.0 | 26.7 | +676.5 | 75.1% | N/A | N/A |
-| turbo_refined | tubelis_komentaras | 47.4 | 20.9 | 0.0 | 0.0 | 50.0 | -67.9 | 2.1% | N/A | N/A |
-| svogunas_refined | tubelis_komentaras | 15.8 | 6.4 | 0.0 | 0.0 | 62.5 | -52.5 | 2.1% | N/A | N/A |
-| lt_ausys_refined | tubelis_komentaras | 47.4 | 19.1 | 0.0 | 0.0 | 78.6 | -15.6 | 2.5% | N/A | N/A |
-| upelis_refined | tubelis_komentaras | 21.1 | 14.6 | 0.0 | 0.0 | 66.7 | -56.0 | 2.1% | N/A | N/A |
-| paprika_acoustic | kaimo_reikalai | 5.1 | 0.7 | 18.0 | 20.0 | 83.8 | +2.1 | 5.7% | N/A | N/A |
-| paprika_ct2_acoustic | kaimo_reikalai | 2.6 | 0.4 | 18.5 | 20.5 | 84.2 | +3.2 | 5.7% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | kaimo_reikalai | 7.7 | 3.2 | 18.0 | 20.0 | 81.1 | -1.6 | 5.7% | 0.545 | 11.72s |
-| paprika_ct2_fp16_acoustic | kaimo_reikalai | 2.6 | 0.4 | 18.5 | 20.5 | 84.2 | +3.2 | 5.7% | N/A | N/A |
-| whisper_small_lt_acoustic | kaimo_reikalai | 43.6 | 11.1 | 12.0 | 19.0 | 86.4 | -1.3 | 5.7% | N/A | N/A |
-| azuolas_acoustic | kaimo_reikalai | 7.7 | 1.1 | 18.0 | 20.0 | 83.8 | +2.1 | 5.7% | N/A | N/A |
-| turbo_acoustic | kaimo_reikalai | 12.8 | 2.5 | 16.0 | 19.0 | 82.4 | +0.4 | 5.7% | N/A | N/A |
-| svogunas_acoustic | kaimo_reikalai | 7.7 | 2.1 | 18.0 | 20.0 | 83.8 | +1.0 | 5.7% | N/A | N/A |
-| lt_ausys_acoustic | kaimo_reikalai | 0.0 | 0.0 | 18.0 | 20.0 | 84.6 | +2.9 | 5.7% | N/A | N/A |
-| upelis_acoustic | kaimo_reikalai | 5.1 | 2.5 | 18.0 | 20.0 | 81.1 | +2.4 | 5.7% | N/A | N/A |
-| paprika_refined | kaimo_reikalai | 5.1 | 0.7 | 0.0 | 2.0 | 67.6 | -23.5 | 1.7% | N/A | N/A |
-| paprika_ct2_refined | kaimo_reikalai | 2.6 | 0.4 | 0.0 | 1.5 | 68.4 | -22.9 | 1.7% | N/A | N/A |
-| paprika_ct2_prompt_refined | kaimo_reikalai | 7.7 | 3.2 | 0.0 | 10.0 | 64.9 | -26.2 | 1.7% | 0.545 | 11.71s |
-| paprika_ct2_fp16_refined | kaimo_reikalai | 2.6 | 0.4 | 0.0 | 1.5 | 68.4 | -22.9 | 1.7% | N/A | N/A |
-| whisper_small_lt_refined | kaimo_reikalai | 43.6 | 11.1 | 0.0 | 0.0 | 72.7 | -27.7 | 1.7% | N/A | N/A |
-| azuolas_refined | kaimo_reikalai | 7.7 | 1.1 | 0.0 | 2.0 | 67.6 | -23.5 | 1.7% | N/A | N/A |
-| turbo_refined | kaimo_reikalai | 12.8 | 2.5 | 0.0 | 0.5 | 67.6 | -24.9 | 1.7% | N/A | N/A |
-| svogunas_refined | kaimo_reikalai | 7.7 | 2.1 | 0.0 | 2.0 | 67.6 | -23.5 | 1.7% | N/A | N/A |
-| lt_ausys_refined | kaimo_reikalai | 0.0 | 0.0 | 0.0 | 1.0 | 69.2 | -22.3 | 1.7% | N/A | N/A |
-| upelis_refined | kaimo_reikalai | 5.1 | 2.5 | 0.0 | 1.0 | 70.3 | -23.5 | 1.7% | N/A | N/A |
-| paprika_acoustic | karalius_short_01 | 20.2 | 5.8 | 13.0 | 15.5 | 62.5 | +3.5 | 14.7% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_short_01 | 12.7 | 4.9 | 14.0 | 15.5 | 62.9 | +5.8 | 14.7% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_short_01 | 13.9 | 6.0 | 14.0 | 15.5 | 64.7 | +6.8 | 14.7% | 0.377 | 11.96s |
-| paprika_ct2_fp16_acoustic | karalius_short_01 | 12.7 | 4.9 | 14.0 | 15.5 | 62.9 | +5.8 | 14.7% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_short_01 | 76.0 | 31.1 | 14.0 | 25.0 | 57.9 | -31.1 | 32.1% | N/A | N/A |
-| azuolas_acoustic | karalius_short_01 | 22.8 | 9.2 | 12.0 | 14.0 | 65.1 | +5.4 | 14.7% | N/A | N/A |
-| turbo_acoustic | karalius_short_01 | 39.2 | 16.5 | 11.5 | 14.5 | 60.4 | +6.1 | 3.5% | N/A | N/A |
-| svogunas_acoustic | karalius_short_01 | 48.1 | 36.0 | 12.0 | 16.0 | 68.3 | -1.9 | 3.4% | N/A | N/A |
-| lt_ausys_acoustic | karalius_short_01 | 10.1 | 4.9 | 12.0 | 16.0 | 60.6 | +4.7 | 14.7% | N/A | N/A |
-| upelis_acoustic | karalius_short_01 | 12.7 | 7.3 | 14.0 | 16.0 | 59.4 | +5.5 | 32.7% | N/A | N/A |
-| paprika_refined | karalius_short_01 | 20.2 | 5.8 | 16.5 | 20.0 | 57.8 | -10.3 | 13.2% | N/A | N/A |
-| paprika_ct2_refined | karalius_short_01 | 12.7 | 4.9 | 16.0 | 20.0 | 60.0 | -9.4 | 13.2% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_short_01 | 13.9 | 6.0 | 15.5 | 18.5 | 63.2 | -7.5 | 13.2% | 0.376 | 11.95s |
-| paprika_ct2_fp16_refined | karalius_short_01 | 12.7 | 4.9 | 16.0 | 20.0 | 60.0 | -9.4 | 13.2% | N/A | N/A |
-| whisper_small_lt_refined | karalius_short_01 | 76.0 | 31.1 | 13.0 | 45.0 | 47.4 | -40.3 | 31.3% | N/A | N/A |
-| azuolas_refined | karalius_short_01 | 22.8 | 9.2 | 16.0 | 17.0 | 63.5 | -7.0 | 13.2% | N/A | N/A |
-| turbo_refined | karalius_short_01 | 39.2 | 16.5 | 12.0 | 13.5 | 56.2 | -7.7 | 1.9% | N/A | N/A |
-| svogunas_refined | karalius_short_01 | 48.1 | 36.0 | 16.0 | 22.0 | 65.9 | -16.9 | 2.2% | N/A | N/A |
-| lt_ausys_refined | karalius_short_01 | 10.1 | 4.9 | 14.0 | 22.0 | 59.2 | -11.2 | 13.2% | N/A | N/A |
-| upelis_refined | karalius_short_01 | 12.7 | 7.3 | 16.0 | 22.0 | 59.4 | -11.1 | 31.4% | N/A | N/A |
-| paprika_acoustic | karalius_short_04 | 17.4 | 6.2 | 15.0 | 18.0 | 79.5 | -35.5 | 4.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_short_04 | 6.5 | 1.0 | 14.0 | 16.0 | 82.2 | -15.7 | 3.8% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_short_04 | 10.9 | 3.8 | 15.0 | 18.0 | 81.4 | -16.3 | 3.8% | 0.568 | 11.57s |
-| paprika_ct2_fp16_acoustic | karalius_short_04 | 6.5 | 1.0 | 14.0 | 16.0 | 82.2 | -15.7 | 3.8% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_short_04 | 67.4 | 17.0 | 19.0 | 16.0 | 73.7 | -17.6 | 20.9% | N/A | N/A |
-| azuolas_acoustic | karalius_short_04 | 28.3 | 5.2 | 14.5 | 16.0 | 81.6 | -15.7 | 3.8% | N/A | N/A |
-| turbo_acoustic | karalius_short_04 | 39.1 | 9.7 | 14.5 | 17.0 | 73.3 | -16.4 | 3.6% | N/A | N/A |
-| svogunas_acoustic | karalius_short_04 | 19.6 | 6.6 | 14.5 | 18.5 | 78.9 | -36.7 | 3.8% | N/A | N/A |
-| lt_ausys_acoustic | karalius_short_04 | 13.0 | 4.2 | 15.0 | 16.0 | 81.0 | -16.2 | 3.6% | N/A | N/A |
-| upelis_acoustic | karalius_short_04 | 10.9 | 2.8 | 15.0 | 16.0 | 78.0 | -15.5 | 2.9% | N/A | N/A |
-| paprika_refined | karalius_short_04 | 17.4 | 6.2 | 13.0 | 20.0 | 71.8 | -49.8 | 1.8% | N/A | N/A |
-| paprika_ct2_refined | karalius_short_04 | 6.5 | 1.0 | 13.0 | 20.0 | 71.1 | -31.3 | 1.8% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_short_04 | 10.9 | 3.8 | 13.0 | 20.0 | 72.1 | -31.4 | 1.8% | 0.567 | 11.56s |
-| paprika_ct2_fp16_refined | karalius_short_04 | 6.5 | 1.0 | 13.0 | 20.0 | 71.1 | -31.3 | 1.8% | N/A | N/A |
-| whisper_small_lt_refined | karalius_short_04 | 67.4 | 17.0 | 22.0 | 17.0 | 63.2 | -38.6 | 19.3% | N/A | N/A |
-| azuolas_refined | karalius_short_04 | 28.3 | 5.2 | 13.0 | 20.0 | 73.7 | -30.1 | 1.8% | N/A | N/A |
-| turbo_refined | karalius_short_04 | 39.1 | 9.7 | 13.0 | 28.5 | 66.7 | -34.7 | 1.8% | N/A | N/A |
-| svogunas_refined | karalius_short_04 | 19.6 | 6.6 | 13.0 | 20.0 | 71.1 | -50.4 | 1.8% | N/A | N/A |
-| lt_ausys_refined | karalius_short_04 | 13.0 | 4.2 | 13.0 | 23.5 | 69.0 | -33.1 | 1.8% | N/A | N/A |
-| upelis_refined | karalius_short_04 | 10.9 | 2.8 | 13.0 | 27.0 | 68.3 | -33.4 | 1.4% | N/A | N/A |
-| paprika_acoustic | karalius_10s_01 | 12.1 | 3.7 | 12.0 | 7.0 | 93.1 | -1.0 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_10s_01 | 3.0 | 1.1 | 13.0 | 6.5 | 93.8 | -2.6 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_10s_01 | 6.1 | 2.6 | 13.0 | 6.5 | 93.8 | -2.6 | 22.1% | 0.541 | 5.04s |
-| paprika_ct2_fp16_acoustic | karalius_10s_01 | 3.0 | 1.1 | 13.0 | 6.5 | 93.8 | -2.6 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_10s_01 | 75.8 | 33.7 | 12.0 | 10.5 | 100.0 | +3.6 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_10s_01 | 15.2 | 4.2 | 12.0 | 6.0 | 93.1 | -0.1 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_10s_01 | 33.3 | 13.7 | 14.0 | 8.5 | 95.5 | -1.5 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_10s_01 | 18.2 | 7.9 | 11.0 | 9.0 | 96.3 | -1.1 | 22.1% | N/A | N/A |
-| lt_ausys_acoustic | karalius_10s_01 | 6.1 | 4.2 | 14.0 | 6.0 | 93.5 | -1.8 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_10s_01 | 6.1 | 3.7 | 14.0 | 7.0 | 93.5 | -2.7 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_10s_01 | 12.1 | 3.7 | 12.0 | 9.0 | 89.7 | -10.8 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_10s_01 | 3.0 | 1.1 | 13.0 | 10.0 | 90.6 | -11.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_10s_01 | 6.1 | 2.6 | 13.0 | 10.0 | 90.6 | -11.0 | 8.5% | 0.541 | 5.04s |
-| paprika_ct2_fp16_refined | karalius_10s_01 | 3.0 | 1.1 | 13.0 | 10.0 | 90.6 | -11.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_10s_01 | 75.8 | 33.7 | 14.0 | 14.0 | 100.0 | -3.4 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_10s_01 | 15.2 | 4.2 | 12.0 | 10.0 | 89.7 | -10.4 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_10s_01 | 33.3 | 13.7 | 13.0 | 9.0 | 95.5 | -12.0 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_10s_01 | 18.2 | 7.9 | 12.0 | 9.0 | 92.6 | -11.9 | 8.5% | N/A | N/A |
-| lt_ausys_refined | karalius_10s_01 | 6.1 | 4.2 | 14.0 | 10.0 | 93.5 | -8.4 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_10s_01 | 6.1 | 3.7 | 14.0 | 10.0 | 90.3 | -11.0 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_10s_02 | 33.3 | 9.7 | 8.0 | 15.0 | 92.0 | -10.9 | 8.2% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_10s_02 | 12.1 | 4.6 | 9.0 | 15.5 | 90.0 | -14.3 | 8.2% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_10s_02 | 21.2 | 8.7 | 8.0 | 16.5 | 85.7 | -18.3 | 8.2% | 1.061 | 10.94s |
-| paprika_ct2_fp16_acoustic | karalius_10s_02 | 18.2 | 7.1 | 8.0 | 16.5 | 89.3 | -15.6 | 8.2% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_10s_02 | 72.7 | 25.0 | 14.0 | 15.0 | 100.0 | -13.0 | 8.2% | N/A | N/A |
-| azuolas_acoustic | karalius_10s_02 | 21.2 | 8.7 | 14.5 | 15.0 | 89.3 | -10.7 | 8.2% | N/A | N/A |
-| turbo_acoustic | karalius_10s_02 | 24.2 | 7.7 | 8.0 | 16.0 | 92.0 | -11.6 | 8.2% | N/A | N/A |
-| svogunas_acoustic | karalius_10s_02 | 24.2 | 8.7 | 9.0 | 15.5 | 88.5 | -11.9 | 8.2% | N/A | N/A |
-| lt_ausys_acoustic | karalius_10s_02 | 21.2 | 7.7 | 8.0 | 17.0 | 88.9 | -19.1 | 6.5% | N/A | N/A |
-| upelis_acoustic | karalius_10s_02 | 9.1 | 5.6 | 9.0 | 18.5 | 83.3 | +10.7 | 75.6% | N/A | N/A |
-| paprika_refined | karalius_10s_02 | 33.3 | 9.7 | 10.0 | 23.0 | 72.0 | -20.0 | 4.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_10s_02 | 12.1 | 4.6 | 10.0 | 22.5 | 66.7 | -25.9 | 4.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_10s_02 | 21.2 | 8.7 | 9.5 | 26.5 | 67.9 | -28.0 | 4.0% | 1.061 | 10.94s |
-| paprika_ct2_fp16_refined | karalius_10s_02 | 18.2 | 7.1 | 9.5 | 26.5 | 67.9 | -27.3 | 4.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_10s_02 | 72.7 | 25.0 | 9.0 | 23.0 | 77.8 | -26.0 | 4.0% | N/A | N/A |
-| azuolas_refined | karalius_10s_02 | 21.2 | 8.7 | 11.0 | 22.5 | 71.4 | -19.5 | 4.0% | N/A | N/A |
-| turbo_refined | karalius_10s_02 | 24.2 | 7.7 | 9.0 | 23.0 | 72.0 | -20.7 | 4.0% | N/A | N/A |
-| svogunas_refined | karalius_10s_02 | 24.2 | 8.7 | 10.0 | 26.5 | 73.1 | -20.6 | 4.0% | N/A | N/A |
-| lt_ausys_refined | karalius_10s_02 | 21.2 | 7.7 | 10.0 | 23.0 | 74.1 | -30.0 | 2.3% | N/A | N/A |
-| upelis_refined | karalius_10s_02 | 9.1 | 5.6 | 10.0 | 30.0 | 66.7 | -1.0 | 71.5% | N/A | N/A |
-| paprika_acoustic | karalius_10s_03 | 23.3 | 8.2 | 15.5 | 20.0 | 79.2 | -25.3 | 3.4% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_10s_03 | 6.7 | 1.2 | 16.5 | 19.0 | 82.1 | -23.0 | 3.4% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_10s_03 | 6.7 | 1.2 | 16.5 | 19.0 | 82.1 | -23.0 | 3.4% | 1.085 | 11.09s |
-| paprika_ct2_fp16_acoustic | karalius_10s_03 | 10.0 | 2.9 | 17.0 | 20.0 | 81.5 | -23.7 | 3.4% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_10s_03 | 46.7 | 17.0 | 20.5 | 21.0 | 75.0 | -30.5 | 3.4% | N/A | N/A |
-| azuolas_acoustic | karalius_10s_03 | 83.3 | 70.2 | 15.0 | 21.0 | 60.0 | -39.2 | 49.6% | N/A | N/A |
-| turbo_acoustic | karalius_10s_03 | 36.7 | 16.4 | 19.0 | 18.0 | 78.9 | -15.4 | 26.4% | N/A | N/A |
-| svogunas_acoustic | karalius_10s_03 | 20.0 | 7.0 | 15.0 | 18.0 | 84.0 | -21.0 | 3.4% | N/A | N/A |
-| lt_ausys_acoustic | karalius_10s_03 | 10.0 | 3.5 | 16.5 | 19.0 | 82.1 | -23.0 | 3.4% | N/A | N/A |
-| upelis_acoustic | karalius_10s_03 | 0.0 | 0.0 | 16.5 | 17.0 | 83.3 | -22.0 | 3.4% | N/A | N/A |
-| paprika_refined | karalius_10s_03 | 23.3 | 8.2 | 13.5 | 25.0 | 70.8 | -37.3 | 3.3% | N/A | N/A |
-| paprika_ct2_refined | karalius_10s_03 | 6.7 | 1.2 | 14.5 | 29.0 | 67.9 | -39.7 | 3.3% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_10s_03 | 6.7 | 1.2 | 14.5 | 29.0 | 67.9 | -39.7 | 3.3% | 1.085 | 11.09s |
-| paprika_ct2_fp16_refined | karalius_10s_03 | 10.0 | 2.9 | 15.0 | 29.0 | 66.7 | -39.3 | 3.3% | N/A | N/A |
-| whisper_small_lt_refined | karalius_10s_03 | 46.7 | 17.0 | 18.5 | 33.0 | 56.2 | -45.1 | 3.3% | N/A | N/A |
-| azuolas_refined | karalius_10s_03 | 83.3 | 70.2 | 13.0 | 58.0 | 40.0 | -58.8 | 49.6% | N/A | N/A |
-| turbo_refined | karalius_10s_03 | 36.7 | 16.4 | 17.0 | 22.0 | 68.4 | -26.7 | 26.4% | N/A | N/A |
-| svogunas_refined | karalius_10s_03 | 20.0 | 7.0 | 13.0 | 22.0 | 76.0 | -35.2 | 3.3% | N/A | N/A |
-| lt_ausys_refined | karalius_10s_03 | 10.0 | 3.5 | 14.5 | 29.0 | 67.9 | -39.7 | 3.3% | N/A | N/A |
-| upelis_refined | karalius_10s_03 | 0.0 | 0.0 | 14.5 | 28.5 | 70.0 | -37.3 | 3.3% | N/A | N/A |
-| paprika_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | -64.8 | 1.1% | 0.586 | 5.75s |
-| paprika_ct2_fp16_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_10s_04 | 70.6 | 31.7 | 28.0 | 92.0 | 20.0 | -98.8 | 0.6% | N/A | N/A |
-| azuolas_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
-| turbo_acoustic | karalius_10s_04 | 17.6 | 5.9 | 16.5 | 31.5 | 57.1 | -48.5 | 1.1% | N/A | N/A |
-| svogunas_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
-| lt_ausys_acoustic | karalius_10s_04 | 17.6 | 3.0 | 16.5 | 42.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
-| upelis_acoustic | karalius_10s_04 | 11.8 | 4.0 | 15.0 | 35.0 | 53.3 | -50.6 | 1.1% | N/A | N/A |
-| paprika_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | -85.8 | 0.8% | N/A | N/A |
-| paprika_ct2_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | -85.8 | 0.8% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | -85.8 | 0.8% | 0.585 | 5.75s |
-| paprika_ct2_fp16_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | -85.8 | 0.8% | N/A | N/A |
-| whisper_small_lt_refined | karalius_10s_04 | 70.6 | 31.7 | 28.0 | 137.0 | 20.0 | -127.4 | 0.3% | N/A | N/A |
-| azuolas_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | -85.8 | 0.8% | N/A | N/A |
-| turbo_refined | karalius_10s_04 | 17.6 | 5.9 | 29.5 | 47.5 | 50.0 | -66.1 | 0.8% | N/A | N/A |
-| svogunas_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | -85.8 | 0.8% | N/A | N/A |
-| lt_ausys_refined | karalius_10s_04 | 17.6 | 3.0 | 29.5 | 57.5 | 43.8 | -85.8 | 0.8% | N/A | N/A |
-| upelis_refined | karalius_10s_04 | 11.8 | 4.0 | 28.0 | 54.0 | 46.7 | -69.9 | 0.8% | N/A | N/A |
-| paprika_acoustic | karalius_10s_05 | 15.8 | 2.4 | 16.5 | 27.5 | 62.5 | -54.9 | 5.6% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_10s_05 | 0.0 | 0.0 | 15.0 | 26.0 | 63.2 | -42.4 | 5.6% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_10s_05 | 10.5 | 1.6 | 15.0 | 26.0 | 64.7 | -53.2 | 5.6% | 0.708 | 7.51s |
-| paprika_ct2_fp16_acoustic | karalius_10s_05 | 10.5 | 1.6 | 15.0 | 26.0 | 64.7 | -53.2 | 5.6% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_10s_05 | 36.8 | 11.2 | 15.0 | 25.5 | 66.7 | -35.8 | 2.5% | N/A | N/A |
-| azuolas_acoustic | karalius_10s_05 | 10.5 | 8.8 | 18.0 | 26.0 | 64.7 | -38.4 | 5.6% | N/A | N/A |
-| turbo_acoustic | karalius_10s_05 | 21.1 | 5.6 | 15.0 | 29.0 | 60.0 | -58.3 | 2.5% | N/A | N/A |
-| svogunas_acoustic | karalius_10s_05 | 15.8 | 3.2 | 16.5 | 27.5 | 62.5 | -54.9 | 4.8% | N/A | N/A |
-| lt_ausys_acoustic | karalius_10s_05 | 0.0 | 0.0 | 15.0 | 26.0 | 63.2 | -42.4 | 5.6% | N/A | N/A |
-| upelis_acoustic | karalius_10s_05 | 0.0 | 0.0 | 15.0 | 26.0 | 63.2 | -42.4 | 5.6% | N/A | N/A |
-| paprika_refined | karalius_10s_05 | 15.8 | 2.4 | 17.5 | 37.0 | 50.0 | -68.6 | 5.2% | N/A | N/A |
-| paprika_ct2_refined | karalius_10s_05 | 0.0 | 0.0 | 17.0 | 35.0 | 52.6 | -54.1 | 5.2% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_10s_05 | 10.5 | 1.6 | 17.0 | 35.0 | 52.9 | -65.5 | 5.2% | 0.708 | 7.51s |
-| paprika_ct2_fp16_refined | karalius_10s_05 | 10.5 | 1.6 | 17.0 | 35.0 | 52.9 | -65.5 | 5.2% | N/A | N/A |
-| whisper_small_lt_refined | karalius_10s_05 | 36.8 | 11.2 | 21.5 | 31.5 | 58.3 | -47.4 | 2.1% | N/A | N/A |
-| azuolas_refined | karalius_10s_05 | 10.5 | 8.8 | 18.0 | 35.0 | 52.9 | -49.4 | 5.2% | N/A | N/A |
-| turbo_refined | karalius_10s_05 | 21.1 | 5.6 | 18.0 | 39.0 | 46.7 | -73.7 | 2.1% | N/A | N/A |
-| svogunas_refined | karalius_10s_05 | 15.8 | 3.2 | 17.5 | 37.0 | 50.0 | -68.6 | 4.4% | N/A | N/A |
-| lt_ausys_refined | karalius_10s_05 | 0.0 | 0.0 | 17.0 | 35.0 | 52.6 | -54.1 | 5.2% | N/A | N/A |
-| upelis_refined | karalius_10s_05 | 0.0 | 0.0 | 17.0 | 35.0 | 52.6 | -54.1 | 5.2% | N/A | N/A |
-| paprika_acoustic | karalius_prof_01 | 0.0 | 0.0 | 17.0 | 28.0 | 90.9 | -27.9 | 2.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_01 | 0.0 | 0.0 | 17.0 | 28.0 | 90.9 | -27.9 | 2.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_prof_01 | 18.2 | 1.4 | 9.0 | 26.0 | 88.9 | -26.7 | 2.0% | 0.783 | 4.71s |
-| paprika_ct2_fp16_acoustic | karalius_prof_01 | 0.0 | 0.0 | 17.0 | 28.0 | 90.9 | -27.9 | 2.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_01 | 63.6 | 17.8 | 13.0 | 18.5 | 75.0 | -31.2 | 2.0% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_01 | 9.1 | 2.7 | 18.0 | 27.0 | 90.0 | -26.8 | 2.0% | N/A | N/A |
-| turbo_acoustic | karalius_prof_01 | 45.5 | 8.2 | 14.0 | 22.0 | 100.0 | -17.5 | 2.0% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_01 | 27.3 | 2.7 | 9.0 | 22.5 | 87.5 | -26.0 | 2.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_01 | 0.0 | 0.0 | 17.0 | 28.0 | 90.9 | -27.9 | 2.0% | N/A | N/A |
-| upelis_acoustic | karalius_prof_01 | 9.1 | 1.4 | 13.0 | 27.0 | 90.0 | -27.5 | 2.0% | N/A | N/A |
-| paprika_refined | karalius_prof_01 | 0.0 | 0.0 | 19.0 | 39.0 | 54.5 | -43.7 | 2.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_01 | 0.0 | 0.0 | 19.0 | 39.0 | 54.5 | -43.7 | 2.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_prof_01 | 18.2 | 1.4 | 18.0 | 39.0 | 55.6 | -39.8 | 2.0% | 0.782 | 4.71s |
-| paprika_ct2_fp16_refined | karalius_prof_01 | 0.0 | 0.0 | 19.0 | 39.0 | 54.5 | -43.7 | 2.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_01 | 63.6 | 17.8 | 14.5 | 44.5 | 50.0 | -47.5 | 2.0% | N/A | N/A |
-| azuolas_refined | karalius_prof_01 | 9.1 | 2.7 | 19.0 | 46.5 | 50.0 | -44.2 | 2.0% | N/A | N/A |
-| turbo_refined | karalius_prof_01 | 45.5 | 8.2 | 18.5 | 46.5 | 50.0 | -37.2 | 2.0% | N/A | N/A |
-| svogunas_refined | karalius_prof_01 | 27.3 | 2.7 | 15.5 | 47.5 | 50.0 | -40.7 | 2.0% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_01 | 0.0 | 0.0 | 19.0 | 39.0 | 54.5 | -43.7 | 2.0% | N/A | N/A |
-| upelis_refined | karalius_prof_01 | 9.1 | 1.4 | 18.5 | 47.5 | 50.0 | -44.9 | 2.0% | N/A | N/A |
-| paprika_acoustic | orlauskas_prof_02 | 14.3 | 5.0 | 11.0 | 9.0 | 100.0 | -0.5 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | orlauskas_prof_02 | 14.3 | 3.8 | 11.0 | 9.0 | 100.0 | -0.5 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | orlauskas_prof_02 | 14.3 | 5.0 | 11.0 | 9.0 | 100.0 | -0.5 | 0.0% | 1.946 | 6.19s |
-| paprika_ct2_fp16_acoustic | orlauskas_prof_02 | 14.3 | 5.0 | 11.0 | 9.0 | 100.0 | -0.5 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | orlauskas_prof_02 | 71.4 | 22.5 | 11.0 | 10.0 | 100.0 | +6.3 | 0.0% | N/A | N/A |
-| azuolas_acoustic | orlauskas_prof_02 | 7.1 | 2.5 | 11.0 | 10.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
-| turbo_acoustic | orlauskas_prof_02 | 35.7 | 10.0 | 11.0 | 10.0 | 100.0 | -0.3 | 0.0% | N/A | N/A |
-| svogunas_acoustic | orlauskas_prof_02 | 14.3 | 7.5 | 11.0 | 9.0 | 100.0 | -0.5 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | orlauskas_prof_02 | 7.1 | 2.5 | 11.0 | 10.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
-| upelis_acoustic | orlauskas_prof_02 | 7.1 | 2.5 | 11.0 | 10.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
-| paprika_refined | orlauskas_prof_02 | 14.3 | 5.0 | 11.5 | 15.5 | 91.7 | +0.1 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | orlauskas_prof_02 | 14.3 | 3.8 | 11.5 | 15.5 | 91.7 | +0.1 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | orlauskas_prof_02 | 14.3 | 5.0 | 11.5 | 15.5 | 91.7 | +0.1 | 0.0% | 1.945 | 6.19s |
-| paprika_ct2_fp16_refined | orlauskas_prof_02 | 14.3 | 5.0 | 11.5 | 15.5 | 91.7 | +0.1 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | orlauskas_prof_02 | 71.4 | 22.5 | 13.0 | 18.5 | 100.0 | +4.3 | 0.0% | N/A | N/A |
-| azuolas_refined | orlauskas_prof_02 | 7.1 | 2.5 | 13.0 | 17.0 | 92.3 | -1.5 | 0.0% | N/A | N/A |
-| turbo_refined | orlauskas_prof_02 | 35.7 | 10.0 | 13.0 | 17.0 | 88.9 | +0.9 | 0.0% | N/A | N/A |
-| svogunas_refined | orlauskas_prof_02 | 14.3 | 7.5 | 11.5 | 15.5 | 91.7 | +0.1 | 0.0% | N/A | N/A |
-| lt_ausys_refined | orlauskas_prof_02 | 7.1 | 2.5 | 13.0 | 17.0 | 92.3 | -1.5 | 0.0% | N/A | N/A |
-| upelis_refined | orlauskas_prof_02 | 7.1 | 2.5 | 13.0 | 17.0 | 92.3 | -1.5 | 0.0% | N/A | N/A |
-| paprika_acoustic | orlauskas_prof_03 | 13.3 | 2.3 | 8.0 | 14.0 | 92.3 | -27.1 | 1.7% | N/A | N/A |
-| paprika_ct2_acoustic | orlauskas_prof_03 | 26.7 | 5.8 | 0.0 | 16.0 | 90.9 | -31.0 | 1.7% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | orlauskas_prof_03 | 20.0 | 3.5 | 4.0 | 15.0 | 91.7 | -28.4 | 1.7% | 0.803 | 4.03s |
-| paprika_ct2_fp16_acoustic | orlauskas_prof_03 | 13.3 | 2.3 | 8.0 | 14.0 | 92.3 | -27.1 | 1.7% | N/A | N/A |
-| whisper_small_lt_acoustic | orlauskas_prof_03 | 66.7 | 18.4 | 14.0 | 12.0 | 100.0 | -13.2 | 1.7% | N/A | N/A |
-| azuolas_acoustic | orlauskas_prof_03 | 6.7 | 2.3 | 8.0 | 14.0 | 86.7 | -21.3 | 1.7% | N/A | N/A |
-| turbo_acoustic | orlauskas_prof_03 | 40.0 | 9.2 | 0.0 | 32.0 | 77.8 | -28.4 | 1.7% | N/A | N/A |
-| svogunas_acoustic | orlauskas_prof_03 | 20.0 | 3.5 | 4.0 | 15.0 | 91.7 | -28.4 | 1.7% | N/A | N/A |
-| lt_ausys_acoustic | orlauskas_prof_03 | 6.7 | 1.1 | 8.0 | 13.0 | 85.7 | -25.7 | 1.7% | N/A | N/A |
-| upelis_acoustic | orlauskas_prof_03 | 0.0 | 0.0 | 8.0 | 14.0 | 86.7 | -21.3 | 1.7% | N/A | N/A |
-| paprika_refined | orlauskas_prof_03 | 13.3 | 2.3 | 6.0 | 21.0 | 84.6 | -36.2 | 1.6% | N/A | N/A |
-| paprika_ct2_refined | orlauskas_prof_03 | 26.7 | 5.8 | 6.0 | 33.0 | 81.8 | -41.8 | 1.6% | N/A | N/A |
-| paprika_ct2_prompt_refined | orlauskas_prof_03 | 20.0 | 3.5 | 6.0 | 24.0 | 83.3 | -37.5 | 1.6% | 0.803 | 4.03s |
-| paprika_ct2_fp16_refined | orlauskas_prof_03 | 13.3 | 2.3 | 6.0 | 21.0 | 84.6 | -36.2 | 1.6% | N/A | N/A |
-| whisper_small_lt_refined | orlauskas_prof_03 | 66.7 | 18.4 | 13.0 | 15.0 | 80.0 | -13.8 | 1.6% | N/A | N/A |
-| azuolas_refined | orlauskas_prof_03 | 6.7 | 2.3 | 8.0 | 21.0 | 80.0 | -29.1 | 1.6% | N/A | N/A |
-| turbo_refined | orlauskas_prof_03 | 40.0 | 9.2 | 6.0 | 33.0 | 77.8 | -48.8 | 1.6% | N/A | N/A |
-| svogunas_refined | orlauskas_prof_03 | 20.0 | 3.5 | 6.0 | 24.0 | 83.3 | -37.5 | 1.6% | N/A | N/A |
-| lt_ausys_refined | orlauskas_prof_03 | 6.7 | 1.1 | 7.0 | 18.5 | 78.6 | -34.8 | 1.6% | N/A | N/A |
-| upelis_refined | orlauskas_prof_03 | 0.0 | 0.0 | 8.0 | 21.0 | 80.0 | -29.1 | 1.6% | N/A | N/A |
-| paprika_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 9.0 | 12.0 | 100.0 | -6.9 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 9.0 | 12.0 | 100.0 | -6.9 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 9.0 | 12.0 | 100.0 | -6.9 | 0.0% | 1.096 | 4.02s |
-| paprika_ct2_fp16_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 9.0 | 12.0 | 100.0 | -6.9 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | orlauskas_prof_04 | 80.0 | 33.3 | 20.0 | 8.5 | 100.0 | +3.5 | 0.0% | N/A | N/A |
-| azuolas_acoustic | orlauskas_prof_04 | 30.0 | 5.0 | 9.0 | 12.0 | 100.0 | -8.3 | 0.0% | N/A | N/A |
-| turbo_acoustic | orlauskas_prof_04 | 40.0 | 21.7 | 1.0 | 12.0 | 100.0 | -8.3 | 0.0% | N/A | N/A |
-| svogunas_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 9.0 | 12.0 | 100.0 | -6.9 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 19.5 | 11.0 | 87.5 | -6.0 | 0.0% | N/A | N/A |
-| upelis_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 11.5 | 14.0 | 87.5 | -9.2 | 0.0% | N/A | N/A |
-| paprika_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.0 | 23.0 | 77.8 | -31.2 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.0 | 23.0 | 77.8 | -31.2 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.0 | 23.0 | 77.8 | -31.2 | 0.0% | 1.095 | 4.02s |
-| paprika_ct2_fp16_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.0 | 23.0 | 77.8 | -31.2 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | orlauskas_prof_04 | 80.0 | 33.3 | 19.5 | 25.0 | 100.0 | -25.0 | 0.0% | N/A | N/A |
-| azuolas_refined | orlauskas_prof_04 | 30.0 | 5.0 | 24.0 | 23.0 | 71.4 | -33.4 | 0.0% | N/A | N/A |
-| turbo_refined | orlauskas_prof_04 | 40.0 | 21.7 | 24.0 | 23.0 | 71.4 | -33.4 | 0.0% | N/A | N/A |
-| svogunas_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.0 | 23.0 | 77.8 | -31.2 | 0.0% | N/A | N/A |
-| lt_ausys_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.5 | 21.0 | 50.0 | -31.5 | 0.0% | N/A | N/A |
-| upelis_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.5 | 21.0 | 62.5 | -31.2 | 0.0% | N/A | N/A |
-| paprika_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | -44.7 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | -44.7 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | -44.7 | 0.0% | 2.022 | 5.91s |
-| paprika_ct2_fp16_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | -44.7 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | orlauskas_prof_05 | 25.0 | 5.4 | 15.5 | 22.5 | 66.7 | -40.7 | 0.0% | N/A | N/A |
-| azuolas_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | -44.7 | 0.0% | N/A | N/A |
-| turbo_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | -44.7 | 0.0% | N/A | N/A |
-| svogunas_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | -44.7 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | -44.7 | 0.0% | N/A | N/A |
-| upelis_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | -44.7 | 0.0% | N/A | N/A |
-| paprika_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | -81.6 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | -81.6 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | -81.6 | 0.0% | 2.021 | 5.91s |
-| paprika_ct2_fp16_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | -81.6 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | orlauskas_prof_05 | 25.0 | 5.4 | 15.5 | 55.5 | 33.3 | -75.3 | 0.0% | N/A | N/A |
-| azuolas_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | -81.6 | 0.0% | N/A | N/A |
-| turbo_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | -81.6 | 0.0% | N/A | N/A |
-| svogunas_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | -81.6 | 0.0% | N/A | N/A |
-| lt_ausys_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | -81.6 | 0.0% | N/A | N/A |
-| upelis_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | -81.6 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_prof_02 | 26.7 | 5.6 | 15.0 | 9.0 | 90.9 | -3.0 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_02 | 13.3 | 1.9 | 5.0 | 4.0 | 92.3 | -3.2 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_prof_02 | 0.0 | 0.0 | 5.0 | 7.0 | 93.3 | -2.1 | 0.0% | 2.366 | 12.42s |
-| paprika_ct2_fp16_acoustic | karalius_prof_02 | 13.3 | 1.9 | 5.0 | 4.0 | 92.3 | -3.2 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_02 | 60.0 | 14.8 | 16.0 | 10.0 | 83.3 | -10.5 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_02 | 53.3 | 41.7 | 15.0 | 16.0 | 85.7 | -6.1 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_prof_02 | 33.3 | 11.1 | 10.0 | 3.5 | 90.0 | -4.4 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_02 | 40.0 | 8.3 | 15.5 | 12.5 | 90.0 | -3.3 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_02 | 13.3 | 2.8 | 5.0 | 4.0 | 92.3 | -3.2 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_prof_02 | 13.3 | 1.9 | 5.0 | 4.0 | 92.3 | -3.2 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_prof_02 | 26.7 | 5.6 | 9.0 | 26.0 | 72.7 | -14.8 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_02 | 13.3 | 1.9 | 2.0 | 24.0 | 84.6 | -8.9 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_prof_02 | 0.0 | 0.0 | 5.0 | 23.0 | 80.0 | -9.5 | 0.0% | 2.366 | 12.42s |
-| paprika_ct2_fp16_refined | karalius_prof_02 | 13.3 | 1.9 | 2.0 | 24.0 | 84.6 | -8.9 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_02 | 60.0 | 14.8 | 13.0 | 28.5 | 66.7 | -16.5 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_prof_02 | 53.3 | 41.7 | 9.0 | 26.0 | 71.4 | -17.3 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_prof_02 | 33.3 | 11.1 | 7.0 | 28.0 | 80.0 | -14.7 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_prof_02 | 40.0 | 8.3 | 9.5 | 25.0 | 70.0 | -19.3 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_02 | 13.3 | 2.8 | 2.0 | 24.0 | 84.6 | -8.9 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_prof_02 | 13.3 | 1.9 | 2.0 | 24.0 | 84.6 | -8.9 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_prof_03 | 0.0 | 0.0 | 8.5 | 4.0 | 100.0 | -11.6 | 3.1% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_03 | 6.2 | 1.2 | 7.0 | 3.0 | 100.0 | -11.2 | 3.1% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_prof_03 | 0.0 | 0.0 | 8.5 | 4.0 | 100.0 | -11.6 | 3.1% | 2.326 | 13.14s |
-| paprika_ct2_fp16_acoustic | karalius_prof_03 | 6.2 | 1.2 | 7.0 | 3.0 | 100.0 | -11.2 | 3.1% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_03 | 62.5 | 33.7 | 8.5 | 7.5 | 83.3 | +161.7 | 51.1% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_03 | 0.0 | 0.0 | 8.5 | 4.0 | 100.0 | -11.6 | 3.1% | N/A | N/A |
-| turbo_acoustic | karalius_prof_03 | 12.5 | 1.2 | 7.0 | 4.0 | 100.0 | -12.0 | 3.1% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_03 | 18.8 | 4.8 | 8.5 | 1.5 | 100.0 | -9.4 | 3.1% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_03 | 6.2 | 2.4 | 7.0 | 3.0 | 100.0 | -11.2 | 3.1% | N/A | N/A |
-| upelis_acoustic | karalius_prof_03 | 0.0 | 0.0 | 8.5 | 4.0 | 100.0 | -11.6 | 3.1% | N/A | N/A |
-| paprika_refined | karalius_prof_03 | 0.0 | 0.0 | 11.0 | 8.5 | 100.0 | -12.9 | 1.9% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_03 | 6.2 | 1.2 | 10.0 | 8.0 | 100.0 | -12.6 | 1.9% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_prof_03 | 0.0 | 0.0 | 11.0 | 8.5 | 100.0 | -12.9 | 1.9% | 2.326 | 13.14s |
-| paprika_ct2_fp16_refined | karalius_prof_03 | 6.2 | 1.2 | 10.0 | 8.0 | 100.0 | -12.6 | 1.9% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_03 | 62.5 | 33.7 | 6.5 | 30.0 | 83.3 | +143.8 | 50.0% | N/A | N/A |
-| azuolas_refined | karalius_prof_03 | 0.0 | 0.0 | 11.0 | 8.5 | 100.0 | -12.9 | 1.9% | N/A | N/A |
-| turbo_refined | karalius_prof_03 | 12.5 | 1.2 | 10.0 | 8.5 | 100.0 | -13.4 | 1.9% | N/A | N/A |
-| svogunas_refined | karalius_prof_03 | 18.8 | 4.8 | 10.0 | 8.0 | 100.0 | -10.9 | 1.9% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_03 | 6.2 | 2.4 | 10.0 | 8.0 | 100.0 | -12.6 | 1.9% | N/A | N/A |
-| upelis_refined | karalius_prof_03 | 0.0 | 0.0 | 11.0 | 8.5 | 100.0 | -12.9 | 1.9% | N/A | N/A |
-| paprika_acoustic | karalius_prof_04 | 6.2 | 1.1 | 5.0 | 5.0 | 100.0 | -1.3 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 5.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_04 | 6.2 | 4.4 | 5.0 | 5.0 | 100.0 | -1.1 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_04 | 50.0 | 20.9 | 5.0 | 5.0 | 100.0 | +6.0 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_04 | 6.2 | 2.2 | 5.0 | 5.0 | 100.0 | -1.3 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_prof_04 | 25.0 | 14.3 | 5.0 | 4.5 | 100.0 | -1.7 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 5.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 5.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 5.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_prof_04 | 6.2 | 1.1 | 5.0 | 15.0 | 100.0 | -7.6 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 15.0 | 100.0 | -7.1 | 0.0% | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_04 | 6.2 | 4.4 | 5.0 | 15.0 | 100.0 | -6.6 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_04 | 50.0 | 20.9 | 5.0 | 15.0 | 100.0 | -2.7 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_prof_04 | 6.2 | 2.2 | 5.0 | 15.0 | 100.0 | -7.6 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_prof_04 | 25.0 | 14.3 | 5.0 | 15.0 | 100.0 | -12.8 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 15.0 | 100.0 | -7.1 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 15.0 | 100.0 | -7.1 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 15.0 | 100.0 | -7.1 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_prof_05 | 7.7 | 2.2 | 30.5 | 24.5 | 66.7 | +1.3 | 0.4% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_05 | 15.4 | 4.3 | 30.5 | 24.5 | 66.7 | +1.3 | 0.4% | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 24.0 | 72.7 | -8.5 | 0.4% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_05 | 69.2 | 17.4 | 42.0 | 27.0 | 60.0 | -17.8 | 0.4% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_05 | 15.4 | 4.3 | 14.0 | 25.0 | 72.7 | -9.8 | 0.4% | N/A | N/A |
-| turbo_acoustic | karalius_prof_05 | 23.1 | 4.3 | 40.5 | 26.0 | 60.0 | +2.9 | 0.4% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 24.0 | 72.7 | -8.5 | 0.4% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 24.0 | 72.7 | -8.5 | 0.4% | N/A | N/A |
-| upelis_acoustic | karalius_prof_05 | 23.1 | 9.8 | 13.0 | 24.5 | 80.0 | -13.5 | 0.4% | N/A | N/A |
-| paprika_refined | karalius_prof_05 | 7.7 | 2.2 | 37.0 | 34.5 | 58.3 | -18.3 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_05 | 15.4 | 4.3 | 37.0 | 34.5 | 58.3 | -18.3 | 0.0% | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 32.0 | 63.6 | -26.1 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_05 | 69.2 | 17.4 | 52.0 | 46.0 | 40.0 | -39.2 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_prof_05 | 15.4 | 4.3 | 35.0 | 32.0 | 63.6 | -26.1 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_prof_05 | 23.1 | 4.3 | 44.0 | 37.5 | 50.0 | -21.7 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 32.0 | 63.6 | -26.1 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 32.0 | 63.6 | -26.1 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_prof_05 | 23.1 | 9.8 | 27.5 | 34.5 | 70.0 | -28.4 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | 0.480 | 3.79s |
-| paprika_ct2_fp16_acoustic | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_06 | 58.8 | 16.7 | 0.0 | 0.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_06 | 17.6 | 5.3 | 0.0 | 0.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_prof_06 | 35.3 | 8.8 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_06 | 11.8 | 2.6 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_06 | 5.9 | 0.9 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_prof_06 | 11.8 | 3.5 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 7.0 | 100.0 | -7.9 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 7.0 | 100.0 | -7.9 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 7.0 | 100.0 | -7.9 | 0.0% | 0.480 | 3.79s |
-| paprika_ct2_fp16_refined | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 7.0 | 100.0 | -7.9 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_06 | 58.8 | 16.7 | 1.0 | 3.0 | 100.0 | -12.3 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_prof_06 | 17.6 | 5.3 | 0.5 | 8.0 | 100.0 | -8.7 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_prof_06 | 35.3 | 8.8 | 1.0 | 3.0 | 100.0 | -7.7 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_prof_06 | 11.8 | 2.6 | 1.0 | 5.0 | 100.0 | -8.9 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_06 | 5.9 | 0.9 | 0.5 | 7.0 | 100.0 | -8.1 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_prof_06 | 11.8 | 3.5 | 1.0 | 7.0 | 100.0 | -8.1 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_silence_01 | 50.0 | 55.6 | 5345.0 | 459.0 | 0.0 | -459.0 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_silence_01 | 50.0 | 55.6 | 5345.0 | 459.0 | 0.0 | -459.0 | 0.0% | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_silence_01 | 50.0 | 55.6 | 5345.0 | 459.0 | 0.0 | -459.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_silence_01 | 50.0 | 55.6 | 5345.0 | 459.0 | 0.0 | -459.0 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_silence_01 | 50.0 | 55.6 | 5345.0 | 459.0 | 0.0 | -459.0 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_silence_01 | 100.0 | 77.8 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| svogunas_acoustic | karalius_silence_01 | 650.0 | 788.9 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| lt_ausys_acoustic | karalius_silence_01 | 100.0 | 66.7 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| upelis_acoustic | karalius_silence_01 | 50.0 | 55.6 | 5345.0 | 459.0 | 0.0 | -459.0 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_silence_01 | 50.0 | 55.6 | 5320.0 | 461.0 | 0.0 | -461.0 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_silence_01 | 50.0 | 55.6 | 5320.0 | 461.0 | 0.0 | -461.0 | 0.0% | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_silence_01 | 50.0 | 55.6 | 5320.0 | 461.0 | 0.0 | -461.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_silence_01 | 50.0 | 55.6 | 5320.0 | 461.0 | 0.0 | -461.0 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_silence_01 | 50.0 | 55.6 | 5320.0 | 461.0 | 0.0 | -461.0 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_silence_01 | 100.0 | 77.8 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| svogunas_refined | karalius_silence_01 | 650.0 | 788.9 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| lt_ausys_refined | karalius_silence_01 | 100.0 | 66.7 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| upelis_refined | karalius_silence_01 | 50.0 | 55.6 | 5320.0 | 461.0 | 0.0 | -461.0 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_silence_02 | 20.0 | 12.9 | 18.0 | 5.0 | 80.0 | -58.8 | 0.8% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_silence_02 | 20.0 | 12.9 | 18.0 | 5.0 | 80.0 | -58.8 | 0.8% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_silence_02 | 40.0 | 22.6 | 39.0 | 0.0 | 66.7 | +4.7 | 100.0% | 0.560 | 4.12s |
-| paprika_ct2_fp16_acoustic | karalius_silence_02 | 20.0 | 12.9 | 18.0 | 5.0 | 80.0 | -58.8 | 0.8% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_silence_02 | 40.0 | 19.4 | 13.0 | 5.0 | 33.3 | -102.7 | 100.0% | N/A | N/A |
-| azuolas_acoustic | karalius_silence_02 | 20.0 | 12.9 | 18.0 | 5.0 | 80.0 | -58.8 | 0.8% | N/A | N/A |
-| turbo_acoustic | karalius_silence_02 | 40.0 | 51.6 | 13.0 | 5.0 | 66.7 | -102.7 | 9.1% | N/A | N/A |
-| svogunas_acoustic | karalius_silence_02 | 20.0 | 12.9 | 18.0 | 5.0 | 80.0 | -58.8 | 0.8% | N/A | N/A |
-| lt_ausys_acoustic | karalius_silence_02 | 20.0 | 29.0 | 15.5 | 2.5 | 75.0 | -77.0 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_silence_02 | 0.0 | 0.0 | 18.0 | 5.0 | 60.0 | -58.8 | 100.0% | N/A | N/A |
-| paprika_refined | karalius_silence_02 | 20.0 | 12.9 | 10.0 | 24.0 | 80.0 | -80.8 | 0.2% | N/A | N/A |
-| paprika_ct2_refined | karalius_silence_02 | 20.0 | 12.9 | 10.0 | 24.0 | 80.0 | -80.8 | 0.2% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_silence_02 | 40.0 | 22.6 | 43.0 | 1.0 | 66.7 | -11.0 | 100.0% | 0.560 | 4.12s |
-| paprika_ct2_fp16_refined | karalius_silence_02 | 20.0 | 12.9 | 10.0 | 24.0 | 80.0 | -80.8 | 0.2% | N/A | N/A |
-| whisper_small_lt_refined | karalius_silence_02 | 40.0 | 19.4 | 39.0 | 24.0 | 33.3 | -123.7 | 100.0% | N/A | N/A |
-| azuolas_refined | karalius_silence_02 | 20.0 | 12.9 | 10.0 | 24.0 | 80.0 | -80.8 | 0.2% | N/A | N/A |
-| turbo_refined | karalius_silence_02 | 40.0 | 51.6 | 6.0 | 24.0 | 66.7 | -123.7 | 9.1% | N/A | N/A |
-| svogunas_refined | karalius_silence_02 | 20.0 | 12.9 | 10.0 | 24.0 | 80.0 | -80.8 | 0.2% | N/A | N/A |
-| lt_ausys_refined | karalius_silence_02 | 20.0 | 29.0 | 22.5 | 12.5 | 75.0 | -93.0 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_silence_02 | 0.0 | 0.0 | 39.0 | 24.0 | 60.0 | -80.8 | 100.0% | N/A | N/A |
-| paprika_acoustic | karalius_silence_03 | 0.0 | 0.0 | 2397.0 | 219.0 | 25.0 | -1374.2 | 100.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_silence_03 | 0.0 | 0.0 | 2397.0 | 219.0 | 25.0 | -1374.2 | 100.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_silence_03 | 100.0 | 100.0 | N/A | N/A | N/A | N/A | N/A | 0.508 | 3.51s |
-| paprika_ct2_fp16_acoustic | karalius_silence_03 | 0.0 | 0.0 | 2397.0 | 219.0 | 25.0 | -1374.2 | 100.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_silence_03 | 100.0 | 71.4 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| azuolas_acoustic | karalius_silence_03 | 25.0 | 9.5 | 30.0 | 454.0 | 33.3 | -1904.7 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_silence_03 | 25.0 | 14.3 | 4804.0 | 5224.0 | 33.3 | -3542.7 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_silence_03 | 0.0 | 0.0 | 2397.0 | 219.0 | 25.0 | -1374.2 | 100.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_silence_03 | 0.0 | 0.0 | 2397.0 | 219.0 | 25.0 | -1374.2 | 100.0% | N/A | N/A |
-| upelis_acoustic | karalius_silence_03 | 25.0 | 28.6 | 30.0 | 374.0 | 33.3 | -1934.3 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_silence_03 | 0.0 | 0.0 | 2397.0 | 204.0 | 25.0 | -1366.8 | 100.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_silence_03 | 0.0 | 0.0 | 2397.0 | 204.0 | 25.0 | -1366.8 | 100.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_silence_03 | 100.0 | 100.0 | N/A | N/A | N/A | N/A | N/A | 0.508 | 3.51s |
-| paprika_ct2_fp16_refined | karalius_silence_03 | 0.0 | 0.0 | 2397.0 | 204.0 | 25.0 | -1366.8 | 100.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_silence_03 | 100.0 | 71.4 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| azuolas_refined | karalius_silence_03 | 25.0 | 9.5 | 30.0 | 424.0 | 33.3 | -1894.7 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_silence_03 | 25.0 | 14.3 | 4804.0 | 5194.0 | 33.3 | -3553.0 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_silence_03 | 0.0 | 0.0 | 2397.0 | 204.0 | 25.0 | -1366.8 | 100.0% | N/A | N/A |
-| lt_ausys_refined | karalius_silence_03 | 0.0 | 0.0 | 2397.0 | 204.0 | 25.0 | -1366.8 | 100.0% | N/A | N/A |
-| upelis_refined | karalius_silence_03 | 25.0 | 28.6 | 30.0 | 344.0 | 33.3 | -1949.7 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_silence_04 | 0.0 | 0.0 | 11.0 | 42.0 | 66.7 | -43.7 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_silence_04 | 0.0 | 0.0 | 11.0 | 42.0 | 66.7 | -43.7 | 0.0% | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_silence_04 | 0.0 | 0.0 | 11.0 | 42.0 | 66.7 | -43.7 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_silence_04 | 33.3 | 11.8 | 17.0 | 47.5 | 50.0 | -47.5 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_silence_04 | 0.0 | 0.0 | 11.0 | 42.0 | 66.7 | -43.7 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_silence_04 | 100.0 | 64.7 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| svogunas_acoustic | karalius_silence_04 | 0.0 | 0.0 | 11.0 | 42.0 | 66.7 | -43.7 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_silence_04 | 33.3 | 29.4 | 17.0 | 47.5 | 50.0 | -47.5 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_silence_04 | 33.3 | 29.4 | 17.0 | 47.5 | 50.0 | -47.5 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_silence_04 | 0.0 | 0.0 | 23.0 | 69.0 | 33.3 | -62.7 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_silence_04 | 0.0 | 0.0 | 23.0 | 69.0 | 33.3 | -62.7 | 0.0% | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_silence_04 | 0.0 | 0.0 | 23.0 | 69.0 | 33.3 | -62.7 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_silence_04 | 33.3 | 11.8 | 19.0 | 59.5 | 50.0 | -59.5 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_silence_04 | 0.0 | 0.0 | 23.0 | 69.0 | 33.3 | -62.7 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_silence_04 | 100.0 | 64.7 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| svogunas_refined | karalius_silence_04 | 0.0 | 0.0 | 23.0 | 69.0 | 33.3 | -62.7 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_silence_04 | 33.3 | 29.4 | 19.0 | 59.5 | 50.0 | -59.5 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_silence_04 | 33.3 | 29.4 | 19.0 | 59.5 | 50.0 | -59.5 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_silence_05 | 25.0 | 9.3 | 10.0 | 9.5 | 90.0 | -13.4 | 2.4% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_silence_05 | 33.3 | 7.0 | 14.5 | 9.5 | 87.5 | -14.0 | 2.9% | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_silence_05 | 33.3 | 7.0 | 14.5 | 9.5 | 87.5 | -14.0 | 2.9% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_silence_05 | 66.7 | 18.6 | 24.0 | 23.5 | 75.0 | -28.0 | 2.9% | N/A | N/A |
-| azuolas_acoustic | karalius_silence_05 | 16.7 | 7.0 | 10.0 | 9.5 | 90.0 | -13.4 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_silence_05 | 83.3 | 65.1 | 20.0 | 18.0 | 100.0 | -18.0 | 2.9% | N/A | N/A |
-| svogunas_acoustic | karalius_silence_05 | 33.3 | 10.5 | 14.5 | 9.5 | 87.5 | -14.0 | 2.9% | N/A | N/A |
-| lt_ausys_acoustic | karalius_silence_05 | 16.7 | 5.8 | 14.0 | 9.0 | 90.9 | -12.3 | 2.6% | N/A | N/A |
-| upelis_acoustic | karalius_silence_05 | 33.3 | 32.6 | 18.5 | 16.5 | 62.5 | -27.4 | 97.0% | N/A | N/A |
-| paprika_refined | karalius_silence_05 | 25.0 | 9.3 | 16.5 | 10.5 | 90.0 | -19.0 | 1.4% | N/A | N/A |
-| paprika_ct2_refined | karalius_silence_05 | 33.3 | 7.0 | 21.5 | 12.0 | 87.5 | -21.1 | 2.1% | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_silence_05 | 33.3 | 7.0 | 21.5 | 12.0 | 87.5 | -21.1 | 2.1% | N/A | N/A |
-| whisper_small_lt_refined | karalius_silence_05 | 66.7 | 18.6 | 24.0 | 25.5 | 75.0 | -29.5 | 2.1% | N/A | N/A |
-| azuolas_refined | karalius_silence_05 | 16.7 | 7.0 | 16.5 | 10.5 | 90.0 | -19.0 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_silence_05 | 83.3 | 65.1 | 26.5 | 11.0 | 100.0 | -11.0 | 2.1% | N/A | N/A |
-| svogunas_refined | karalius_silence_05 | 33.3 | 10.5 | 21.5 | 12.0 | 87.5 | -21.1 | 2.1% | N/A | N/A |
-| lt_ausys_refined | karalius_silence_05 | 16.7 | 5.8 | 19.0 | 11.0 | 90.9 | -21.5 | 2.1% | N/A | N/A |
-| upelis_refined | karalius_silence_05 | 33.3 | 32.6 | 28.5 | 19.0 | 62.5 | -40.0 | 104.4% | N/A | N/A |
-| paprika_acoustic | vaziuok_nachuj | 90.5 | 40.7 | 18.0 | 0.0 | 88.9 | +8.9 | 20.1% | N/A | N/A |
-| paprika_ct2_acoustic | vaziuok_nachuj | 95.2 | 40.7 | 18.0 | 15.0 | 55.6 | +1287.0 | 20.1% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | vaziuok_nachuj | 66.7 | 33.3 | 15.5 | 11.0 | 87.5 | -9.4 | 21.8% | 0.216 | 3.99s |
-| paprika_ct2_fp16_acoustic | vaziuok_nachuj | 81.0 | 34.1 | 12.0 | 0.0 | 80.0 | -6.0 | 44.0% | N/A | N/A |
-| whisper_small_lt_acoustic | vaziuok_nachuj | 90.5 | 60.0 | 34.5 | 33.0 | 50.0 | -33.0 | 26.8% | N/A | N/A |
-| azuolas_acoustic | vaziuok_nachuj | 57.1 | 28.9 | 18.0 | 8.0 | 80.0 | +2.6 | 4.3% | N/A | N/A |
-| turbo_acoustic | vaziuok_nachuj | 85.7 | 37.8 | 42.0 | 10.0 | 33.3 | -27.0 | 5.2% | N/A | N/A |
-| svogunas_acoustic | vaziuok_nachuj | 81.0 | 45.9 | 13.0 | 0.0 | 80.0 | -18.4 | 44.0% | N/A | N/A |
-| lt_ausys_acoustic | vaziuok_nachuj | 81.0 | 45.2 | 11.5 | 7.5 | 100.0 | -2.8 | 4.3% | N/A | N/A |
-| upelis_acoustic | vaziuok_nachuj | 71.4 | 40.0 | 12.5 | 6.0 | 83.3 | +149.5 | 48.1% | N/A | N/A |
-| paprika_refined | vaziuok_nachuj | 90.5 | 40.7 | 15.0 | 30.0 | 100.0 | -14.2 | 18.5% | N/A | N/A |
-| paprika_ct2_refined | vaziuok_nachuj | 95.2 | 40.7 | 15.0 | 30.0 | 66.7 | +1262.0 | 18.5% | N/A | N/A |
-| paprika_ct2_prompt_refined | vaziuok_nachuj | 66.7 | 33.3 | 20.5 | 30.0 | 87.5 | -32.4 | 21.4% | 0.216 | 3.98s |
-| paprika_ct2_fp16_refined | vaziuok_nachuj | 81.0 | 34.1 | 15.0 | 30.0 | 80.0 | -27.8 | 43.0% | N/A | N/A |
-| whisper_small_lt_refined | vaziuok_nachuj | 90.5 | 60.0 | 34.5 | 57.5 | 50.0 | -57.5 | 26.2% | N/A | N/A |
-| azuolas_refined | vaziuok_nachuj | 57.1 | 28.9 | 15.0 | 30.0 | 90.0 | -20.4 | 1.8% | N/A | N/A |
-| turbo_refined | vaziuok_nachuj | 85.7 | 37.8 | 42.0 | 33.0 | 33.3 | -40.7 | 3.5% | N/A | N/A |
-| svogunas_refined | vaziuok_nachuj | 81.0 | 45.9 | 15.0 | 43.0 | 80.0 | -38.8 | 43.0% | N/A | N/A |
-| lt_ausys_refined | vaziuok_nachuj | 81.0 | 45.2 | 21.0 | 36.5 | 100.0 | -38.0 | 1.8% | N/A | N/A |
-| upelis_refined | vaziuok_nachuj | 71.4 | 40.0 | 14.5 | 36.5 | 83.3 | +128.5 | 47.6% | N/A | N/A |
-| paprika_acoustic | karalius_prof_07 | 63.2 | 23.4 | 16.5 | 6.5 | 87.5 | -7.2 | 24.4% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_07 | 36.8 | 15.9 | 17.0 | 0.0 | 92.3 | -3.9 | 24.4% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_prof_07 | 52.6 | 16.8 | 13.0 | 0.0 | 90.9 | -1.2 | 24.4% | 1.061 | 7.44s |
-| paprika_ct2_fp16_acoustic | karalius_prof_07 | 42.1 | 15.9 | 13.0 | 0.0 | 92.3 | -3.9 | 24.4% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_07 | 68.4 | 27.1 | 9.5 | 0.0 | 83.3 | +1.0 | 24.4% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_07 | 68.4 | 60.8 | 12.0 | 7.0 | 66.7 | +44.8 | 100.0% | N/A | N/A |
-| turbo_acoustic | karalius_prof_07 | 52.6 | 14.0 | 19.0 | 27.0 | 70.0 | -26.9 | 24.4% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_07 | 52.6 | 20.6 | 21.0 | 13.0 | 88.9 | -5.3 | 24.4% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_07 | 26.3 | 9.3 | 14.5 | 13.5 | 85.7 | -9.1 | 24.4% | N/A | N/A |
-| upelis_acoustic | karalius_prof_07 | 26.3 | 17.8 | 14.5 | 10.0 | 78.6 | +1.0 | 24.4% | N/A | N/A |
-| paprika_refined | karalius_prof_07 | 63.2 | 23.4 | 17.5 | 15.5 | 87.5 | -18.1 | 23.2% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_07 | 36.8 | 15.9 | 17.0 | 15.0 | 92.3 | -18.5 | 23.2% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_prof_07 | 52.6 | 16.8 | 21.0 | 17.0 | 90.9 | -19.5 | 23.2% | 1.061 | 7.44s |
-| paprika_ct2_fp16_refined | karalius_prof_07 | 42.1 | 15.9 | 17.0 | 15.0 | 92.3 | -18.5 | 23.2% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_07 | 68.4 | 27.1 | 13.5 | 19.5 | 83.3 | -18.3 | 23.2% | N/A | N/A |
-| azuolas_refined | karalius_prof_07 | 68.4 | 60.8 | 14.0 | 22.0 | 66.7 | +29.3 | 100.0% | N/A | N/A |
-| turbo_refined | karalius_prof_07 | 52.6 | 14.0 | 19.0 | 28.5 | 70.0 | -29.6 | 23.2% | N/A | N/A |
-| svogunas_refined | karalius_prof_07 | 52.6 | 20.6 | 21.0 | 17.0 | 77.8 | -21.4 | 23.2% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_07 | 26.3 | 9.3 | 15.5 | 16.0 | 92.9 | -19.1 | 23.2% | N/A | N/A |
-| upelis_refined | karalius_prof_07 | 26.3 | 17.8 | 15.5 | 19.0 | 85.7 | -9.1 | 23.2% | N/A | N/A |
-| paprika_acoustic | karalius_prof_08 | 26.1 | 12.6 | 17.0 | 0.0 | 100.0 | -2.9 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_08 | 30.4 | 13.3 | 15.5 | 0.0 | 100.0 | -3.1 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_prof_08 | 30.4 | 8.9 | 15.5 | 0.0 | 100.0 | -2.3 | 0.0% | 0.507 | 3.58s |
-| paprika_ct2_fp16_acoustic | karalius_prof_08 | 30.4 | 13.3 | 15.5 | 0.0 | 100.0 | -3.1 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_08 | 69.6 | 27.4 | 17.0 | 0.0 | 100.0 | -10.9 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_08 | 30.4 | 15.6 | 14.0 | 0.0 | 94.1 | -7.4 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_prof_08 | 43.5 | 14.8 | 12.0 | 0.0 | 100.0 | -2.7 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_08 | 21.7 | 9.6 | 13.0 | 0.0 | 100.0 | -3.3 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_08 | 26.1 | 13.3 | 14.0 | 0.0 | 100.0 | -3.5 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_prof_08 | 30.4 | 12.6 | 13.0 | 0.0 | 100.0 | -2.9 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_prof_08 | 26.1 | 12.6 | 17.0 | 19.0 | 94.1 | -16.0 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_08 | 30.4 | 13.3 | 14.5 | 20.5 | 93.8 | -17.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_prof_08 | 30.4 | 8.9 | 14.5 | 16.5 | 87.5 | -15.6 | 0.0% | 0.507 | 3.58s |
-| paprika_ct2_fp16_refined | karalius_prof_08 | 30.4 | 13.3 | 14.5 | 20.5 | 93.8 | -17.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_08 | 69.6 | 27.4 | 17.0 | 29.0 | 71.4 | -25.6 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_prof_08 | 30.4 | 15.6 | 17.0 | 14.0 | 94.1 | -16.5 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_prof_08 | 43.5 | 14.8 | 12.0 | 14.0 | 92.3 | -16.0 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_prof_08 | 21.7 | 9.6 | 17.0 | 16.5 | 94.4 | -15.8 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_08 | 26.1 | 13.3 | 17.0 | 19.0 | 94.1 | -16.6 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_prof_08 | 30.4 | 12.6 | 14.5 | 16.5 | 93.8 | -16.2 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_prof_09 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_09 | 10.0 | 6.1 | 0.0 | 0.0 | 100.0 | +1.7 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_prof_09 | 20.0 | 10.1 | 0.0 | 0.0 | 100.0 | +1.9 | 0.0% | 1.130 | 7.24s |
-| paprika_ct2_fp16_acoustic | karalius_prof_09 | 10.0 | 7.1 | 0.0 | 0.0 | 100.0 | +1.7 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_09 | 60.0 | 16.2 | 0.0 | 0.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_09 | 10.0 | 6.1 | 0.0 | 0.0 | 100.0 | +1.7 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_prof_09 | 20.0 | 10.1 | 0.0 | 0.0 | 100.0 | +2.3 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_09 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_09 | 25.0 | 12.1 | 0.0 | 0.0 | 100.0 | +2.0 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_prof_09 | 20.0 | 12.1 | 0.0 | 0.0 | 100.0 | +1.9 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_prof_09 | 0.0 | 0.0 | 0.0 | 20.5 | 100.0 | -17.1 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_09 | 10.0 | 6.1 | 0.5 | 26.0 | 100.0 | -19.6 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_prof_09 | 20.0 | 10.1 | 0.5 | 29.5 | 100.0 | -21.2 | 0.0% | 1.130 | 7.24s |
-| paprika_ct2_fp16_refined | karalius_prof_09 | 10.0 | 7.1 | 0.5 | 26.0 | 100.0 | -19.6 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_09 | 60.0 | 16.2 | 1.0 | 23.5 | 100.0 | -22.4 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_prof_09 | 10.0 | 6.1 | 0.5 | 26.0 | 100.0 | -19.6 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_prof_09 | 20.0 | 10.1 | 0.5 | 29.5 | 100.0 | -20.0 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_prof_09 | 0.0 | 0.0 | 0.0 | 20.5 | 100.0 | -17.1 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_09 | 25.0 | 12.1 | 1.0 | 30.0 | 100.0 | -22.7 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_prof_09 | 20.0 | 12.1 | 0.5 | 29.5 | 100.0 | -22.7 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_prof_10 | 0.0 | 0.0 | 23.5 | 10.5 | 60.0 | -26.2 | 4.4% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_10 | 10.0 | 1.6 | 21.0 | 0.0 | 66.7 | -31.4 | 11.2% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_prof_10 | 20.0 | 4.7 | 18.0 | 11.0 | 62.5 | -35.4 | 11.2% | 1.155 | 6.89s |
-| paprika_ct2_fp16_acoustic | karalius_prof_10 | 10.0 | 1.6 | 21.0 | 21.0 | 55.6 | -29.1 | 4.4% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_10 | 70.0 | 25.0 | 3.5 | 52.5 | 25.0 | -65.2 | 11.2% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_10 | 20.0 | 9.4 | 23.5 | 21.5 | 50.0 | -32.7 | 15.9% | N/A | N/A |
-| turbo_acoustic | karalius_prof_10 | 20.0 | 4.7 | 19.0 | 21.5 | 50.0 | -32.7 | 4.4% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_10 | 10.0 | 6.2 | 23.5 | 11.0 | 60.0 | -33.6 | 16.5% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_10 | 0.0 | 0.0 | 23.5 | 10.5 | 60.0 | -26.2 | 4.4% | N/A | N/A |
-| upelis_acoustic | karalius_prof_10 | 10.0 | 7.8 | 15.0 | 21.0 | 55.6 | -28.0 | 4.4% | N/A | N/A |
-| paprika_refined | karalius_prof_10 | 0.0 | 0.0 | 24.5 | 29.0 | 60.0 | -49.1 | 0.6% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_10 | 10.0 | 1.6 | 23.0 | 30.0 | 66.7 | -52.0 | 10.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_prof_10 | 20.0 | 4.7 | 15.5 | 30.0 | 62.5 | -59.7 | 10.0% | 1.155 | 6.89s |
-| paprika_ct2_fp16_refined | karalius_prof_10 | 10.0 | 1.6 | 23.0 | 30.0 | 55.6 | -55.7 | 0.6% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_10 | 70.0 | 25.0 | 7.5 | 75.5 | 25.0 | -95.2 | 10.0% | N/A | N/A |
-| azuolas_refined | karalius_prof_10 | 20.0 | 9.4 | 24.5 | 30.0 | 50.0 | -56.0 | 10.3% | N/A | N/A |
-| turbo_refined | karalius_prof_10 | 20.0 | 4.7 | 15.5 | 27.0 | 50.0 | -54.1 | 0.6% | N/A | N/A |
-| svogunas_refined | karalius_prof_10 | 10.0 | 6.2 | 24.5 | 29.0 | 60.0 | -49.1 | 10.0% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_10 | 0.0 | 0.0 | 24.5 | 29.0 | 60.0 | -49.1 | 0.6% | N/A | N/A |
-| upelis_refined | karalius_prof_10 | 10.0 | 7.8 | 23.0 | 30.0 | 55.6 | -51.4 | 0.6% | N/A | N/A |
-| paprika_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | 0.976 | 6.59s |
-| paprika_ct2_fp16_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_11 | 52.9 | 18.2 | 0.0 | 0.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_prof_11 | 29.4 | 9.1 | 0.0 | 0.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_11 | 5.9 | 0.9 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | -9.4 | 0.0% | 0.976 | 6.59s |
-| paprika_ct2_fp16_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_11 | 52.9 | 18.2 | 6.0 | 10.5 | 100.0 | -18.0 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_prof_11 | 29.4 | 9.1 | 1.0 | 10.0 | 100.0 | -9.2 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_prof_11 | 5.9 | 0.9 | 0.0 | 10.0 | 100.0 | -10.6 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | 0.501 | 3.76s |
-| paprika_ct2_fp16_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_silence_06 | 200.0 | 133.3 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_silence_06 | 700.0 | 466.7 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | 0.501 | 3.76s |
-| paprika_ct2_fp16_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_silence_06 | 200.0 | 133.3 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_silence_06 | 700.0 | 466.7 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | +102.0 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_silence_07 | 16.7 | 2.8 | 19.0 | 10.0 | 60.0 | -14.4 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_silence_07 | 16.7 | 2.8 | 19.0 | 10.0 | 60.0 | -14.4 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_silence_07 | 0.0 | 0.0 | 32.0 | 16.5 | 66.7 | -8.2 | 0.0% | 0.408 | 3.59s |
-| paprika_ct2_fp16_acoustic | karalius_silence_07 | 16.7 | 2.8 | 19.0 | 10.0 | 60.0 | -14.4 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_silence_07 | 83.3 | 22.2 | 13.0 | 92.0 | 0.0 | -92.0 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_silence_07 | 0.0 | 0.0 | 32.0 | 16.5 | 66.7 | -8.2 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_silence_07 | 66.7 | 19.4 | 16.0 | 47.5 | 50.0 | -44.5 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_silence_07 | 0.0 | 0.0 | 32.0 | 16.5 | 66.7 | -8.2 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_silence_07 | 16.7 | 2.8 | 19.0 | 10.0 | 60.0 | -14.4 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_silence_07 | 0.0 | 0.0 | 32.0 | 16.5 | 66.7 | -8.2 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_silence_07 | 16.7 | 2.8 | 18.0 | 10.0 | 60.0 | -27.0 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_silence_07 | 16.7 | 2.8 | 18.0 | 10.0 | 60.0 | -27.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_silence_07 | 0.0 | 0.0 | 33.5 | 9.5 | 50.0 | -23.7 | 0.0% | 0.408 | 3.59s |
-| paprika_ct2_fp16_refined | karalius_silence_07 | 16.7 | 2.8 | 18.0 | 10.0 | 60.0 | -27.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_silence_07 | 83.3 | 22.2 | 13.0 | 138.0 | 0.0 | -138.0 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_silence_07 | 0.0 | 0.0 | 33.5 | 9.5 | 50.0 | -23.7 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_silence_07 | 66.7 | 19.4 | 15.5 | 69.0 | 50.0 | -69.0 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_silence_07 | 0.0 | 0.0 | 33.5 | 9.5 | 50.0 | -23.7 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_silence_07 | 16.7 | 2.8 | 18.0 | 10.0 | 60.0 | -27.0 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_silence_07 | 0.0 | 0.0 | 33.5 | 9.5 | 50.0 | -23.7 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_silence_08 | 0.0 | 0.0 | 130.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_silence_08 | 0.0 | 0.0 | 130.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_silence_08 | 0.0 | 0.0 | 130.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | 0.606 | 3.10s |
-| paprika_ct2_fp16_acoustic | karalius_silence_08 | 0.0 | 0.0 | 130.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_silence_08 | 0.0 | 0.0 | 130.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_silence_08 | 0.0 | 0.0 | 130.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_silence_08 | 200.0 | 42.9 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| svogunas_acoustic | karalius_silence_08 | 700.0 | 457.1 | 130.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_silence_08 | 0.0 | 0.0 | 130.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_silence_08 | 0.0 | 0.0 | 130.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_silence_08 | 0.0 | 0.0 | 155.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_silence_08 | 0.0 | 0.0 | 155.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_silence_08 | 0.0 | 0.0 | 155.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | 0.606 | 3.10s |
-| paprika_ct2_fp16_refined | karalius_silence_08 | 0.0 | 0.0 | 155.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_silence_08 | 0.0 | 0.0 | 155.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_silence_08 | 0.0 | 0.0 | 155.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_silence_08 | 200.0 | 42.9 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| svogunas_refined | karalius_silence_08 | 700.0 | 457.1 | 155.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_silence_08 | 0.0 | 0.0 | 155.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_silence_08 | 0.0 | 0.0 | 155.0 | 3589.0 | 0.0 | +3589.0 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_silence_09 | 28.6 | 8.1 | 45.0 | 84.0 | 40.0 | -107.4 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_silence_09 | 28.6 | 8.1 | 45.0 | 84.0 | 40.0 | -107.4 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_silence_09 | 28.6 | 8.1 | 45.0 | 84.0 | 40.0 | -107.4 | 0.0% | 0.688 | 3.79s |
-| paprika_ct2_fp16_acoustic | karalius_silence_09 | 28.6 | 8.1 | 45.0 | 84.0 | 40.0 | -107.4 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_silence_09 | 100.0 | 35.1 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| azuolas_acoustic | karalius_silence_09 | 42.9 | 13.5 | 41.5 | 52.5 | 50.0 | -113.0 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_silence_09 | 28.6 | 10.8 | 38.0 | 84.0 | 40.0 | -130.2 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_silence_09 | 28.6 | 8.1 | 45.0 | 84.0 | 40.0 | -107.4 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_silence_09 | 28.6 | 13.5 | 38.0 | 84.0 | 40.0 | -130.2 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_silence_09 | 14.3 | 5.4 | 41.5 | 84.5 | 33.3 | -122.7 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_silence_09 | 28.6 | 8.1 | 46.0 | 84.0 | 40.0 | -140.6 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_silence_09 | 28.6 | 8.1 | 46.0 | 84.0 | 40.0 | -140.6 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_silence_09 | 28.6 | 8.1 | 46.0 | 84.0 | 40.0 | -140.6 | 0.0% | 0.688 | 3.79s |
-| paprika_ct2_fp16_refined | karalius_silence_09 | 28.6 | 8.1 | 46.0 | 84.0 | 40.0 | -140.6 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_silence_09 | 100.0 | 35.1 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| azuolas_refined | karalius_silence_09 | 42.9 | 13.5 | 45.5 | 63.5 | 50.0 | -143.0 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_silence_09 | 28.6 | 10.8 | 45.0 | 84.0 | 40.0 | -163.0 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_silence_09 | 28.6 | 8.1 | 46.0 | 84.0 | 40.0 | -140.6 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_silence_09 | 28.6 | 13.5 | 45.0 | 84.0 | 40.0 | -163.0 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_silence_09 | 14.3 | 5.4 | 45.5 | 107.5 | 33.3 | -157.7 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_silence_10 | 40.0 | 20.8 | 11.0 | 9.0 | 100.0 | -15.3 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_silence_10 | 20.0 | 12.5 | 8.5 | 6.5 | 100.0 | -12.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_silence_10 | 20.0 | 12.5 | 8.5 | 6.5 | 100.0 | -12.0 | 0.0% | 0.622 | 3.42s |
-| paprika_ct2_fp16_acoustic | karalius_silence_10 | 20.0 | 12.5 | 8.5 | 6.5 | 100.0 | -12.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_silence_10 | 100.0 | 50.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| azuolas_acoustic | karalius_silence_10 | 20.0 | 8.3 | 8.5 | 6.5 | 100.0 | -12.0 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_silence_10 | 100.0 | 29.2 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| svogunas_acoustic | karalius_silence_10 | 20.0 | 12.5 | 8.5 | 6.5 | 100.0 | -12.0 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_silence_10 | 160.0 | 125.0 | 6.0 | 4.0 | 100.0 | -5.0 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_silence_10 | 60.0 | 16.7 | 23.0 | 17.5 | 100.0 | -17.5 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_silence_10 | 40.0 | 20.8 | 11.0 | 19.0 | 66.7 | -31.0 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_silence_10 | 20.0 | 12.5 | 9.0 | 25.0 | 75.0 | -31.0 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_silence_10 | 20.0 | 12.5 | 9.0 | 25.0 | 75.0 | -31.0 | 0.0% | 0.622 | 3.42s |
-| paprika_ct2_fp16_refined | karalius_silence_10 | 20.0 | 12.5 | 9.0 | 25.0 | 75.0 | -31.0 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_silence_10 | 100.0 | 50.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| azuolas_refined | karalius_silence_10 | 20.0 | 8.3 | 9.0 | 25.0 | 75.0 | -31.0 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_silence_10 | 100.0 | 29.2 | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
-| svogunas_refined | karalius_silence_10 | 20.0 | 12.5 | 9.0 | 25.0 | 75.0 | -31.0 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_silence_10 | 160.0 | 125.0 | 7.0 | 19.0 | 100.0 | -14.7 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_silence_10 | 60.0 | 16.7 | 24.0 | 55.5 | 50.0 | -55.5 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_broken_01 | 27.8 | 31.5 | 16.0 | 0.0 | 100.0 | +0.9 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_broken_01 | 22.2 | 18.5 | 16.5 | 5.0 | 92.9 | -3.2 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_broken_01 | 16.7 | 17.4 | 16.0 | 10.0 | 93.3 | -1.0 | 0.0% | 0.595 | 3.34s |
-| paprika_ct2_fp16_acoustic | karalius_broken_01 | 22.2 | 18.5 | 16.5 | 5.0 | 92.9 | -3.2 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_broken_01 | 83.3 | 66.3 | 16.0 | 0.0 | 100.0 | +7.0 | 100.0% | N/A | N/A |
-| azuolas_acoustic | karalius_broken_01 | 38.9 | 22.8 | 16.0 | 10.0 | 100.0 | +1.1 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_broken_01 | 33.3 | 19.6 | 17.0 | 5.0 | 100.0 | -1.1 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_broken_01 | 27.8 | 20.6 | 18.0 | 0.0 | 92.3 | +2.5 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_broken_01 | 33.3 | 21.7 | 16.0 | 5.0 | 100.0 | +1.0 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_broken_01 | 50.0 | 19.6 | 16.0 | 10.0 | 100.0 | +1.1 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_broken_01 | 27.8 | 31.5 | 25.0 | 18.0 | 92.3 | -13.2 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_broken_01 | 22.2 | 18.5 | 20.5 | 18.0 | 85.7 | -19.4 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_broken_01 | 16.7 | 17.4 | 25.0 | 18.0 | 80.0 | -14.1 | 0.0% | 0.594 | 3.34s |
-| paprika_ct2_fp16_refined | karalius_broken_01 | 22.2 | 18.5 | 20.5 | 18.0 | 85.7 | -19.4 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_broken_01 | 83.3 | 66.3 | 9.0 | 3.0 | 100.0 | -10.0 | 100.0% | N/A | N/A |
-| azuolas_refined | karalius_broken_01 | 38.9 | 22.8 | 16.0 | 18.0 | 100.0 | -11.9 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_broken_01 | 33.3 | 19.6 | 27.0 | 19.5 | 75.0 | -17.7 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_broken_01 | 27.8 | 20.6 | 27.0 | 18.0 | 84.6 | -12.7 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_broken_01 | 33.3 | 21.7 | 20.5 | 18.0 | 100.0 | -13.4 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_broken_01 | 50.0 | 19.6 | 16.0 | 18.0 | 100.0 | -11.9 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_broken_02 | 40.0 | 13.6 | 6.0 | 13.0 | 71.4 | -44.9 | 7.5% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_broken_02 | 40.0 | 15.2 | 7.0 | 13.0 | 71.4 | -44.9 | 7.5% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_broken_02 | 10.0 | 3.4 | 7.0 | 14.0 | 55.6 | -46.4 | 7.5% | 0.807 | 3.77s |
-| paprika_ct2_fp16_acoustic | karalius_broken_02 | 30.0 | 10.2 | 6.0 | 13.0 | 71.4 | -44.9 | 7.5% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_broken_02 | 80.0 | 22.0 | 8.0 | 109.5 | 50.0 | -109.5 | 7.5% | N/A | N/A |
-| azuolas_acoustic | karalius_broken_02 | 20.0 | 8.5 | 6.5 | 12.5 | 75.0 | -37.8 | 7.5% | N/A | N/A |
-| turbo_acoustic | karalius_broken_02 | 20.0 | 3.4 | 7.0 | 13.5 | 62.5 | -44.4 | 7.5% | N/A | N/A |
-| svogunas_acoustic | karalius_broken_02 | 40.0 | 16.9 | 6.0 | 13.0 | 71.4 | -44.9 | 7.5% | N/A | N/A |
-| lt_ausys_acoustic | karalius_broken_02 | 30.0 | 10.2 | 6.0 | 12.0 | 85.7 | -34.1 | 7.5% | N/A | N/A |
-| upelis_acoustic | karalius_broken_02 | 30.0 | 8.5 | 6.0 | 12.0 | 85.7 | -34.1 | 7.5% | N/A | N/A |
-| paprika_refined | karalius_broken_02 | 40.0 | 13.6 | 10.0 | 15.0 | 71.4 | -59.9 | 7.5% | N/A | N/A |
-| paprika_ct2_refined | karalius_broken_02 | 40.0 | 15.2 | 10.0 | 15.0 | 71.4 | -59.9 | 7.5% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_broken_02 | 10.0 | 3.4 | 16.0 | 22.0 | 55.6 | -57.1 | 7.5% | 0.807 | 3.77s |
-| paprika_ct2_fp16_refined | karalius_broken_02 | 30.0 | 10.2 | 10.0 | 15.0 | 71.4 | -59.9 | 7.5% | N/A | N/A |
-| whisper_small_lt_refined | karalius_broken_02 | 80.0 | 22.0 | 13.0 | 131.0 | 50.0 | -131.0 | 7.5% | N/A | N/A |
-| azuolas_refined | karalius_broken_02 | 20.0 | 8.5 | 13.0 | 18.5 | 75.0 | -56.4 | 7.5% | N/A | N/A |
-| turbo_refined | karalius_broken_02 | 20.0 | 3.4 | 13.0 | 18.5 | 62.5 | -51.0 | 7.5% | N/A | N/A |
-| svogunas_refined | karalius_broken_02 | 40.0 | 16.9 | 10.0 | 15.0 | 71.4 | -59.9 | 7.5% | N/A | N/A |
-| lt_ausys_refined | karalius_broken_02 | 30.0 | 10.2 | 10.0 | 15.0 | 85.7 | -49.3 | 7.5% | N/A | N/A |
-| upelis_refined | karalius_broken_02 | 30.0 | 8.5 | 10.0 | 15.0 | 85.7 | -49.3 | 7.5% | N/A | N/A |
-| paprika_acoustic | karalius_broken_05 | 28.6 | 4.9 | 8.5 | 20.5 | 90.0 | -18.3 | 4.4% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_broken_05 | 28.6 | 4.9 | 8.5 | 20.5 | 90.0 | -18.3 | 4.4% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_broken_05 | 28.6 | 4.9 | 8.5 | 20.5 | 90.0 | -18.3 | 4.4% | 0.722 | 3.80s |
-| paprika_ct2_fp16_acoustic | karalius_broken_05 | 28.6 | 4.9 | 8.5 | 20.5 | 90.0 | -18.3 | 4.4% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_broken_05 | 64.3 | 19.8 | 9.0 | 25.0 | 100.0 | -15.4 | 34.5% | N/A | N/A |
-| azuolas_acoustic | karalius_broken_05 | 14.3 | 6.2 | 8.5 | 21.5 | 91.7 | -15.5 | 4.4% | N/A | N/A |
-| turbo_acoustic | karalius_broken_05 | 50.0 | 19.8 | 9.0 | 25.0 | 85.7 | -20.1 | 1.3% | N/A | N/A |
-| svogunas_acoustic | karalius_broken_05 | 28.6 | 6.2 | 8.5 | 20.5 | 90.0 | -18.3 | 4.4% | N/A | N/A |
-| lt_ausys_acoustic | karalius_broken_05 | 14.3 | 7.4 | 8.5 | 24.0 | 91.7 | -20.6 | 4.4% | N/A | N/A |
-| upelis_acoustic | karalius_broken_05 | 28.6 | 9.9 | 8.5 | 20.5 | 90.0 | -18.3 | 4.4% | N/A | N/A |
-| paprika_refined | karalius_broken_05 | 28.6 | 4.9 | 8.0 | 28.0 | 60.0 | -39.4 | 1.3% | N/A | N/A |
-| paprika_ct2_refined | karalius_broken_05 | 28.6 | 4.9 | 8.0 | 28.0 | 60.0 | -39.4 | 1.3% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_broken_05 | 28.6 | 4.9 | 8.0 | 28.0 | 60.0 | -39.4 | 1.3% | 0.721 | 3.80s |
-| paprika_ct2_fp16_refined | karalius_broken_05 | 28.6 | 4.9 | 8.0 | 28.0 | 60.0 | -39.4 | 1.3% | N/A | N/A |
-| whisper_small_lt_refined | karalius_broken_05 | 64.3 | 19.8 | 9.0 | 30.0 | 60.0 | -37.0 | 34.5% | N/A | N/A |
-| azuolas_refined | karalius_broken_05 | 14.3 | 6.2 | 8.0 | 28.0 | 66.7 | -31.4 | 1.3% | N/A | N/A |
-| turbo_refined | karalius_broken_05 | 50.0 | 19.8 | 9.0 | 30.0 | 57.1 | -40.3 | 1.3% | N/A | N/A |
-| svogunas_refined | karalius_broken_05 | 28.6 | 6.2 | 8.0 | 28.0 | 60.0 | -39.4 | 1.3% | N/A | N/A |
-| lt_ausys_refined | karalius_broken_05 | 14.3 | 7.4 | 8.0 | 21.5 | 66.7 | -34.8 | 1.3% | N/A | N/A |
-| upelis_refined | karalius_broken_05 | 28.6 | 9.9 | 8.0 | 28.0 | 60.0 | -39.4 | 1.3% | N/A | N/A |
-| paprika_acoustic | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 25.0 | 76.9 | -29.1 | 0.0% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 25.0 | 76.9 | -29.1 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_broken_07 | 0.0 | 0.0 | 11.0 | 7.0 | 73.3 | -25.2 | 0.0% | 0.706 | 3.33s |
-| paprika_ct2_fp16_acoustic | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 25.0 | 76.9 | -29.1 | 0.0% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_broken_07 | 33.3 | 10.8 | 12.0 | 16.0 | 80.0 | -25.2 | 0.0% | N/A | N/A |
-| azuolas_acoustic | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 25.0 | 76.9 | -29.1 | 0.0% | N/A | N/A |
-| turbo_acoustic | karalius_broken_07 | 13.3 | 9.5 | 11.0 | 25.0 | 69.2 | -24.2 | 0.0% | N/A | N/A |
-| svogunas_acoustic | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 25.0 | 76.9 | -29.1 | 0.0% | N/A | N/A |
-| lt_ausys_acoustic | karalius_broken_07 | 6.7 | 1.4 | 10.0 | 4.5 | 71.4 | -25.1 | 0.0% | N/A | N/A |
-| upelis_acoustic | karalius_broken_07 | 20.0 | 9.5 | 7.5 | 16.0 | 75.0 | -29.3 | 0.0% | N/A | N/A |
-| paprika_refined | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 31.0 | 76.9 | -50.5 | 0.0% | N/A | N/A |
-| paprika_ct2_refined | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 31.0 | 76.9 | -50.5 | 0.0% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_broken_07 | 0.0 | 0.0 | 11.0 | 30.0 | 73.3 | -44.5 | 0.0% | 0.706 | 3.33s |
-| paprika_ct2_fp16_refined | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 31.0 | 76.9 | -50.5 | 0.0% | N/A | N/A |
-| whisper_small_lt_refined | karalius_broken_07 | 33.3 | 10.8 | 10.0 | 26.0 | 80.0 | -37.5 | 0.0% | N/A | N/A |
-| azuolas_refined | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 31.0 | 76.9 | -50.5 | 0.0% | N/A | N/A |
-| turbo_refined | karalius_broken_07 | 13.3 | 9.5 | 11.0 | 31.0 | 69.2 | -48.9 | 0.0% | N/A | N/A |
-| svogunas_refined | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 31.0 | 76.9 | -50.5 | 0.0% | N/A | N/A |
-| lt_ausys_refined | karalius_broken_07 | 6.7 | 1.4 | 10.0 | 30.5 | 71.4 | -45.9 | 0.0% | N/A | N/A |
-| upelis_refined | karalius_broken_07 | 20.0 | 9.5 | 9.0 | 31.0 | 75.0 | -52.6 | 0.0% | N/A | N/A |
-| paprika_acoustic | karalius_broken_08 | 30.0 | 32.1 | 5.0 | 0.0 | 100.0 | +4.7 | 3.9% | N/A | N/A |
-| paprika_ct2_acoustic | karalius_broken_08 | 30.0 | 32.1 | 5.0 | 0.0 | 100.0 | +4.7 | 3.9% | N/A | N/A |
-| paprika_ct2_prompt_acoustic | karalius_broken_08 | 10.0 | 11.3 | 6.0 | 0.0 | 100.0 | +0.2 | 3.9% | 0.724 | 3.89s |
-| paprika_ct2_fp16_acoustic | karalius_broken_08 | 20.0 | 24.5 | 5.5 | 5.0 | 100.0 | +0.2 | 3.9% | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_broken_08 | 70.0 | 43.4 | 18.0 | 10.0 | 100.0 | -7.8 | 3.9% | N/A | N/A |
-| azuolas_acoustic | karalius_broken_08 | 20.0 | 18.9 | 5.5 | 4.0 | 75.0 | +53.6 | 19.8% | N/A | N/A |
-| turbo_acoustic | karalius_broken_08 | 20.0 | 17.0 | 15.0 | 0.0 | 100.0 | +4.1 | 3.9% | N/A | N/A |
-| svogunas_acoustic | karalius_broken_08 | 30.0 | 30.2 | 5.0 | 0.0 | 100.0 | +4.7 | 3.9% | N/A | N/A |
-| lt_ausys_acoustic | karalius_broken_08 | 30.0 | 24.5 | 5.0 | 0.0 | 100.0 | +4.7 | 3.9% | N/A | N/A |
-| upelis_acoustic | karalius_broken_08 | 20.0 | 26.4 | 5.5 | 5.0 | 100.0 | +0.2 | 3.9% | N/A | N/A |
-| paprika_refined | karalius_broken_08 | 30.0 | 32.1 | 25.0 | 22.0 | 71.4 | -19.0 | 3.6% | N/A | N/A |
-| paprika_ct2_refined | karalius_broken_08 | 30.0 | 32.1 | 25.0 | 22.0 | 71.4 | -19.0 | 3.6% | N/A | N/A |
-| paprika_ct2_prompt_refined | karalius_broken_08 | 10.0 | 11.3 | 25.0 | 22.0 | 66.7 | -21.7 | 3.6% | 0.724 | 3.88s |
-| paprika_ct2_fp16_refined | karalius_broken_08 | 20.0 | 24.5 | 24.5 | 22.0 | 75.0 | -20.5 | 3.6% | N/A | N/A |
-| whisper_small_lt_refined | karalius_broken_08 | 70.0 | 43.4 | 29.5 | 26.5 | 50.0 | -22.2 | 3.6% | N/A | N/A |
-| azuolas_refined | karalius_broken_08 | 20.0 | 18.9 | 24.5 | 23.0 | 62.5 | +27.0 | 19.6% | N/A | N/A |
-| turbo_refined | karalius_broken_08 | 20.0 | 17.0 | 26.0 | 22.0 | 62.5 | -20.5 | 3.6% | N/A | N/A |
-| svogunas_refined | karalius_broken_08 | 30.0 | 30.2 | 25.0 | 22.0 | 71.4 | -19.0 | 3.6% | N/A | N/A |
-| lt_ausys_refined | karalius_broken_08 | 30.0 | 24.5 | 25.0 | 22.0 | 71.4 | -19.0 | 3.6% | N/A | N/A |
-| upelis_refined | karalius_broken_08 | 20.0 | 26.4 | 24.5 | 22.0 | 75.0 | -20.5 | 3.6% | N/A | N/A |
-| paprika_acoustic | karalius_prof_12 | 19.4 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_12 | 19.4 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_12 | 19.4 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_12 | 68.7 | 28.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_12 | 25.4 | 18.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_12 | 43.3 | 23.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_12 | 22.4 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_12 | 23.9 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_12 | 19.4 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_12 | 19.4 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_12 | 19.4 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_12 | 19.4 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_12 | 68.7 | 28.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_12 | 25.4 | 18.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_12 | 43.3 | 23.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_12 | 22.4 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_12 | 23.9 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_12 | 19.4 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_13 | 18.8 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_13 | 1.4 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_13 | 4.3 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_13 | 63.8 | 24.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_13 | 31.9 | 20.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_13 | 44.9 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_13 | 21.7 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_13 | 13.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_13 | 20.3 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_13 | 18.8 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_13 | 1.4 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_13 | 4.3 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_13 | 63.8 | 24.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_13 | 31.9 | 20.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_13 | 44.9 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_13 | 21.7 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_13 | 13.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_13 | 20.3 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_14 | 5.9 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_14 | 3.9 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_14 | 5.9 | 0.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_14 | 54.9 | 16.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_14 | 23.5 | 20.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_14 | 25.5 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_14 | 5.9 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_14 | 3.9 | 0.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_14 | 3.9 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_14 | 5.9 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_14 | 3.9 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_14 | 5.9 | 0.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_14 | 54.9 | 16.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_14 | 23.5 | 20.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_14 | 25.5 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_14 | 5.9 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_14 | 3.9 | 0.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_14 | 3.9 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_15 | 25.5 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_15 | 9.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_15 | 9.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_15 | 66.7 | 28.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_15 | 17.6 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_15 | 27.4 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_15 | 23.5 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_15 | 17.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_15 | 19.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_15 | 25.5 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_15 | 9.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_15 | 9.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_15 | 66.7 | 28.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_15 | 17.6 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_15 | 27.4 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_15 | 23.5 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_15 | 17.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_15 | 19.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_16 | 18.9 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_16 | 3.8 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_16 | 7.5 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_16 | 79.2 | 28.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_16 | 26.4 | 12.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_16 | 30.2 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_16 | 24.5 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_16 | 9.4 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_16 | 7.5 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_16 | 18.9 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_16 | 3.8 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_16 | 7.5 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_16 | 79.2 | 28.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_16 | 26.4 | 12.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_16 | 30.2 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_16 | 24.5 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_16 | 9.4 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_16 | 7.5 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_17 | 6.5 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_17 | 45.6 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_17 | 17.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_17 | 10.9 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_17 | 6.5 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_17 | 6.5 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_17 | 6.5 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_17 | 45.6 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_17 | 17.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_17 | 10.9 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_17 | 6.5 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_17 | 6.5 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_18 | 26.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_18 | 9.5 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_18 | 9.5 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_18 | 45.2 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_18 | 42.9 | 31.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_18 | 40.5 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_18 | 23.8 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_18 | 7.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_18 | 7.1 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_18 | 26.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_18 | 9.5 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_18 | 9.5 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_18 | 45.2 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_18 | 42.9 | 31.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_18 | 40.5 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_18 | 23.8 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_18 | 7.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_18 | 7.1 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_19 | 18.6 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_19 | 13.9 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_19 | 13.9 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_19 | 55.8 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_19 | 13.9 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_19 | 32.6 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_19 | 23.3 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_19 | 4.7 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_19 | 4.7 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_19 | 18.6 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_19 | 13.9 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_19 | 13.9 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_19 | 55.8 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_19 | 13.9 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_19 | 32.6 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_19 | 23.3 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_19 | 4.7 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_19 | 4.7 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_20 | 7.7 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_20 | 3.1 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_20 | 6.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_20 | 53.9 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_20 | 29.2 | 26.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_20 | 29.2 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_20 | 16.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_20 | 6.2 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_20 | 6.2 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_20 | 7.7 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_20 | 3.1 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_20 | 6.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_20 | 53.9 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_20 | 29.2 | 26.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_20 | 29.2 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_20 | 16.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_20 | 6.2 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_20 | 6.2 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_21 | 11.3 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_21 | 5.7 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_21 | 7.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_21 | 81.1 | 45.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_21 | 11.3 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_21 | 28.3 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_21 | 18.9 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_21 | 11.3 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_21 | 11.3 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_21 | 11.3 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_21 | 5.7 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_21 | 7.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_21 | 81.1 | 45.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_21 | 11.3 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_21 | 28.3 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_21 | 18.9 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_21 | 11.3 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_21 | 11.3 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_45 | 10.0 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_45 | 6.0 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_45 | 6.0 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_45 | 60.0 | 22.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_45 | 12.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_45 | 48.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_45 | 26.0 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_45 | 18.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_45 | 24.0 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_45 | 10.0 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_45 | 6.0 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_45 | 6.0 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_45 | 60.0 | 22.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_45 | 12.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_45 | 48.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_45 | 26.0 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_45 | 18.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_45 | 24.0 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_46 | 15.0 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_46 | 7.5 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_46 | 5.0 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_46 | 52.5 | 17.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_46 | 15.0 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_46 | 30.0 | 12.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_46 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_46 | 7.5 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_46 | 17.5 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_46 | 15.0 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_46 | 7.5 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_46 | 5.0 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_46 | 52.5 | 17.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_46 | 15.0 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_46 | 30.0 | 12.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_46 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_46 | 7.5 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_46 | 17.5 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_47 | 12.7 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_47 | 5.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_47 | 5.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_47 | 69.0 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_47 | 18.3 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_47 | 23.9 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_47 | 12.7 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_47 | 5.6 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_47 | 7.0 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_47 | 12.7 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_47 | 5.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_47 | 5.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_47 | 69.0 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_47 | 18.3 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_47 | 23.9 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_47 | 12.7 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_47 | 5.6 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_47 | 7.0 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_48 | 4.8 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_48 | 4.8 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_48 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_48 | 58.7 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_48 | 7.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_48 | 30.2 | 11.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_48 | 7.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_48 | 7.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_48 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_48 | 4.8 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_48 | 4.8 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_48 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_48 | 58.7 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_48 | 7.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_48 | 30.2 | 11.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_48 | 7.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_48 | 7.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_48 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_49 | 16.7 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_49 | 13.3 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_49 | 15.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_49 | 56.7 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_49 | 13.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_49 | 26.7 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_49 | 20.0 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_49 | 23.3 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_49 | 16.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_49 | 16.7 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_49 | 13.3 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_49 | 15.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_49 | 56.7 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_49 | 13.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_49 | 26.7 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_49 | 20.0 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_49 | 23.3 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_49 | 16.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_50 | 29.6 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_50 | 25.0 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_50 | 20.4 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_50 | 72.7 | 23.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_50 | 47.7 | 28.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_50 | 36.4 | 15.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_50 | 31.8 | 8.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_50 | 27.3 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_50 | 20.4 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_50 | 29.6 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_50 | 25.0 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_50 | 20.4 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_50 | 72.7 | 23.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_50 | 47.7 | 28.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_50 | 36.4 | 15.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_50 | 31.8 | 8.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_50 | 27.3 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_50 | 20.4 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_51 | 14.0 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_51 | 6.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_51 | 6.0 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_51 | 58.0 | 19.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_51 | 8.0 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_51 | 30.0 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_51 | 20.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_51 | 8.0 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_51 | 2.0 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_51 | 14.0 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_51 | 6.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_51 | 6.0 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_51 | 58.0 | 19.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_51 | 8.0 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_51 | 30.0 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_51 | 20.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_51 | 8.0 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_51 | 2.0 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_52 | 23.3 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_52 | 7.0 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_52 | 7.0 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_52 | 65.1 | 28.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_52 | 27.9 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_52 | 34.9 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_52 | 20.9 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_52 | 7.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_52 | 16.3 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_52 | 23.3 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_52 | 7.0 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_52 | 7.0 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_52 | 65.1 | 28.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_52 | 27.9 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_52 | 34.9 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_52 | 20.9 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_52 | 7.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_52 | 16.3 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_53 | 13.8 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_53 | 7.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_53 | 6.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_53 | 61.5 | 24.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_53 | 18.5 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_53 | 41.5 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_53 | 20.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_53 | 10.8 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_53 | 10.8 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_53 | 13.8 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_53 | 7.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_53 | 6.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_53 | 61.5 | 24.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_53 | 18.5 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_53 | 41.5 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_53 | 20.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_53 | 10.8 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_53 | 10.8 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_55 | 25.0 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_55 | 18.8 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_55 | 18.8 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_55 | 68.8 | 29.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_55 | 21.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_55 | 43.8 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_55 | 34.4 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_55 | 21.9 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_55 | 28.1 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_55 | 25.0 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_55 | 18.8 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_55 | 18.8 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_55 | 68.8 | 29.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_55 | 21.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_55 | 43.8 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_55 | 34.4 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_55 | 21.9 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_55 | 28.1 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_56 | 15.2 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_56 | 13.0 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_56 | 10.9 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_56 | 65.2 | 23.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_56 | 23.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_56 | 45.6 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_56 | 17.4 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_56 | 17.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_56 | 19.6 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_56 | 15.2 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_56 | 13.0 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_56 | 10.9 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_56 | 65.2 | 23.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_56 | 23.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_56 | 45.6 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_56 | 17.4 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_56 | 17.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_56 | 19.6 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_58 | 22.0 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_58 | 8.5 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_58 | 13.6 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_58 | 69.5 | 23.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_58 | 71.2 | 60.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_58 | 45.8 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_58 | 25.4 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_58 | 16.9 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_58 | 16.9 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_58 | 22.0 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_58 | 8.5 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_58 | 13.6 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_58 | 69.5 | 23.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_58 | 71.2 | 60.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_58 | 45.8 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_58 | 25.4 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_58 | 16.9 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_58 | 16.9 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_59 | 8.8 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_59 | 7.0 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_59 | 8.8 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_59 | 50.9 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_59 | 8.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_59 | 26.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_59 | 15.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_59 | 14.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_59 | 3.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_59 | 8.8 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_59 | 7.0 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_59 | 8.8 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_59 | 50.9 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_59 | 8.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_59 | 26.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_59 | 15.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_59 | 14.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_59 | 3.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_60 | 20.4 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_60 | 9.1 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_60 | 6.8 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_60 | 45.5 | 11.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_60 | 38.6 | 32.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_60 | 36.4 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_60 | 13.6 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_60 | 18.2 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_60 | 18.2 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_60 | 20.4 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_60 | 9.1 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_60 | 6.8 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_60 | 45.5 | 11.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_60 | 38.6 | 32.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_60 | 36.4 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_60 | 13.6 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_60 | 18.2 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_60 | 18.2 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_61 | 37.8 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_61 | 29.7 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_61 | 27.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_61 | 59.5 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_61 | 46.0 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_61 | 43.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_61 | 43.2 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_61 | 24.3 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_61 | 18.9 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_61 | 37.8 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_61 | 29.7 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_61 | 27.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_61 | 59.5 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_61 | 46.0 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_61 | 43.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_61 | 43.2 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_61 | 24.3 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_61 | 18.9 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_62 | 7.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_62 | 5.0 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_62 | 5.0 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_62 | 57.5 | 18.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_62 | 17.5 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_62 | 35.0 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_62 | 10.0 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_62 | 10.0 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_62 | 15.0 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_62 | 7.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_62 | 5.0 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_62 | 5.0 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_62 | 57.5 | 18.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_62 | 17.5 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_62 | 35.0 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_62 | 10.0 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_62 | 10.0 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_62 | 15.0 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_63 | 13.5 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_63 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_63 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_63 | 48.1 | 17.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_63 | 5.8 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_63 | 26.9 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_63 | 19.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_63 | 15.4 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_63 | 15.4 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_63 | 13.5 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_63 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_63 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_63 | 48.1 | 17.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_63 | 5.8 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_63 | 26.9 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_63 | 19.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_63 | 15.4 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_63 | 15.4 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_64 | 3.7 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_64 | 3.7 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_64 | 68.5 | 19.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_64 | 20.4 | 6.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_64 | 7.4 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_64 | 9.3 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_64 | 3.7 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_64 | 3.7 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_64 | 68.5 | 19.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_64 | 20.4 | 6.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_64 | 7.4 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_64 | 9.3 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_65 | 5.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_65 | 10.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_65 | 5.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_65 | 70.0 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_65 | 20.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_65 | 50.0 | 20.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_65 | 5.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_65 | 25.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_65 | 20.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_65 | 5.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_65 | 10.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_65 | 5.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_65 | 70.0 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_65 | 20.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_65 | 50.0 | 20.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_65 | 5.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_65 | 25.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_65 | 20.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_66 | 19.7 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_66 | 15.5 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_66 | 15.5 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_66 | 67.6 | 21.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_66 | 23.9 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_66 | 22.5 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_66 | 23.9 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_66 | 22.5 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_66 | 18.3 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_66 | 19.7 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_66 | 15.5 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_66 | 15.5 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_66 | 67.6 | 21.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_66 | 23.9 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_66 | 22.5 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_66 | 23.9 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_66 | 22.5 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_66 | 18.3 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_67 | 15.8 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_67 | 14.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_67 | 14.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_67 | 75.4 | 25.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_67 | 8.8 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_67 | 35.1 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_67 | 24.6 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_67 | 7.0 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_67 | 14.0 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_67 | 15.8 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_67 | 14.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_67 | 14.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_67 | 75.4 | 25.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_67 | 8.8 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_67 | 35.1 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_67 | 24.6 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_67 | 7.0 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_67 | 14.0 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_68 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_68 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_68 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_68 | 22.2 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_68 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_68 | 33.3 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_68 | 22.2 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_68 | 11.1 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_68 | 22.2 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_68 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_68 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_68 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_68 | 22.2 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_68 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_68 | 33.3 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_68 | 22.2 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_68 | 11.1 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_68 | 22.2 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_69 | 83.0 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_69 | 25.5 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_69 | 80.8 | 64.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_69 | 42.5 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_69 | 46.8 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_69 | 36.2 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_69 | 83.0 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_69 | 25.5 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_69 | 80.8 | 64.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_69 | 42.5 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_69 | 46.8 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_69 | 36.2 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_70 | 13.0 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_70 | 8.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_70 | 10.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_70 | 58.7 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_70 | 15.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_70 | 23.9 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_70 | 15.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_70 | 10.9 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_70 | 8.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_70 | 13.0 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_70 | 8.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_70 | 10.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_70 | 58.7 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_70 | 15.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_70 | 23.9 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_70 | 15.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_70 | 10.9 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_70 | 8.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_71 | 20.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_71 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_71 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_71 | 52.0 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_71 | 18.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_71 | 34.0 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_71 | 22.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_71 | 18.0 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_71 | 16.0 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_71 | 20.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_71 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_71 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_71 | 52.0 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_71 | 18.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_71 | 34.0 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_71 | 22.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_71 | 18.0 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_71 | 16.0 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_72 | 5.0 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_72 | 35.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_72 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_72 | 20.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_72 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_72 | 10.0 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_72 | 5.0 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_72 | 35.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_72 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_72 | 20.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_72 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_72 | 10.0 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_74 | 18.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_74 | 12.1 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_74 | 12.1 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_74 | 72.7 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_74 | 18.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_74 | 27.3 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_74 | 18.2 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_74 | 15.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_74 | 18.2 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_74 | 18.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_74 | 12.1 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_74 | 12.1 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_74 | 72.7 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_74 | 18.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_74 | 27.3 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_74 | 18.2 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_74 | 15.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_74 | 18.2 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_75 | 8.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_75 | 6.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_75 | 6.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_75 | 57.8 | 19.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_75 | 8.9 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_75 | 28.9 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_75 | 15.6 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_75 | 11.1 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_75 | 11.1 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_75 | 8.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_75 | 6.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_75 | 6.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_75 | 57.8 | 19.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_75 | 8.9 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_75 | 28.9 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_75 | 15.6 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_75 | 11.1 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_75 | 11.1 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_76 | 12.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_76 | 7.8 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_76 | 6.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_76 | 54.7 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_76 | 29.7 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_76 | 29.7 | 11.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_76 | 10.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_76 | 9.4 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_76 | 6.2 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_76 | 12.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_76 | 7.8 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_76 | 6.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_76 | 54.7 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_76 | 29.7 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_76 | 29.7 | 11.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_76 | 10.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_76 | 9.4 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_76 | 6.2 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_78 | 23.8 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_78 | 17.5 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_78 | 20.6 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_78 | 61.9 | 29.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_78 | 87.3 | 80.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_78 | 49.2 | 20.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_78 | 34.9 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_78 | 20.6 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_78 | 17.5 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_78 | 23.8 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_78 | 17.5 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_78 | 20.6 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_78 | 61.9 | 29.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_78 | 87.3 | 80.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_78 | 49.2 | 20.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_78 | 34.9 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_78 | 20.6 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_78 | 17.5 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_80 | 3.5 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_80 | 1.7 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_80 | 1.7 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_80 | 55.2 | 14.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_80 | 5.2 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_80 | 20.7 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_80 | 5.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_80 | 5.2 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_80 | 6.9 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_80 | 3.5 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_80 | 1.7 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_80 | 1.7 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_80 | 55.2 | 14.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_80 | 5.2 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_80 | 20.7 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_80 | 5.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_80 | 5.2 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_80 | 6.9 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_81 | 26.1 | 8.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_81 | 17.4 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_81 | 19.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_81 | 71.7 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_81 | 15.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_81 | 43.5 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_81 | 30.4 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_81 | 19.6 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_81 | 13.0 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_81 | 26.1 | 8.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_81 | 17.4 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_81 | 19.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_81 | 71.7 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_81 | 15.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_81 | 43.5 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_81 | 30.4 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_81 | 19.6 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_81 | 13.0 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_82 | 16.7 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_82 | 12.5 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_82 | 18.8 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_82 | 54.2 | 17.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_82 | 16.7 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_82 | 39.6 | 13.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_82 | 18.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_82 | 18.8 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_82 | 14.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_82 | 16.7 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_82 | 12.5 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_82 | 18.8 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_82 | 54.2 | 17.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_82 | 16.7 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_82 | 39.6 | 13.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_82 | 18.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_82 | 18.8 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_82 | 14.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_83 | 17.9 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_83 | 10.7 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_83 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_83 | 55.4 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_83 | 8.9 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_83 | 21.4 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_83 | 21.4 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_83 | 7.1 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_83 | 1.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_83 | 17.9 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_83 | 10.7 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_83 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_83 | 55.4 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_83 | 8.9 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_83 | 21.4 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_83 | 21.4 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_83 | 7.1 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_83 | 1.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_84 | 22.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_84 | 9.1 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_84 | 11.4 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_84 | 54.5 | 20.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_84 | 29.6 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_84 | 36.4 | 21.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_84 | 20.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_84 | 18.2 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_84 | 20.4 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_84 | 22.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_84 | 9.1 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_84 | 11.4 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_84 | 54.5 | 20.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_84 | 29.6 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_84 | 36.4 | 21.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_84 | 20.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_84 | 18.2 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_84 | 20.4 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_85 | 15.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_85 | 6.8 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_85 | 9.1 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_85 | 68.2 | 25.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_85 | 27.3 | 25.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_85 | 36.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_85 | 15.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_85 | 9.1 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_85 | 6.8 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_85 | 15.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_85 | 6.8 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_85 | 9.1 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_85 | 68.2 | 25.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_85 | 27.3 | 25.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_85 | 36.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_85 | 15.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_85 | 9.1 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_85 | 6.8 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_86 | 7.7 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_86 | 3.9 | 1.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_86 | 5.8 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_86 | 50.0 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_86 | 9.6 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_86 | 30.8 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_86 | 9.6 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_86 | 7.7 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_86 | 3.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_86 | 7.7 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_86 | 3.9 | 1.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_86 | 5.8 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_86 | 50.0 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_86 | 9.6 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_86 | 30.8 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_86 | 9.6 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_86 | 7.7 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_86 | 3.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_87 | 11.9 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_87 | 4.8 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_87 | 4.8 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_87 | 61.9 | 19.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_87 | 11.9 | 6.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_87 | 38.1 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_87 | 16.7 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_87 | 2.4 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_87 | 14.3 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_87 | 11.9 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_87 | 4.8 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_87 | 4.8 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_87 | 61.9 | 19.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_87 | 11.9 | 6.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_87 | 38.1 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_87 | 16.7 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_87 | 2.4 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_87 | 14.3 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_88 | 15.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_88 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_88 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_88 | 54.4 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_88 | 50.0 | 44.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_88 | 39.1 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_88 | 10.9 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_88 | 26.1 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_88 | 21.7 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_88 | 15.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_88 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_88 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_88 | 54.4 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_88 | 50.0 | 44.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_88 | 39.1 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_88 | 10.9 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_88 | 26.1 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_88 | 21.7 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_89 | 52.8 | 26.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_89 | 11.1 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_89 | 30.6 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_89 | 25.0 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_89 | 11.1 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_89 | 13.9 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_89 | 52.8 | 26.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_89 | 11.1 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_89 | 30.6 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_89 | 25.0 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_89 | 11.1 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_89 | 13.9 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_90 | 12.1 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_90 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_90 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_90 | 69.7 | 24.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_90 | 27.3 | 19.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_90 | 27.3 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_90 | 18.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_90 | 15.2 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_90 | 15.2 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_90 | 12.1 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_90 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_90 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_90 | 69.7 | 24.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_90 | 27.3 | 19.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_90 | 27.3 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_90 | 18.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_90 | 15.2 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_90 | 15.2 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_91 | 17.4 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_91 | 6.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_91 | 6.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_91 | 63.0 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_91 | 15.2 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_91 | 37.0 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_91 | 17.4 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_91 | 8.7 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_91 | 8.7 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_91 | 17.4 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_91 | 6.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_91 | 6.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_91 | 63.0 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_91 | 15.2 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_91 | 37.0 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_91 | 17.4 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_91 | 8.7 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_91 | 8.7 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_92 | 15.7 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_92 | 5.9 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_92 | 7.8 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_92 | 54.9 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_92 | 11.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_92 | 27.4 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_92 | 13.7 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_92 | 5.9 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_92 | 11.8 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_92 | 15.7 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_92 | 5.9 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_92 | 7.8 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_92 | 54.9 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_92 | 11.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_92 | 27.4 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_92 | 13.7 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_92 | 5.9 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_92 | 11.8 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_93 | 16.7 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_93 | 13.3 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_93 | 11.7 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_93 | 58.3 | 18.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_93 | 15.0 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_93 | 33.3 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_93 | 18.3 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_93 | 10.0 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_93 | 5.0 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_93 | 16.7 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_93 | 13.3 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_93 | 11.7 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_93 | 58.3 | 18.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_93 | 15.0 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_93 | 33.3 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_93 | 18.3 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_93 | 10.0 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_93 | 5.0 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_94 | 9.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_94 | 9.4 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_94 | 12.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_94 | 75.0 | 29.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_94 | 15.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_94 | 25.0 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_94 | 12.5 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_94 | 21.9 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_94 | 15.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_94 | 9.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_94 | 9.4 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_94 | 12.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_94 | 75.0 | 29.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_94 | 15.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_94 | 25.0 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_94 | 12.5 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_94 | 21.9 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_94 | 15.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_95 | 18.8 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_95 | 12.5 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_95 | 15.6 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_95 | 84.4 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_95 | 28.1 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_95 | 40.6 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_95 | 12.5 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_95 | 18.8 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_95 | 15.6 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_95 | 18.8 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_95 | 12.5 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_95 | 15.6 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_95 | 84.4 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_95 | 28.1 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_95 | 40.6 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_95 | 12.5 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_95 | 18.8 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_95 | 15.6 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_96 | 28.9 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_96 | 26.3 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_96 | 23.7 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_96 | 76.3 | 32.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_96 | 44.7 | 37.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_96 | 42.1 | 11.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_96 | 34.2 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_96 | 26.3 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_96 | 34.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_96 | 28.9 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_96 | 26.3 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_96 | 23.7 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_96 | 76.3 | 32.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_96 | 44.7 | 37.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_96 | 42.1 | 11.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_96 | 34.2 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_96 | 26.3 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_96 | 34.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_97 | 9.1 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_97 | 47.7 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_97 | 2.3 | 0.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_97 | 2.3 | 0.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_97 | 4.5 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_97 | 2.3 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_97 | 9.1 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_97 | 47.7 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_97 | 2.3 | 0.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_97 | 2.3 | 0.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_97 | 4.5 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_97 | 2.3 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_98 | 3.9 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_98 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_98 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_98 | 51.9 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_98 | 13.5 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_98 | 17.3 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_98 | 11.5 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_98 | 11.5 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_98 | 5.8 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_98 | 3.9 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_98 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_98 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_98 | 51.9 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_98 | 13.5 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_98 | 17.3 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_98 | 11.5 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_98 | 11.5 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_98 | 5.8 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_99 | 11.9 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_99 | 2.4 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_99 | 2.4 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_99 | 47.6 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_99 | 78.6 | 76.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_99 | 38.1 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_99 | 14.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_99 | 11.9 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_99 | 4.8 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_99 | 11.9 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_99 | 2.4 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_99 | 2.4 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_99 | 47.6 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_99 | 78.6 | 76.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_99 | 38.1 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_99 | 14.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_99 | 11.9 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_99 | 4.8 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_100 | 14.6 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_100 | 4.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_100 | 4.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_100 | 56.1 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_100 | 7.3 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_100 | 12.2 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_100 | 17.1 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_100 | 14.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_100 | 12.2 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_100 | 14.6 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_100 | 4.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_100 | 4.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_100 | 56.1 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_100 | 7.3 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_100 | 12.2 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_100 | 17.1 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_100 | 14.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_100 | 12.2 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_101 | 15.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_101 | 12.8 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_101 | 15.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_101 | 61.5 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_101 | 12.8 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_101 | 33.3 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_101 | 15.4 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_101 | 20.5 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_101 | 20.5 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_101 | 15.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_101 | 12.8 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_101 | 15.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_101 | 61.5 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_101 | 12.8 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_101 | 33.3 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_101 | 15.4 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_101 | 20.5 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_101 | 20.5 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_102 | 29.4 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_102 | 11.8 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_102 | 13.7 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_102 | 98.0 | 85.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_102 | 33.3 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_102 | 37.2 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_102 | 31.4 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_102 | 15.7 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_102 | 21.6 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_102 | 29.4 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_102 | 11.8 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_102 | 13.7 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_102 | 98.0 | 85.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_102 | 33.3 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_102 | 37.2 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_102 | 31.4 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_102 | 15.7 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_102 | 21.6 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_103 | 10.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_103 | 1.8 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_103 | 1.8 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_103 | 54.4 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_103 | 54.4 | 51.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_103 | 15.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_103 | 8.8 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_103 | 1.8 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_103 | 1.8 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_103 | 10.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_103 | 1.8 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_103 | 1.8 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_103 | 54.4 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_103 | 54.4 | 51.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_103 | 15.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_103 | 8.8 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_103 | 1.8 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_103 | 1.8 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_104 | 25.0 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_104 | 16.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_104 | 16.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_104 | 61.1 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_104 | 36.1 | 28.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_104 | 36.1 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_104 | 27.8 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_104 | 25.0 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_104 | 25.0 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_104 | 25.0 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_104 | 16.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_104 | 16.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_104 | 61.1 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_104 | 36.1 | 28.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_104 | 36.1 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_104 | 27.8 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_104 | 25.0 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_104 | 25.0 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_105 | 10.0 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_105 | 8.0 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_105 | 8.0 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_105 | 32.0 | 12.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_105 | 14.0 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_105 | 24.0 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_105 | 14.0 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_105 | 14.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_105 | 14.0 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_105 | 10.0 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_105 | 8.0 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_105 | 8.0 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_105 | 32.0 | 12.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_105 | 14.0 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_105 | 24.0 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_105 | 14.0 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_105 | 14.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_105 | 14.0 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_106 | 47.1 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_106 | 14.7 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_106 | 26.5 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_106 | 61.8 | 20.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_106 | 38.2 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_106 | 38.2 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_106 | 41.2 | 15.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_106 | 26.5 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_106 | 26.5 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_106 | 47.1 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_106 | 14.7 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_106 | 26.5 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_106 | 61.8 | 20.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_106 | 38.2 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_106 | 38.2 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_106 | 41.2 | 15.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_106 | 26.5 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_106 | 26.5 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_107 | 21.7 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_107 | 15.2 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_107 | 13.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_107 | 73.9 | 53.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_107 | 71.7 | 65.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_107 | 45.6 | 22.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_107 | 32.6 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_107 | 13.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_107 | 6.5 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_107 | 21.7 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_107 | 15.2 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_107 | 13.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_107 | 73.9 | 53.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_107 | 71.7 | 65.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_107 | 45.6 | 22.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_107 | 32.6 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_107 | 13.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_107 | 6.5 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_108 | 14.6 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_108 | 53.7 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_108 | 19.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_108 | 34.1 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_108 | 12.2 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_108 | 14.6 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_108 | 53.7 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_108 | 19.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_108 | 34.1 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_108 | 12.2 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_109 | 17.3 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_109 | 9.6 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_109 | 17.3 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_109 | 53.9 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_109 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_109 | 34.6 | 14.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_109 | 17.3 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_109 | 23.1 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_109 | 23.1 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_109 | 17.3 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_109 | 9.6 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_109 | 17.3 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_109 | 53.9 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_109 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_109 | 34.6 | 14.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_109 | 17.3 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_109 | 23.1 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_109 | 23.1 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_110 | 11.1 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_110 | 8.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_110 | 5.6 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_110 | 44.4 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_110 | 6.9 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_110 | 20.8 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_110 | 13.9 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_110 | 5.6 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_110 | 5.6 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_110 | 11.1 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_110 | 8.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_110 | 5.6 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_110 | 44.4 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_110 | 6.9 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_110 | 20.8 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_110 | 13.9 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_110 | 5.6 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_110 | 5.6 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_111 | 11.6 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_111 | 4.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_111 | 4.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_111 | 46.5 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_111 | 25.6 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_111 | 27.9 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_111 | 9.3 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_111 | 9.3 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_111 | 4.7 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_111 | 11.6 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_111 | 4.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_111 | 4.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_111 | 46.5 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_111 | 25.6 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_111 | 27.9 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_111 | 9.3 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_111 | 9.3 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_111 | 4.7 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_112 | 5.5 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_112 | 3.6 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_112 | 3.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_112 | 61.8 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_112 | 5.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_112 | 34.5 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_112 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_112 | 7.3 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_112 | 5.5 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_112 | 5.5 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_112 | 3.6 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_112 | 3.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_112 | 61.8 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_112 | 5.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_112 | 34.5 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_112 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_112 | 7.3 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_112 | 5.5 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_113 | 13.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_113 | 13.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_113 | 8.7 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_113 | 65.2 | 27.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_113 | 13.0 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_113 | 32.6 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_113 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_113 | 4.3 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_113 | 13.0 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_113 | 13.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_113 | 13.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_113 | 8.7 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_113 | 65.2 | 27.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_113 | 13.0 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_113 | 32.6 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_113 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_113 | 4.3 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_113 | 13.0 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_114 | 17.0 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_114 | 6.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_114 | 6.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_114 | 89.4 | 74.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_114 | 14.9 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_114 | 17.0 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_114 | 25.5 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_114 | 8.5 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_114 | 19.1 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_114 | 17.0 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_114 | 6.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_114 | 6.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_114 | 89.4 | 74.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_114 | 14.9 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_114 | 17.0 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_114 | 25.5 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_114 | 8.5 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_114 | 19.1 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_115 | 8.6 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_115 | 3.5 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_115 | 5.2 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_115 | 60.3 | 23.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_115 | 8.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_115 | 25.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_115 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_115 | 8.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_115 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_115 | 8.6 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_115 | 3.5 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_115 | 5.2 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_115 | 60.3 | 23.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_115 | 8.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_115 | 25.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_115 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_115 | 8.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_115 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_116 | 40.0 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_116 | 30.0 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_116 | 30.0 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_116 | 60.0 | 33.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_116 | 25.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_116 | 25.0 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_116 | 30.0 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_116 | 45.0 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_116 | 35.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_116 | 40.0 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_116 | 30.0 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_116 | 30.0 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_116 | 60.0 | 33.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_116 | 25.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_116 | 25.0 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_116 | 30.0 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_116 | 45.0 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_116 | 35.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_117 | 33.3 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_117 | 18.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_117 | 18.2 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_117 | 60.6 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_117 | 72.7 | 64.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_117 | 90.9 | 91.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_117 | 30.3 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_117 | 21.2 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_117 | 15.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_117 | 33.3 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_117 | 18.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_117 | 18.2 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_117 | 60.6 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_117 | 72.7 | 64.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_117 | 90.9 | 91.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_117 | 30.3 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_117 | 21.2 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_117 | 15.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_118 | 8.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_118 | 8.2 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_118 | 8.2 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_118 | 55.1 | 22.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_118 | 14.3 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_118 | 22.4 | 8.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_118 | 14.3 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_118 | 12.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_118 | 10.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_118 | 8.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_118 | 8.2 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_118 | 8.2 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_118 | 55.1 | 22.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_118 | 14.3 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_118 | 22.4 | 8.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_118 | 14.3 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_118 | 12.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_118 | 10.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_119 | 39.4 | 19.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_119 | 45.5 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_119 | 57.6 | 32.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_119 | 69.7 | 39.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_119 | 27.3 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_119 | 21.2 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_119 | 39.4 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_119 | 27.3 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_119 | 33.3 | 16.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_119 | 39.4 | 19.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_119 | 45.5 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_119 | 57.6 | 32.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_119 | 69.7 | 39.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_119 | 27.3 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_119 | 21.2 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_119 | 39.4 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_119 | 27.3 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_119 | 33.3 | 16.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_120 | 16.3 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_120 | 12.2 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_120 | 12.2 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_120 | 57.1 | 18.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_120 | 10.2 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_120 | 28.6 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_120 | 12.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_120 | 4.1 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_120 | 6.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_120 | 16.3 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_120 | 12.2 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_120 | 12.2 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_120 | 57.1 | 18.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_120 | 10.2 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_120 | 28.6 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_120 | 12.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_120 | 4.1 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_120 | 6.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_121 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_121 | 6.3 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_121 | 7.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_121 | 61.9 | 20.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_121 | 27.0 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_121 | 33.3 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_121 | 17.5 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_121 | 14.3 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_121 | 17.5 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_121 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_121 | 6.3 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_121 | 7.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_121 | 61.9 | 20.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_121 | 27.0 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_121 | 33.3 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_121 | 17.5 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_121 | 14.3 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_121 | 17.5 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_122 | 19.2 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_122 | 1.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_122 | 1.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_122 | 57.7 | 21.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_122 | 50.0 | 38.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_122 | 25.0 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_122 | 23.1 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_122 | 5.8 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_122 | 3.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_122 | 19.2 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_122 | 1.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_122 | 1.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_122 | 57.7 | 21.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_122 | 50.0 | 38.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_122 | 25.0 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_122 | 23.1 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_122 | 5.8 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_122 | 3.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_123 | 17.5 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_123 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_123 | 7.5 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_123 | 65.0 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_123 | 17.5 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_123 | 32.5 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_123 | 22.5 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_123 | 5.0 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_123 | 15.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_123 | 17.5 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_123 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_123 | 7.5 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_123 | 65.0 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_123 | 17.5 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_123 | 32.5 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_123 | 22.5 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_123 | 5.0 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_123 | 15.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | karalius_prof_124 | 13.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | karalius_prof_124 | 10.8 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | karalius_prof_124 | 10.8 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | karalius_prof_124 | 83.8 | 26.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | karalius_prof_124 | 21.6 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | karalius_prof_124 | 35.1 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | karalius_prof_124 | 27.0 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | karalius_prof_124 | 8.1 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | karalius_prof_124 | 13.5 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | karalius_prof_124 | 13.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | karalius_prof_124 | 10.8 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | karalius_prof_124 | 10.8 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | karalius_prof_124 | 83.8 | 26.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | karalius_prof_124 | 21.6 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | karalius_prof_124 | 35.1 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | karalius_prof_124 | 27.0 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | karalius_prof_124 | 8.1 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | karalius_prof_124 | 13.5 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | wizjo_01 | 32.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | wizjo_01 | 10.8 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | wizjo_01 | 10.8 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | wizjo_01 | 75.7 | 29.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | wizjo_01 | 56.8 | 49.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | wizjo_01 | 35.1 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | wizjo_01 | 27.0 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | wizjo_01 | 10.8 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | wizjo_01 | 18.9 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | wizjo_01 | 32.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | wizjo_01 | 10.8 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | wizjo_01 | 10.8 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | wizjo_01 | 75.7 | 29.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | wizjo_01 | 56.8 | 49.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | wizjo_01 | 35.1 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | wizjo_01 | 27.0 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | wizjo_01 | 10.8 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | wizjo_01 | 18.9 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | yt_mkkax | 7.1 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | yt_mkkax | 85.7 | 23.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | yt_mkkax | 21.4 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | yt_mkkax | 28.6 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | yt_mkkax | 7.1 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | yt_mkkax | 7.1 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | yt_mkkax | 85.7 | 23.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | yt_mkkax | 21.4 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | yt_mkkax | 28.6 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | yt_mkkax | 7.1 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | lietuvameme_ai | 35.7 | 13.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | lietuvameme_ai | 42.9 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | lietuvameme_ai | 35.7 | 13.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | lietuvameme_ai | 71.4 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | lietuvameme_ai | 21.4 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | lietuvameme_ai | 7.1 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | lietuvameme_ai | 35.7 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | lietuvameme_ai | 35.7 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | lietuvameme_ai | 42.9 | 19.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | lietuvameme_ai | 35.7 | 13.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | lietuvameme_ai | 42.9 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | lietuvameme_ai | 35.7 | 13.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | lietuvameme_ai | 71.4 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | lietuvameme_ai | 21.4 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | lietuvameme_ai | 7.1 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | lietuvameme_ai | 35.7 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | lietuvameme_ai | 35.7 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | lietuvameme_ai | 42.9 | 19.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | veltiepatys_01 | 19.6 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | veltiepatys_01 | 16.1 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | veltiepatys_01 | 23.2 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | veltiepatys_01 | 85.7 | 38.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | veltiepatys_01 | 12.5 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | veltiepatys_01 | 37.5 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | veltiepatys_01 | 30.4 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | veltiepatys_01 | 17.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | veltiepatys_01 | 17.9 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | veltiepatys_01 | 19.6 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | veltiepatys_01 | 16.1 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | veltiepatys_01 | 23.2 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | veltiepatys_01 | 85.7 | 38.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | veltiepatys_01 | 12.5 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | veltiepatys_01 | 37.5 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | veltiepatys_01 | 30.4 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | veltiepatys_01 | 17.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | veltiepatys_01 | 17.9 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | veltiepatys_02 | 33.3 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | veltiepatys_02 | 33.3 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | veltiepatys_02 | 33.3 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | veltiepatys_02 | 100.0 | 20.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | veltiepatys_02 | 33.3 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | veltiepatys_02 | 83.3 | 26.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | veltiepatys_02 | 50.0 | 17.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | veltiepatys_02 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | veltiepatys_02 | 50.0 | 8.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | veltiepatys_02 | 33.3 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | veltiepatys_02 | 33.3 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | veltiepatys_02 | 33.3 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | veltiepatys_02 | 100.0 | 20.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | veltiepatys_02 | 33.3 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | veltiepatys_02 | 83.3 | 26.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | veltiepatys_02 | 50.0 | 17.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | veltiepatys_02 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | veltiepatys_02 | 50.0 | 8.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | veltiepatys_03 | 30.8 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | veltiepatys_03 | 26.9 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | veltiepatys_03 | 26.9 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | veltiepatys_03 | 65.4 | 19.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | veltiepatys_03 | 15.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | veltiepatys_03 | 50.0 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | veltiepatys_03 | 34.6 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | veltiepatys_03 | 19.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | veltiepatys_03 | 15.4 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | veltiepatys_03 | 30.8 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | veltiepatys_03 | 26.9 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | veltiepatys_03 | 26.9 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | veltiepatys_03 | 65.4 | 19.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | veltiepatys_03 | 15.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | veltiepatys_03 | 50.0 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | veltiepatys_03 | 34.6 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | veltiepatys_03 | 19.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | veltiepatys_03 | 15.4 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | veltiepatys_04 | 9.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | veltiepatys_04 | 7.1 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | veltiepatys_04 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | veltiepatys_04 | 61.9 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | veltiepatys_04 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | veltiepatys_04 | 26.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | veltiepatys_04 | 14.3 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | veltiepatys_04 | 4.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | veltiepatys_04 | 4.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | veltiepatys_04 | 9.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | veltiepatys_04 | 7.1 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | veltiepatys_04 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | veltiepatys_04 | 61.9 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | veltiepatys_04 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | veltiepatys_04 | 26.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | veltiepatys_04 | 14.3 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | veltiepatys_04 | 4.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | veltiepatys_04 | 4.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | klajumas_01 | 47.6 | 19.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | klajumas_01 | 40.5 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | klajumas_01 | 42.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | klajumas_01 | 71.4 | 26.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | klajumas_01 | 33.3 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | klajumas_01 | 50.0 | 17.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | klajumas_01 | 45.2 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | klajumas_01 | 50.0 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | klajumas_01 | 35.7 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | klajumas_01 | 47.6 | 19.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | klajumas_01 | 40.5 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | klajumas_01 | 42.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | klajumas_01 | 71.4 | 26.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | klajumas_01 | 33.3 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | klajumas_01 | 50.0 | 17.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | klajumas_01 | 45.2 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | klajumas_01 | 50.0 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | klajumas_01 | 35.7 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | ltu_clips_01 | 25.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | ltu_clips_01 | 25.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | ltu_clips_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | ltu_clips_01 | 100.0 | 35.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | ltu_clips_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | ltu_clips_01 | 25.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | ltu_clips_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | ltu_clips_01 | 25.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | ltu_clips_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | ltu_clips_01 | 25.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | ltu_clips_01 | 25.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | ltu_clips_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | ltu_clips_01 | 100.0 | 35.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | ltu_clips_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | ltu_clips_01 | 25.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | ltu_clips_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | ltu_clips_01 | 25.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | ltu_clips_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | yt_shorts_1ymi | 35.1 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | yt_shorts_1ymi | 24.6 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | yt_shorts_1ymi | 22.8 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | yt_shorts_1ymi | 80.7 | 26.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | yt_shorts_1ymi | 94.7 | 92.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | yt_shorts_1ymi | 56.1 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | yt_shorts_1ymi | 42.1 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | yt_shorts_1ymi | 15.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | yt_shorts_1ymi | 15.8 | 6.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | yt_shorts_1ymi | 35.1 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | yt_shorts_1ymi | 24.6 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | yt_shorts_1ymi | 22.8 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | yt_shorts_1ymi | 80.7 | 26.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | yt_shorts_1ymi | 94.7 | 92.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | yt_shorts_1ymi | 56.1 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | yt_shorts_1ymi | 42.1 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | yt_shorts_1ymi | 15.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | yt_shorts_1ymi | 15.8 | 6.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | yt_shorts_xzgd | 68.0 | 17.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | yt_shorts_xzgd | 24.0 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | yt_shorts_xzgd | 40.0 | 15.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | yt_shorts_xzgd | 40.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | yt_shorts_xzgd | 36.0 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | yt_shorts_xzgd | 32.0 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | yt_shorts_xzgd | 68.0 | 17.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | yt_shorts_xzgd | 24.0 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | yt_shorts_xzgd | 40.0 | 15.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | yt_shorts_xzgd | 40.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | yt_shorts_xzgd | 36.0 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | yt_shorts_xzgd | 32.0 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | yt_shorts_dpvn | 23.1 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | yt_shorts_dpvn | 69.2 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | yt_shorts_dpvn | 30.8 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | yt_shorts_dpvn | 28.2 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | yt_shorts_dpvn | 25.6 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | yt_shorts_dpvn | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | yt_shorts_dpvn | 23.1 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | yt_shorts_dpvn | 69.2 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | yt_shorts_dpvn | 30.8 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | yt_shorts_dpvn | 28.2 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | yt_shorts_dpvn | 25.6 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | yt_shorts_dpvn | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | yt_shorts_hxh | 17.2 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | yt_shorts_hxh | 17.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | yt_shorts_hxh | 18.4 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | yt_shorts_hxh | 56.3 | 27.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | yt_shorts_hxh | 43.7 | 31.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | yt_shorts_hxh | 47.1 | 30.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | yt_shorts_hxh | 21.8 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | yt_shorts_hxh | 25.3 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | yt_shorts_hxh | 21.8 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | yt_shorts_hxh | 17.2 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | yt_shorts_hxh | 17.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | yt_shorts_hxh | 18.4 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | yt_shorts_hxh | 56.3 | 27.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | yt_shorts_hxh | 43.7 | 31.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | yt_shorts_hxh | 47.1 | 30.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | yt_shorts_hxh | 21.8 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | yt_shorts_hxh | 25.3 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | yt_shorts_hxh | 21.8 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | yt_shorts_wxhg | 20.6 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | yt_shorts_wxhg | 9.6 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | yt_shorts_wxhg | 6.8 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | yt_shorts_wxhg | 56.2 | 17.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | yt_shorts_wxhg | 41.1 | 35.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | yt_shorts_wxhg | 37.0 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | yt_shorts_wxhg | 28.8 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | yt_shorts_wxhg | 5.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | yt_shorts_wxhg | 13.7 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | yt_shorts_wxhg | 20.6 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | yt_shorts_wxhg | 9.6 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | yt_shorts_wxhg | 6.8 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | yt_shorts_wxhg | 56.2 | 17.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | yt_shorts_wxhg | 41.1 | 35.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | yt_shorts_wxhg | 37.0 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | yt_shorts_wxhg | 28.8 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | yt_shorts_wxhg | 5.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | yt_shorts_wxhg | 13.7 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | yt_shorts_9mkc | 50.0 | 20.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | yt_shorts_9mkc | 23.3 | 11.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | yt_shorts_9mkc | 50.0 | 23.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | yt_shorts_9mkc | 70.0 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | yt_shorts_9mkc | 36.7 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | yt_shorts_9mkc | 33.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | yt_shorts_9mkc | 36.7 | 14.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | yt_shorts_9mkc | 23.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | yt_shorts_9mkc | 23.3 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | yt_shorts_9mkc | 50.0 | 20.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | yt_shorts_9mkc | 23.3 | 11.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | yt_shorts_9mkc | 50.0 | 23.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | yt_shorts_9mkc | 70.0 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | yt_shorts_9mkc | 36.7 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | yt_shorts_9mkc | 33.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | yt_shorts_9mkc | 36.7 | 14.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | yt_shorts_9mkc | 23.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | yt_shorts_9mkc | 23.3 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | yt_zl7f | 27.3 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | yt_zl7f | 18.2 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | yt_zl7f | 18.2 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | yt_zl7f | 100.0 | 66.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | yt_zl7f | 18.2 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | yt_zl7f | 54.5 | 32.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | yt_zl7f | 45.5 | 45.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | yt_zl7f | 27.3 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | yt_zl7f | 36.4 | 22.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | yt_zl7f | 27.3 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | yt_zl7f | 18.2 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | yt_zl7f | 18.2 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | yt_zl7f | 100.0 | 66.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | yt_zl7f | 18.2 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | yt_zl7f | 54.5 | 32.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | yt_zl7f | 45.5 | 45.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | yt_zl7f | 27.3 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | yt_zl7f | 36.4 | 22.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | radwimpslover_01 | 58.0 | 18.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | radwimpslover_01 | 29.0 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | radwimpslover_01 | 24.6 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | radwimpslover_01 | 66.7 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | radwimpslover_01 | 27.5 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | radwimpslover_01 | 60.9 | 30.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | radwimpslover_01 | 60.9 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | radwimpslover_01 | 44.9 | 19.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | radwimpslover_01 | 56.5 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | radwimpslover_01 | 58.0 | 18.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | radwimpslover_01 | 29.0 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | radwimpslover_01 | 24.6 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | radwimpslover_01 | 66.7 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | radwimpslover_01 | 27.5 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | radwimpslover_01 | 60.9 | 30.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | radwimpslover_01 | 60.9 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | radwimpslover_01 | 44.9 | 19.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | radwimpslover_01 | 56.5 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | belenkaskrc_01 | 31.0 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | belenkaskrc_01 | 20.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | belenkaskrc_01 | 20.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | belenkaskrc_01 | 75.9 | 34.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | belenkaskrc_01 | 34.5 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | belenkaskrc_01 | 41.4 | 19.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | belenkaskrc_01 | 31.0 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | belenkaskrc_01 | 34.5 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | belenkaskrc_01 | 37.9 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | belenkaskrc_01 | 31.0 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | belenkaskrc_01 | 20.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | belenkaskrc_01 | 20.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | belenkaskrc_01 | 75.9 | 34.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | belenkaskrc_01 | 34.5 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | belenkaskrc_01 | 41.4 | 19.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | belenkaskrc_01 | 31.0 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | belenkaskrc_01 | 34.5 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | belenkaskrc_01 | 37.9 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | joku_bas_01 | 41.7 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | joku_bas_01 | 33.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | joku_bas_01 | 33.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | joku_bas_01 | 66.7 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | joku_bas_01 | 33.3 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | joku_bas_01 | 66.7 | 18.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | joku_bas_01 | 16.7 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | joku_bas_01 | 8.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | joku_bas_01 | 8.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | joku_bas_01 | 41.7 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | joku_bas_01 | 33.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | joku_bas_01 | 33.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | joku_bas_01 | 66.7 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | joku_bas_01 | 33.3 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | joku_bas_01 | 66.7 | 18.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | joku_bas_01 | 16.7 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | joku_bas_01 | 8.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | joku_bas_01 | 8.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | dzonis_01 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | dzonis_01 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | dzonis_01 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | dzonis_01 | 56.2 | 20.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | dzonis_01 | 6.2 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | dzonis_01 | 18.8 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | dzonis_01 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | dzonis_01 | 12.5 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | dzonis_01 | 6.2 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | dzonis_01 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | dzonis_01 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | dzonis_01 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | dzonis_01 | 56.2 | 20.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | dzonis_01 | 6.2 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | dzonis_01 | 18.8 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | dzonis_01 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | dzonis_01 | 12.5 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | dzonis_01 | 6.2 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | juokofabrikas_01 | 10.3 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | juokofabrikas_01 | 10.3 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | juokofabrikas_01 | 10.3 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | juokofabrikas_01 | 44.8 | 13.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | juokofabrikas_01 | 17.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | juokofabrikas_01 | 31.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | juokofabrikas_01 | 13.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | juokofabrikas_01 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | juokofabrikas_01 | 13.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | juokofabrikas_01 | 10.3 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | juokofabrikas_01 | 10.3 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | juokofabrikas_01 | 10.3 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | juokofabrikas_01 | 44.8 | 13.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | juokofabrikas_01 | 17.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | juokofabrikas_01 | 31.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | juokofabrikas_01 | 13.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | juokofabrikas_01 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | juokofabrikas_01 | 13.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | mandari_nass_01 | 27.0 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | mandari_nass_01 | 16.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | mandari_nass_01 | 21.6 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | mandari_nass_01 | 81.1 | 28.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | mandari_nass_01 | 37.8 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | mandari_nass_01 | 40.5 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | mandari_nass_01 | 29.7 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | mandari_nass_01 | 18.9 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | mandari_nass_01 | 27.0 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | mandari_nass_01 | 27.0 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | mandari_nass_01 | 16.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | mandari_nass_01 | 21.6 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | mandari_nass_01 | 81.1 | 28.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | mandari_nass_01 | 37.8 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | mandari_nass_01 | 40.5 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | mandari_nass_01 | 29.7 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | mandari_nass_01 | 18.9 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | mandari_nass_01 | 27.0 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | dominykas_01 | 10.5 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | dominykas_01 | 52.6 | 16.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | dominykas_01 | 10.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | dominykas_01 | 10.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | dominykas_01 | 10.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | dominykas_01 | 10.5 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | dominykas_01 | 52.6 | 16.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | dominykas_01 | 10.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | dominykas_01 | 10.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | dominykas_01 | 10.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | lukasdaah_01 | 25.8 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | lukasdaah_01 | 19.1 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | lukasdaah_01 | 14.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | lukasdaah_01 | 79.8 | 32.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | lukasdaah_01 | 20.2 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | lukasdaah_01 | 44.9 | 22.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | lukasdaah_01 | 33.7 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | lukasdaah_01 | 14.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | lukasdaah_01 | 19.1 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | lukasdaah_01 | 25.8 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | lukasdaah_01 | 19.1 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | lukasdaah_01 | 14.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | lukasdaah_01 | 79.8 | 32.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | lukasdaah_01 | 20.2 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | lukasdaah_01 | 44.9 | 22.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | lukasdaah_01 | 33.7 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | lukasdaah_01 | 14.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | lukasdaah_01 | 19.1 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | lukasdaah_02 | 9.7 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | lukasdaah_02 | 74.2 | 32.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | lukasdaah_02 | 6.5 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | lukasdaah_02 | 32.3 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | lukasdaah_02 | 12.9 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | lukasdaah_02 | 9.7 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | lukasdaah_02 | 74.2 | 32.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | lukasdaah_02 | 6.5 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | lukasdaah_02 | 32.3 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | lukasdaah_02 | 12.9 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | lukasdaah_03 | 21.7 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | lukasdaah_03 | 17.4 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | lukasdaah_03 | 15.2 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | lukasdaah_03 | 71.7 | 30.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | lukasdaah_03 | 26.1 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | lukasdaah_03 | 23.9 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | lukasdaah_03 | 21.7 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | lukasdaah_03 | 17.4 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | lukasdaah_03 | 13.0 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | lukasdaah_03 | 21.7 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | lukasdaah_03 | 17.4 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | lukasdaah_03 | 15.2 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | lukasdaah_03 | 71.7 | 30.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | lukasdaah_03 | 26.1 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | lukasdaah_03 | 23.9 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | lukasdaah_03 | 21.7 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | lukasdaah_03 | 17.4 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | lukasdaah_03 | 13.0 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | lukasdaah_04 | 21.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | lukasdaah_04 | 26.0 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | lukasdaah_04 | 23.3 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | lukasdaah_04 | 75.3 | 25.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | lukasdaah_04 | 11.0 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | lukasdaah_04 | 37.0 | 14.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | lukasdaah_04 | 21.9 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | lukasdaah_04 | 12.3 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | lukasdaah_04 | 13.7 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | lukasdaah_04 | 21.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | lukasdaah_04 | 26.0 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | lukasdaah_04 | 23.3 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | lukasdaah_04 | 75.3 | 25.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | lukasdaah_04 | 11.0 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | lukasdaah_04 | 37.0 | 14.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | lukasdaah_04 | 21.9 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | lukasdaah_04 | 12.3 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | lukasdaah_04 | 13.7 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | lukasdaah_05 | 42.1 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | lukasdaah_05 | 26.3 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | lukasdaah_05 | 28.4 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | lukasdaah_05 | 88.4 | 34.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | lukasdaah_05 | 30.5 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | lukasdaah_05 | 47.4 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | lukasdaah_05 | 43.2 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | lukasdaah_05 | 17.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | lukasdaah_05 | 15.8 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | lukasdaah_05 | 42.1 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | lukasdaah_05 | 26.3 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | lukasdaah_05 | 28.4 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | lukasdaah_05 | 88.4 | 34.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | lukasdaah_05 | 30.5 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | lukasdaah_05 | 47.4 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | lukasdaah_05 | 43.2 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | lukasdaah_05 | 17.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | lukasdaah_05 | 15.8 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | dedes_garazas_01 | 22.9 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | dedes_garazas_01 | 19.7 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | dedes_garazas_01 | 16.4 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | dedes_garazas_01 | 127.0 | 90.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | dedes_garazas_01 | 36.1 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | dedes_garazas_01 | 32.8 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | dedes_garazas_01 | 36.9 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | dedes_garazas_01 | 19.7 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | dedes_garazas_01 | 18.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | dedes_garazas_01 | 22.9 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | dedes_garazas_01 | 19.7 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | dedes_garazas_01 | 16.4 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | dedes_garazas_01 | 127.0 | 90.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | dedes_garazas_01 | 36.1 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | dedes_garazas_01 | 32.8 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | dedes_garazas_01 | 36.9 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | dedes_garazas_01 | 19.7 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | dedes_garazas_01 | 18.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | crypto_lietuva_01 | 51.9 | 19.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | crypto_lietuva_01 | 51.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | crypto_lietuva_01 | 48.1 | 19.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | crypto_lietuva_01 | 88.9 | 32.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | crypto_lietuva_01 | 77.8 | 74.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | crypto_lietuva_01 | 51.9 | 21.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | crypto_lietuva_01 | 51.9 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | crypto_lietuva_01 | 29.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | crypto_lietuva_01 | 29.6 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | crypto_lietuva_01 | 51.9 | 19.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | crypto_lietuva_01 | 51.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | crypto_lietuva_01 | 48.1 | 19.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | crypto_lietuva_01 | 88.9 | 32.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | crypto_lietuva_01 | 77.8 | 74.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | crypto_lietuva_01 | 51.9 | 21.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | crypto_lietuva_01 | 51.9 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | crypto_lietuva_01 | 29.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | crypto_lietuva_01 | 29.6 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | laimissel_01 | 44.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | laimissel_01 | 18.0 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | laimissel_01 | 20.0 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | laimissel_01 | 66.0 | 36.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | laimissel_01 | 42.0 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | laimissel_01 | 40.0 | 11.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | laimissel_01 | 56.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | laimissel_01 | 28.0 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | laimissel_01 | 42.0 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | laimissel_01 | 44.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | laimissel_01 | 18.0 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | laimissel_01 | 20.0 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | laimissel_01 | 66.0 | 36.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | laimissel_01 | 42.0 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | laimissel_01 | 40.0 | 11.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | laimissel_01 | 56.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | laimissel_01 | 28.0 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | laimissel_01 | 42.0 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | driveris_01 | 34.5 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | driveris_01 | 37.9 | 26.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | driveris_01 | 34.5 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | driveris_01 | 65.5 | 30.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | driveris_01 | 27.6 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | driveris_01 | 44.8 | 20.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | driveris_01 | 51.7 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | driveris_01 | 27.6 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | driveris_01 | 44.8 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | driveris_01 | 34.5 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | driveris_01 | 37.9 | 26.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | driveris_01 | 34.5 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | driveris_01 | 65.5 | 30.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | driveris_01 | 27.6 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | driveris_01 | 44.8 | 20.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | driveris_01 | 51.7 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | driveris_01 | 27.6 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | driveris_01 | 44.8 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | driveris_02 | 62.5 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | driveris_02 | 68.8 | 25.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | driveris_02 | 62.5 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | driveris_02 | 87.5 | 36.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | driveris_02 | 68.8 | 64.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | driveris_02 | 68.8 | 29.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | driveris_02 | 43.8 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | driveris_02 | 37.5 | 18.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | driveris_02 | 68.8 | 31.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | driveris_02 | 62.5 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | driveris_02 | 68.8 | 25.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | driveris_02 | 62.5 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | driveris_02 | 87.5 | 36.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | driveris_02 | 68.8 | 64.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | driveris_02 | 68.8 | 29.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | driveris_02 | 43.8 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | driveris_02 | 37.5 | 18.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | driveris_02 | 68.8 | 31.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | driveris_03 | 48.0 | 24.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | driveris_03 | 40.0 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | driveris_03 | 44.0 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | driveris_03 | 88.0 | 50.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | driveris_03 | 36.0 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | driveris_03 | 52.0 | 31.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | driveris_03 | 60.0 | 26.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | driveris_03 | 36.0 | 23.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | driveris_03 | 56.0 | 33.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | driveris_03 | 48.0 | 24.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | driveris_03 | 40.0 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | driveris_03 | 44.0 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | driveris_03 | 88.0 | 50.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | driveris_03 | 36.0 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | driveris_03 | 52.0 | 31.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | driveris_03 | 60.0 | 26.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | driveris_03 | 36.0 | 23.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | driveris_03 | 56.0 | 33.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | driveris_04 | 77.8 | 34.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | driveris_04 | 11.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | driveris_04 | 44.4 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | driveris_04 | 38.9 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | driveris_04 | 33.3 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | driveris_04 | 77.8 | 34.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | driveris_04 | 11.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | driveris_04 | 44.4 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | driveris_04 | 38.9 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | driveris_04 | 33.3 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | driveris_05 | 83.3 | 47.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | driveris_05 | 75.0 | 39.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | driveris_05 | 75.0 | 39.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | driveris_05 | 75.0 | 46.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | driveris_05 | 75.0 | 44.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | driveris_05 | 66.7 | 37.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | driveris_05 | 66.7 | 37.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | driveris_05 | 58.3 | 34.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | driveris_05 | 75.0 | 50.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | driveris_05 | 83.3 | 47.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | driveris_05 | 75.0 | 39.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | driveris_05 | 75.0 | 39.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | driveris_05 | 75.0 | 46.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | driveris_05 | 75.0 | 44.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | driveris_05 | 66.7 | 37.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | driveris_05 | 66.7 | 37.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | driveris_05 | 58.3 | 34.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | driveris_05 | 75.0 | 50.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | driveris_06 | 33.3 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | driveris_06 | 40.7 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | driveris_06 | 48.1 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | driveris_06 | 63.0 | 23.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | driveris_06 | 22.2 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | driveris_06 | 37.0 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | driveris_06 | 29.6 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | driveris_06 | 33.3 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | driveris_06 | 29.6 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | driveris_06 | 33.3 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | driveris_06 | 40.7 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | driveris_06 | 48.1 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | driveris_06 | 63.0 | 23.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | driveris_06 | 22.2 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | driveris_06 | 37.0 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | driveris_06 | 29.6 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | driveris_06 | 33.3 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | driveris_06 | 29.6 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | ragnaras_01 | 21.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_acoustic | ragnaras_01 | 18.3 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_acoustic | ragnaras_01 | 17.2 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_acoustic | ragnaras_01 | 74.2 | 20.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_acoustic | ragnaras_01 | 14.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_acoustic | ragnaras_01 | 31.2 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_acoustic | ragnaras_01 | 17.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_acoustic | ragnaras_01 | 11.8 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_acoustic | ragnaras_01 | 11.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_refined | ragnaras_01 | 21.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_refined | ragnaras_01 | 18.3 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_ct2_fp16_refined | ragnaras_01 | 17.2 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| whisper_small_lt_refined | ragnaras_01 | 74.2 | 20.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| azuolas_refined | ragnaras_01 | 14.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| turbo_refined | ragnaras_01 | 31.2 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| svogunas_refined | ragnaras_01 | 17.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| lt_ausys_refined | ragnaras_01 | 11.8 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| upelis_refined | ragnaras_01 | 11.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
-| paprika_acoustic | etasofija_01 | 23.1 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 2.83s |
-| paprika_ct2_acoustic | etasofija_01 | 15.4 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.32s |
-| paprika_ct2_fp16_acoustic | etasofija_01 | 15.4 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 0.49s |
-| whisper_small_lt_acoustic | etasofija_01 | 61.5 | 24.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.106 | 1.67s |
-| azuolas_acoustic | etasofija_01 | 30.8 | 11.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.313 | 4.93s |
-| turbo_acoustic | etasofija_01 | 53.9 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.187 | 2.94s |
-| svogunas_acoustic | etasofija_01 | 15.4 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.176 | 2.78s |
-| lt_ausys_acoustic | etasofija_01 | 23.1 | 16.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 0.74s |
-| upelis_acoustic | etasofija_01 | 23.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 1.666 | 26.25s |
-| paprika_refined | etasofija_01 | 23.1 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.179 | 2.83s |
-| paprika_ct2_refined | etasofija_01 | 15.4 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.32s |
-| paprika_ct2_fp16_refined | etasofija_01 | 15.4 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 0.49s |
-| whisper_small_lt_refined | etasofija_01 | 61.5 | 24.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.106 | 1.67s |
-| azuolas_refined | etasofija_01 | 30.8 | 11.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.313 | 4.93s |
-| turbo_refined | etasofija_01 | 53.9 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.187 | 2.94s |
-| svogunas_refined | etasofija_01 | 15.4 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.176 | 2.78s |
-| lt_ausys_refined | etasofija_01 | 23.1 | 16.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 0.73s |
-| upelis_refined | etasofija_01 | 23.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 1.666 | 26.25s |
-| paprika_acoustic | etasofija_04 | 48.1 | 22.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.156 | 3.37s |
-| paprika_ct2_acoustic | etasofija_04 | 55.6 | 26.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.43s |
-| paprika_ct2_fp16_acoustic | etasofija_04 | 51.9 | 25.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.47s |
-| whisper_small_lt_acoustic | etasofija_04 | 81.5 | 36.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.135 | 2.90s |
-| azuolas_acoustic | etasofija_04 | 25.9 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.328 | 7.07s |
-| turbo_acoustic | etasofija_04 | 63.0 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.166 | 3.58s |
-| svogunas_acoustic | etasofija_04 | 51.9 | 25.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.150 | 3.24s |
-| lt_ausys_acoustic | etasofija_04 | 40.7 | 19.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.042 | 0.90s |
-| upelis_acoustic | etasofija_04 | 44.4 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.063 | 1.37s |
-| paprika_refined | etasofija_04 | 48.1 | 22.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.156 | 3.37s |
-| paprika_ct2_refined | etasofija_04 | 55.6 | 26.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.43s |
-| paprika_ct2_fp16_refined | etasofija_04 | 51.9 | 25.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.46s |
-| whisper_small_lt_refined | etasofija_04 | 81.5 | 36.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.135 | 2.90s |
-| azuolas_refined | etasofija_04 | 25.9 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.328 | 7.07s |
-| turbo_refined | etasofija_04 | 63.0 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.166 | 3.58s |
-| svogunas_refined | etasofija_04 | 51.9 | 25.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.150 | 3.24s |
-| lt_ausys_refined | etasofija_04 | 40.7 | 19.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.042 | 0.89s |
-| upelis_refined | etasofija_04 | 44.4 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.063 | 1.36s |
-| paprika_acoustic | etasofija_05 | 20.4 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.169 | 4.12s |
-| paprika_ct2_acoustic | etasofija_05 | 16.7 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.54s |
-| paprika_ct2_fp16_acoustic | etasofija_05 | 16.7 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.60s |
-| whisper_small_lt_acoustic | etasofija_05 | 81.5 | 36.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.19s |
-| azuolas_acoustic | etasofija_05 | 5.6 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.440 | 10.69s |
-| turbo_acoustic | etasofija_05 | 31.5 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.176 | 4.29s |
-| svogunas_acoustic | etasofija_05 | 14.8 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 4.17s |
-| lt_ausys_acoustic | etasofija_05 | 13.0 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.06s |
-| upelis_acoustic | etasofija_05 | 9.3 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.036 | 0.87s |
-| paprika_refined | etasofija_05 | 20.4 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.169 | 4.11s |
-| paprika_ct2_refined | etasofija_05 | 16.7 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.54s |
-| paprika_ct2_fp16_refined | etasofija_05 | 16.7 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.60s |
-| whisper_small_lt_refined | etasofija_05 | 81.5 | 36.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.19s |
-| azuolas_refined | etasofija_05 | 5.6 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.439 | 10.69s |
-| turbo_refined | etasofija_05 | 31.5 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.176 | 4.28s |
-| svogunas_refined | etasofija_05 | 14.8 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 4.16s |
-| lt_ausys_refined | etasofija_05 | 13.0 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.06s |
-| upelis_refined | etasofija_05 | 9.3 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.036 | 0.87s |
-| paprika_acoustic | etasofija_06 | 31.8 | 8.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.177 | 4.48s |
-| paprika_ct2_acoustic | etasofija_06 | 22.2 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.61s |
-| paprika_ct2_fp16_acoustic | etasofija_06 | 22.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.67s |
-| whisper_small_lt_acoustic | etasofija_06 | 82.5 | 29.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 4.99s |
-| azuolas_acoustic | etasofija_06 | 23.8 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.499 | 12.60s |
-| turbo_acoustic | etasofija_06 | 49.2 | 17.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 4.54s |
-| svogunas_acoustic | etasofija_06 | 36.5 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.35s |
-| lt_ausys_acoustic | etasofija_06 | 23.8 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.10s |
-| upelis_acoustic | etasofija_06 | 22.2 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.035 | 0.88s |
-| paprika_refined | etasofija_06 | 31.8 | 8.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.177 | 4.47s |
-| paprika_ct2_refined | etasofija_06 | 22.2 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.60s |
-| paprika_ct2_fp16_refined | etasofija_06 | 22.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.66s |
-| whisper_small_lt_refined | etasofija_06 | 82.5 | 29.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 4.99s |
-| azuolas_refined | etasofija_06 | 23.8 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.499 | 12.59s |
-| turbo_refined | etasofija_06 | 49.2 | 17.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 4.53s |
-| svogunas_refined | etasofija_06 | 36.5 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.35s |
-| lt_ausys_refined | etasofija_06 | 23.8 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.10s |
-| upelis_refined | etasofija_06 | 22.2 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.035 | 0.88s |
-| paprika_acoustic | etasofija_08 | 60.0 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 2.87s |
-| paprika_ct2_acoustic | etasofija_08 | 40.0 | 16.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.32s |
-| paprika_ct2_fp16_acoustic | etasofija_08 | 73.3 | 46.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.37s |
-| whisper_small_lt_acoustic | etasofija_08 | 60.0 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.107 | 1.71s |
-| azuolas_acoustic | etasofija_08 | 46.7 | 17.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.312 | 4.98s |
-| turbo_acoustic | etasofija_08 | 53.3 | 16.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.189 | 3.01s |
-| svogunas_acoustic | etasofija_08 | 60.0 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 2.76s |
-| lt_ausys_acoustic | etasofija_08 | 60.0 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.042 | 0.67s |
-| upelis_acoustic | etasofija_08 | 60.0 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.037 | 0.59s |
-| paprika_refined | etasofija_08 | 60.0 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 2.87s |
-| paprika_ct2_refined | etasofija_08 | 40.0 | 16.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.31s |
-| paprika_ct2_fp16_refined | etasofija_08 | 73.3 | 46.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.37s |
-| whisper_small_lt_refined | etasofija_08 | 60.0 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.107 | 1.71s |
-| azuolas_refined | etasofija_08 | 46.7 | 17.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.312 | 4.98s |
-| turbo_refined | etasofija_08 | 53.3 | 16.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.189 | 3.01s |
-| svogunas_refined | etasofija_08 | 60.0 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 2.75s |
-| lt_ausys_refined | etasofija_08 | 60.0 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.042 | 0.66s |
-| upelis_refined | etasofija_08 | 60.0 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.037 | 0.59s |
-| paprika_acoustic | etasofija_09 | 17.2 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.161 | 4.26s |
-| paprika_ct2_acoustic | etasofija_09 | 12.1 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.59s |
-| paprika_ct2_fp16_acoustic | etasofija_09 | 13.8 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.65s |
-| whisper_small_lt_acoustic | etasofija_09 | 70.7 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.182 | 4.82s |
-| azuolas_acoustic | etasofija_09 | 10.3 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.444 | 11.78s |
-| turbo_acoustic | etasofija_09 | 37.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.175 | 4.64s |
-| svogunas_acoustic | etasofija_09 | 25.9 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.159 | 4.22s |
-| lt_ausys_acoustic | etasofija_09 | 6.9 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.048 | 1.28s |
-| upelis_acoustic | etasofija_09 | 5.2 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.88s |
-| paprika_refined | etasofija_09 | 17.2 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.160 | 4.26s |
-| paprika_ct2_refined | etasofija_09 | 12.1 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.59s |
-| paprika_ct2_fp16_refined | etasofija_09 | 13.8 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.65s |
-| whisper_small_lt_refined | etasofija_09 | 70.7 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 4.82s |
-| azuolas_refined | etasofija_09 | 10.3 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.444 | 11.78s |
-| turbo_refined | etasofija_09 | 37.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.174 | 4.63s |
-| svogunas_refined | etasofija_09 | 25.9 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.159 | 4.22s |
-| lt_ausys_refined | etasofija_09 | 6.9 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.048 | 1.27s |
-| upelis_refined | etasofija_09 | 5.2 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.88s |
-| paprika_acoustic | etasofija_10 | 50.0 | 25.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.292 | 4.05s |
-| paprika_ct2_acoustic | etasofija_10 | 25.0 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.128 | 1.77s |
-| paprika_ct2_fp16_acoustic | etasofija_10 | 37.5 | 22.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.150 | 2.07s |
-| whisper_small_lt_acoustic | etasofija_10 | 62.5 | 25.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.083 | 1.15s |
-| azuolas_acoustic | etasofija_10 | 12.5 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.247 | 3.42s |
-| turbo_acoustic | etasofija_10 | 37.5 | 22.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 2.63s |
-| svogunas_acoustic | etasofija_10 | 25.0 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.178 | 2.46s |
-| lt_ausys_acoustic | etasofija_10 | 25.0 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.055 | 0.76s |
-| upelis_acoustic | etasofija_10 | 25.0 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.039 | 0.54s |
-| paprika_refined | etasofija_10 | 50.0 | 25.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.292 | 4.04s |
-| paprika_ct2_refined | etasofija_10 | 25.0 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.128 | 1.77s |
-| paprika_ct2_fp16_refined | etasofija_10 | 37.5 | 22.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.149 | 2.07s |
-| whisper_small_lt_refined | etasofija_10 | 62.5 | 25.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.083 | 1.15s |
-| azuolas_refined | etasofija_10 | 12.5 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.246 | 3.42s |
-| turbo_refined | etasofija_10 | 37.5 | 22.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.189 | 2.62s |
-| svogunas_refined | etasofija_10 | 25.0 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.177 | 2.46s |
-| lt_ausys_refined | etasofija_10 | 25.0 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.055 | 0.76s |
-| upelis_refined | etasofija_10 | 25.0 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.038 | 0.53s |
-| paprika_acoustic | matulis_gtav_01 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.160 | 4.12s |
-| paprika_ct2_acoustic | matulis_gtav_01 | 25.5 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.57s |
-| paprika_ct2_fp16_acoustic | matulis_gtav_01 | 17.0 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.61s |
-| whisper_small_lt_acoustic | matulis_gtav_01 | 74.5 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.138 | 3.56s |
-| azuolas_acoustic | matulis_gtav_01 | 17.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.378 | 9.75s |
-| turbo_acoustic | matulis_gtav_01 | 38.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.157 | 4.06s |
-| svogunas_acoustic | matulis_gtav_01 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.148 | 3.81s |
-| lt_ausys_acoustic | matulis_gtav_01 | 21.3 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.054 | 1.40s |
-| upelis_acoustic | matulis_gtav_01 | 19.1 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.84s |
-| paprika_refined | matulis_gtav_01 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.159 | 4.11s |
-| paprika_ct2_refined | matulis_gtav_01 | 25.5 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.57s |
-| paprika_ct2_fp16_refined | matulis_gtav_01 | 17.0 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.60s |
-| whisper_small_lt_refined | matulis_gtav_01 | 74.5 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.138 | 3.55s |
-| azuolas_refined | matulis_gtav_01 | 17.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.378 | 9.75s |
-| turbo_refined | matulis_gtav_01 | 38.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.157 | 4.05s |
-| svogunas_refined | matulis_gtav_01 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.148 | 3.81s |
-| lt_ausys_refined | matulis_gtav_01 | 21.3 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.054 | 1.40s |
-| upelis_refined | matulis_gtav_01 | 19.1 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.83s |
-| paprika_acoustic | matulis_gtav_02 | 39.1 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 4.74s |
-| paprika_ct2_acoustic | matulis_gtav_02 | 39.1 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.65s |
-| paprika_ct2_fp16_acoustic | matulis_gtav_02 | 42.0 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.72s |
-| whisper_small_lt_acoustic | matulis_gtav_02 | 73.9 | 27.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.215 | 5.66s |
-| azuolas_acoustic | matulis_gtav_02 | 30.4 | 12.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.501 | 13.16s |
-| turbo_acoustic | matulis_gtav_02 | 52.2 | 18.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.193 | 5.06s |
-| svogunas_acoustic | matulis_gtav_02 | 34.8 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.52s |
-| lt_ausys_acoustic | matulis_gtav_02 | 37.7 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.17s |
-| upelis_acoustic | matulis_gtav_02 | 33.3 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.036 | 0.94s |
-| paprika_refined | matulis_gtav_02 | 39.1 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 4.74s |
-| paprika_ct2_refined | matulis_gtav_02 | 39.1 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.65s |
-| paprika_ct2_fp16_refined | matulis_gtav_02 | 42.0 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.72s |
-| whisper_small_lt_refined | matulis_gtav_02 | 73.9 | 27.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.215 | 5.65s |
-| azuolas_refined | matulis_gtav_02 | 30.4 | 12.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.501 | 13.15s |
-| turbo_refined | matulis_gtav_02 | 52.2 | 18.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.193 | 5.06s |
-| svogunas_refined | matulis_gtav_02 | 34.8 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.52s |
-| lt_ausys_refined | matulis_gtav_02 | 37.7 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.17s |
-| upelis_refined | matulis_gtav_02 | 33.3 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.036 | 0.94s |
-| paprika_acoustic | matulis_gtav_03 | 64.7 | 53.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 3.98s |
-| paprika_ct2_acoustic | matulis_gtav_03 | 50.0 | 49.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.52s |
-| paprika_ct2_fp16_acoustic | matulis_gtav_03 | 55.9 | 50.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.55s |
-| whisper_small_lt_acoustic | matulis_gtav_03 | 100.0 | 73.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.089 | 2.19s |
-| azuolas_acoustic | matulis_gtav_03 | 85.3 | 72.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.414 | 10.20s |
-| turbo_acoustic | matulis_gtav_03 | 82.3 | 43.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.155 | 3.81s |
-| svogunas_acoustic | matulis_gtav_03 | 82.3 | 60.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.167 | 4.10s |
-| lt_ausys_acoustic | matulis_gtav_03 | 82.3 | 71.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.08s |
-| upelis_acoustic | matulis_gtav_03 | 55.9 | 52.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.034 | 0.83s |
-| paprika_refined | matulis_gtav_03 | 64.7 | 53.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 3.97s |
-| paprika_ct2_refined | matulis_gtav_03 | 50.0 | 49.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.51s |
-| paprika_ct2_fp16_refined | matulis_gtav_03 | 55.9 | 50.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.55s |
-| whisper_small_lt_refined | matulis_gtav_03 | 100.0 | 73.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.089 | 2.19s |
-| azuolas_refined | matulis_gtav_03 | 85.3 | 72.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.414 | 10.19s |
-| turbo_refined | matulis_gtav_03 | 82.3 | 43.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.155 | 3.81s |
-| svogunas_refined | matulis_gtav_03 | 82.3 | 60.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.167 | 4.10s |
-| lt_ausys_refined | matulis_gtav_03 | 82.3 | 71.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.08s |
-| upelis_refined | matulis_gtav_03 | 55.9 | 52.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.034 | 0.83s |
-| paprika_acoustic | matulis_gtav_04 | 32.4 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.226 | 3.52s |
-| paprika_ct2_acoustic | matulis_gtav_04 | 17.6 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.41s |
-| paprika_ct2_fp16_acoustic | matulis_gtav_04 | 20.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.029 | 0.45s |
-| whisper_small_lt_acoustic | matulis_gtav_04 | 76.5 | 23.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 3.08s |
-| azuolas_acoustic | matulis_gtav_04 | 35.3 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.552 | 8.58s |
-| turbo_acoustic | matulis_gtav_04 | 47.1 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.234 | 3.64s |
-| svogunas_acoustic | matulis_gtav_04 | 32.4 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.222 | 3.46s |
-| lt_ausys_acoustic | matulis_gtav_04 | 23.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 0.70s |
-| upelis_acoustic | matulis_gtav_04 | 20.6 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 0.68s |
-| paprika_refined | matulis_gtav_04 | 32.4 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.226 | 3.51s |
-| paprika_ct2_refined | matulis_gtav_04 | 17.6 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.41s |
-| paprika_ct2_fp16_refined | matulis_gtav_04 | 20.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.029 | 0.45s |
-| whisper_small_lt_refined | matulis_gtav_04 | 76.5 | 23.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 3.08s |
-| azuolas_refined | matulis_gtav_04 | 35.3 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.552 | 8.58s |
-| turbo_refined | matulis_gtav_04 | 47.1 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.234 | 3.64s |
-| svogunas_refined | matulis_gtav_04 | 32.4 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.222 | 3.46s |
-| lt_ausys_refined | matulis_gtav_04 | 23.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 0.69s |
-| upelis_refined | matulis_gtav_04 | 20.6 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 0.68s |
-| paprika_acoustic | matulis_gtav_05 | 51.5 | 30.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 6.15s |
-| paprika_ct2_acoustic | matulis_gtav_05 | 66.7 | 45.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.066 | 2.34s |
-| paprika_ct2_fp16_acoustic | matulis_gtav_05 | 142.4 | 106.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.101 | 3.59s |
-| whisper_small_lt_acoustic | matulis_gtav_05 | 69.7 | 27.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.108 | 3.84s |
-| azuolas_acoustic | matulis_gtav_05 | 118.2 | 101.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.491 | 17.44s |
-| turbo_acoustic | matulis_gtav_05 | 48.5 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 6.08s |
-| svogunas_acoustic | matulis_gtav_05 | 24.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.163 | 5.80s |
-| lt_ausys_acoustic | matulis_gtav_05 | 24.2 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.53s |
-| upelis_acoustic | matulis_gtav_05 | 24.2 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.97s |
-| paprika_refined | matulis_gtav_05 | 51.5 | 30.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 6.14s |
-| paprika_ct2_refined | matulis_gtav_05 | 66.7 | 45.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.066 | 2.34s |
-| paprika_ct2_fp16_refined | matulis_gtav_05 | 142.4 | 106.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.101 | 3.59s |
-| whisper_small_lt_refined | matulis_gtav_05 | 69.7 | 27.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.108 | 3.84s |
-| azuolas_refined | matulis_gtav_05 | 118.2 | 101.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.491 | 17.43s |
-| turbo_refined | matulis_gtav_05 | 48.5 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 6.08s |
-| svogunas_refined | matulis_gtav_05 | 24.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.163 | 5.80s |
-| lt_ausys_refined | matulis_gtav_05 | 24.2 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.52s |
-| upelis_refined | matulis_gtav_05 | 24.2 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.97s |
-| paprika_acoustic | osrs_twitch_01 | 29.8 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.150 | 4.34s |
-| paprika_ct2_acoustic | osrs_twitch_01 | 28.1 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.61s |
-| paprika_ct2_fp16_acoustic | osrs_twitch_01 | 28.1 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.66s |
-| whisper_small_lt_acoustic | osrs_twitch_01 | 71.9 | 28.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 5.80s |
-| azuolas_acoustic | osrs_twitch_01 | 28.1 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.392 | 11.36s |
-| turbo_acoustic | osrs_twitch_01 | 33.3 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.166 | 4.81s |
-| svogunas_acoustic | osrs_twitch_01 | 33.3 | 18.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.145 | 4.20s |
-| lt_ausys_acoustic | osrs_twitch_01 | 29.8 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.24s |
-| upelis_acoustic | osrs_twitch_01 | 29.8 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.93s |
-| paprika_refined | osrs_twitch_01 | 29.8 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.149 | 4.33s |
-| paprika_ct2_refined | osrs_twitch_01 | 28.1 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.61s |
-| paprika_ct2_fp16_refined | osrs_twitch_01 | 28.1 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.66s |
-| whisper_small_lt_refined | osrs_twitch_01 | 71.9 | 28.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 5.80s |
-| azuolas_refined | osrs_twitch_01 | 28.1 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.392 | 11.35s |
-| turbo_refined | osrs_twitch_01 | 33.3 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.166 | 4.81s |
-| svogunas_refined | osrs_twitch_01 | 33.3 | 18.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.144 | 4.19s |
-| lt_ausys_refined | osrs_twitch_01 | 29.8 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.24s |
-| upelis_refined | osrs_twitch_01 | 29.8 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.93s |
-| paprika_acoustic | osrs_twitch_02 | 18.9 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.182 | 7.12s |
-| paprika_ct2_acoustic | osrs_twitch_02 | 10.8 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.91s |
-| paprika_ct2_fp16_acoustic | osrs_twitch_02 | 9.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.98s |
-| whisper_small_lt_acoustic | osrs_twitch_02 | 71.6 | 21.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 6.34s |
-| azuolas_acoustic | osrs_twitch_02 | 18.9 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.427 | 16.73s |
-| turbo_acoustic | osrs_twitch_02 | 32.4 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.186 | 7.28s |
-| svogunas_acoustic | osrs_twitch_02 | 20.3 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 7.11s |
-| lt_ausys_acoustic | osrs_twitch_02 | 14.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.82s |
-| upelis_acoustic | osrs_twitch_02 | 14.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.78s |
-| paprika_refined | osrs_twitch_02 | 18.9 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 7.11s |
-| paprika_ct2_refined | osrs_twitch_02 | 10.8 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.90s |
-| paprika_ct2_fp16_refined | osrs_twitch_02 | 9.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.97s |
-| whisper_small_lt_refined | osrs_twitch_02 | 71.6 | 21.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 6.33s |
-| azuolas_refined | osrs_twitch_02 | 18.9 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.427 | 16.73s |
-| turbo_refined | osrs_twitch_02 | 32.4 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.185 | 7.27s |
-| svogunas_refined | osrs_twitch_02 | 20.3 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 7.10s |
-| lt_ausys_refined | osrs_twitch_02 | 14.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.81s |
-| upelis_refined | osrs_twitch_02 | 14.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.78s |
-| paprika_acoustic | osrs_twitch_03 | 18.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.142 | 3.41s |
-| paprika_ct2_acoustic | osrs_twitch_03 | 21.9 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.019 | 0.46s |
-| paprika_ct2_fp16_acoustic | osrs_twitch_03 | 15.6 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.49s |
-| whisper_small_lt_acoustic | osrs_twitch_03 | 53.1 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.139 | 3.32s |
-| azuolas_acoustic | osrs_twitch_03 | 15.6 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.322 | 7.72s |
-| turbo_acoustic | osrs_twitch_03 | 37.5 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.153 | 3.68s |
-| svogunas_acoustic | osrs_twitch_03 | 18.8 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.143 | 3.43s |
-| lt_ausys_acoustic | osrs_twitch_03 | 18.8 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.041 | 0.99s |
-| upelis_acoustic | osrs_twitch_03 | 15.6 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.79s |
-| paprika_refined | osrs_twitch_03 | 18.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.142 | 3.41s |
-| paprika_ct2_refined | osrs_twitch_03 | 21.9 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.019 | 0.45s |
-| paprika_ct2_fp16_refined | osrs_twitch_03 | 15.6 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.48s |
-| whisper_small_lt_refined | osrs_twitch_03 | 53.1 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.138 | 3.32s |
-| azuolas_refined | osrs_twitch_03 | 15.6 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.322 | 7.72s |
-| turbo_refined | osrs_twitch_03 | 37.5 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.153 | 3.68s |
-| svogunas_refined | osrs_twitch_03 | 18.8 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.143 | 3.42s |
-| lt_ausys_refined | osrs_twitch_03 | 18.8 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.041 | 0.99s |
-| upelis_refined | osrs_twitch_03 | 15.6 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.79s |
-| paprika_acoustic | osrs_twitch_05 | 21.7 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.202 | 7.18s |
-| paprika_ct2_acoustic | osrs_twitch_05 | 17.4 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.90s |
-| paprika_ct2_fp16_acoustic | osrs_twitch_05 | 17.4 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.97s |
-| whisper_small_lt_acoustic | osrs_twitch_05 | 65.2 | 28.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 6.08s |
-| azuolas_acoustic | osrs_twitch_05 | 68.1 | 64.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.268 | 9.55s |
-| turbo_acoustic | osrs_twitch_05 | 42.0 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.211 | 7.50s |
-| svogunas_acoustic | osrs_twitch_05 | 23.2 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.203 | 7.20s |
-| lt_ausys_acoustic | osrs_twitch_05 | 8.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.050 | 1.77s |
-| upelis_acoustic | osrs_twitch_05 | 8.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.09s |
-| paprika_refined | osrs_twitch_05 | 21.7 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.202 | 7.17s |
-| paprika_ct2_refined | osrs_twitch_05 | 17.4 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.90s |
-| paprika_ct2_fp16_refined | osrs_twitch_05 | 17.4 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.97s |
-| whisper_small_lt_refined | osrs_twitch_05 | 65.2 | 28.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 6.07s |
-| azuolas_refined | osrs_twitch_05 | 68.1 | 64.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.268 | 9.54s |
-| turbo_refined | osrs_twitch_05 | 42.0 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.211 | 7.49s |
-| svogunas_refined | osrs_twitch_05 | 23.2 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.202 | 7.20s |
-| lt_ausys_refined | osrs_twitch_05 | 8.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.050 | 1.77s |
-| upelis_refined | osrs_twitch_05 | 8.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.08s |
-| paprika_acoustic | osrs_twitch_06 | 29.0 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 4.42s |
-| paprika_ct2_acoustic | osrs_twitch_06 | 21.7 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.61s |
-| paprika_ct2_fp16_acoustic | osrs_twitch_06 | 18.8 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.68s |
-| whisper_small_lt_acoustic | osrs_twitch_06 | 71.0 | 29.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 5.20s |
-| azuolas_acoustic | osrs_twitch_06 | 60.9 | 60.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.442 | 12.09s |
-| turbo_acoustic | osrs_twitch_06 | 42.0 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 4.43s |
-| svogunas_acoustic | osrs_twitch_06 | 36.2 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.163 | 4.46s |
-| lt_ausys_acoustic | osrs_twitch_06 | 15.9 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.053 | 1.46s |
-| upelis_acoustic | osrs_twitch_06 | 15.9 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.034 | 0.92s |
-| paprika_refined | osrs_twitch_06 | 29.0 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.161 | 4.42s |
-| paprika_ct2_refined | osrs_twitch_06 | 21.7 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.61s |
-| paprika_ct2_fp16_refined | osrs_twitch_06 | 18.8 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.67s |
-| whisper_small_lt_refined | osrs_twitch_06 | 71.0 | 29.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 5.19s |
-| azuolas_refined | osrs_twitch_06 | 60.9 | 60.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.442 | 12.09s |
-| turbo_refined | osrs_twitch_06 | 42.0 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 4.43s |
-| svogunas_refined | osrs_twitch_06 | 36.2 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.163 | 4.46s |
-| lt_ausys_refined | osrs_twitch_06 | 15.9 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.053 | 1.45s |
-| upelis_refined | osrs_twitch_06 | 15.9 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.034 | 0.92s |
-| paprika_acoustic | osrs_twitch_07 | 23.6 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.215 | 7.49s |
-| paprika_ct2_acoustic | osrs_twitch_07 | 14.6 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.96s |
-| paprika_ct2_fp16_acoustic | osrs_twitch_07 | 13.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.04s |
-| whisper_small_lt_acoustic | osrs_twitch_07 | 59.5 | 23.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.207 | 7.21s |
-| azuolas_acoustic | osrs_twitch_07 | 20.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.563 | 19.63s |
-| turbo_acoustic | osrs_twitch_07 | 24.7 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.218 | 7.62s |
-| svogunas_acoustic | osrs_twitch_07 | 21.4 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.212 | 7.39s |
-| lt_ausys_acoustic | osrs_twitch_07 | 9.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.63s |
-| upelis_acoustic | osrs_twitch_07 | 7.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 1.13s |
-| paprika_refined | osrs_twitch_07 | 23.6 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.214 | 7.48s |
-| paprika_ct2_refined | osrs_twitch_07 | 14.6 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.96s |
-| paprika_ct2_fp16_refined | osrs_twitch_07 | 13.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.04s |
-| whisper_small_lt_refined | osrs_twitch_07 | 59.5 | 23.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.206 | 7.20s |
-| azuolas_refined | osrs_twitch_07 | 20.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.562 | 19.63s |
-| turbo_refined | osrs_twitch_07 | 24.7 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.218 | 7.62s |
-| svogunas_refined | osrs_twitch_07 | 21.4 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.212 | 7.38s |
-| lt_ausys_refined | osrs_twitch_07 | 9.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.63s |
-| upelis_refined | osrs_twitch_07 | 7.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.13s |
-| paprika_acoustic | osrs_twitch_09 | 23.2 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 8.18s |
-| paprika_ct2_acoustic | osrs_twitch_09 | 21.9 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 1.03s |
-| paprika_ct2_fp16_acoustic | osrs_twitch_09 | 20.7 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 1.15s |
-| whisper_small_lt_acoustic | osrs_twitch_09 | 69.5 | 26.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.196 | 7.17s |
-| azuolas_acoustic | osrs_twitch_09 | 51.2 | 42.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.341 | 12.47s |
-| turbo_acoustic | osrs_twitch_09 | 37.8 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 7.31s |
-| svogunas_acoustic | osrs_twitch_09 | 29.3 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.197 | 7.21s |
-| lt_ausys_acoustic | osrs_twitch_09 | 19.5 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.68s |
-| upelis_acoustic | osrs_twitch_09 | 18.3 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.17s |
-| paprika_refined | osrs_twitch_09 | 23.2 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 8.18s |
-| paprika_ct2_refined | osrs_twitch_09 | 21.9 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 1.03s |
-| paprika_ct2_fp16_refined | osrs_twitch_09 | 20.7 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 1.14s |
-| whisper_small_lt_refined | osrs_twitch_09 | 69.5 | 26.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.196 | 7.17s |
-| azuolas_refined | osrs_twitch_09 | 51.2 | 42.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.341 | 12.46s |
-| turbo_refined | osrs_twitch_09 | 37.8 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 7.30s |
-| svogunas_refined | osrs_twitch_09 | 29.3 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.197 | 7.20s |
-| lt_ausys_refined | osrs_twitch_09 | 19.5 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.68s |
-| upelis_refined | osrs_twitch_09 | 18.3 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.17s |
-| paprika_acoustic | osrs_twitch_10 | 39.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.212 | 3.51s |
-| paprika_ct2_acoustic | osrs_twitch_10 | 36.6 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.43s |
-| paprika_ct2_fp16_acoustic | osrs_twitch_10 | 39.0 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.46s |
-| whisper_small_lt_acoustic | osrs_twitch_10 | 75.6 | 34.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.206 | 3.41s |
-| azuolas_acoustic | osrs_twitch_10 | 31.7 | 14.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.512 | 8.50s |
-| turbo_acoustic | osrs_twitch_10 | 61.0 | 29.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.216 | 3.59s |
-| svogunas_acoustic | osrs_twitch_10 | 39.0 | 18.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.216 | 3.59s |
-| lt_ausys_acoustic | osrs_twitch_10 | 29.3 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 0.72s |
-| upelis_acoustic | osrs_twitch_10 | 29.3 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.079 | 1.31s |
-| paprika_refined | osrs_twitch_10 | 39.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.212 | 3.51s |
-| paprika_ct2_refined | osrs_twitch_10 | 36.6 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.42s |
-| paprika_ct2_fp16_refined | osrs_twitch_10 | 39.0 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.46s |
-| whisper_small_lt_refined | osrs_twitch_10 | 75.6 | 34.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.206 | 3.41s |
-| azuolas_refined | osrs_twitch_10 | 31.7 | 14.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.512 | 8.49s |
-| turbo_refined | osrs_twitch_10 | 61.0 | 29.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.216 | 3.58s |
-| svogunas_refined | osrs_twitch_10 | 39.0 | 18.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.216 | 3.59s |
-| lt_ausys_refined | osrs_twitch_10 | 29.3 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 0.72s |
-| upelis_refined | osrs_twitch_10 | 29.3 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.079 | 1.30s |
-| paprika_acoustic | pvs_stonkus_01 | 7.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.241 | 7.36s |
-| paprika_ct2_acoustic | pvs_stonkus_01 | 1.5 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.86s |
-| paprika_ct2_fp16_acoustic | pvs_stonkus_01 | 1.5 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 0.94s |
-| whisper_small_lt_acoustic | pvs_stonkus_01 | 159.1 | 80.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.439 | 13.39s |
-| azuolas_acoustic | pvs_stonkus_01 | 74.2 | 71.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.277 | 8.45s |
-| turbo_acoustic | pvs_stonkus_01 | 22.7 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.246 | 7.50s |
-| svogunas_acoustic | pvs_stonkus_01 | 16.7 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.253 | 7.71s |
-| lt_ausys_acoustic | pvs_stonkus_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.40s |
-| upelis_acoustic | pvs_stonkus_01 | 1.5 | 0.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 1.02s |
-| paprika_refined | pvs_stonkus_01 | 7.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.241 | 7.36s |
-| paprika_ct2_refined | pvs_stonkus_01 | 1.5 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.86s |
-| paprika_ct2_fp16_refined | pvs_stonkus_01 | 1.5 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 0.94s |
-| whisper_small_lt_refined | pvs_stonkus_01 | 159.1 | 80.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.439 | 13.38s |
-| azuolas_refined | pvs_stonkus_01 | 74.2 | 71.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.277 | 8.45s |
-| turbo_refined | pvs_stonkus_01 | 22.7 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.246 | 7.50s |
-| svogunas_refined | pvs_stonkus_01 | 16.7 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.253 | 7.70s |
-| lt_ausys_refined | pvs_stonkus_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.39s |
-| upelis_refined | pvs_stonkus_01 | 1.5 | 0.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 1.01s |
-| paprika_acoustic | pvs_stonkus_02 | 14.9 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.164 | 4.85s |
-| paprika_ct2_acoustic | pvs_stonkus_02 | 11.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.68s |
-| paprika_ct2_fp16_acoustic | pvs_stonkus_02 | 11.9 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.75s |
-| whisper_small_lt_acoustic | pvs_stonkus_02 | 65.7 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.177 | 5.25s |
-| azuolas_acoustic | pvs_stonkus_02 | 6.0 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.482 | 14.27s |
-| turbo_acoustic | pvs_stonkus_02 | 25.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 5.11s |
-| svogunas_acoustic | pvs_stonkus_02 | 17.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.158 | 4.68s |
-| lt_ausys_acoustic | pvs_stonkus_02 | 1.5 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.34s |
-| upelis_acoustic | pvs_stonkus_02 | 3.0 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.035 | 1.03s |
-| paprika_refined | pvs_stonkus_02 | 14.9 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.164 | 4.85s |
-| paprika_ct2_refined | pvs_stonkus_02 | 11.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.68s |
-| paprika_ct2_fp16_refined | pvs_stonkus_02 | 11.9 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.75s |
-| whisper_small_lt_refined | pvs_stonkus_02 | 65.7 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.177 | 5.24s |
-| azuolas_refined | pvs_stonkus_02 | 6.0 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.482 | 14.27s |
-| turbo_refined | pvs_stonkus_02 | 25.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 5.10s |
-| svogunas_refined | pvs_stonkus_02 | 17.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.158 | 4.68s |
-| lt_ausys_refined | pvs_stonkus_02 | 1.5 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.34s |
-| upelis_refined | pvs_stonkus_02 | 3.0 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.035 | 1.03s |
-| paprika_acoustic | pvs_stonkus_03 | 45.2 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.143 | 4.10s |
-| paprika_ct2_acoustic | pvs_stonkus_03 | 38.1 | 16.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.019 | 0.56s |
-| paprika_ct2_fp16_acoustic | pvs_stonkus_03 | 40.5 | 17.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.62s |
-| whisper_small_lt_acoustic | pvs_stonkus_03 | 64.3 | 24.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.134 | 3.83s |
-| azuolas_acoustic | pvs_stonkus_03 | 35.7 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.343 | 9.84s |
-| turbo_acoustic | pvs_stonkus_03 | 40.5 | 17.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.148 | 4.24s |
-| svogunas_acoustic | pvs_stonkus_03 | 52.4 | 22.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.137 | 3.94s |
-| lt_ausys_acoustic | pvs_stonkus_03 | 52.4 | 22.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.24s |
-| upelis_acoustic | pvs_stonkus_03 | 50.0 | 20.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.91s |
-| paprika_refined | pvs_stonkus_03 | 45.2 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.143 | 4.10s |
-| paprika_ct2_refined | pvs_stonkus_03 | 38.1 | 16.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.019 | 0.56s |
-| paprika_ct2_fp16_refined | pvs_stonkus_03 | 40.5 | 17.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.62s |
-| whisper_small_lt_refined | pvs_stonkus_03 | 64.3 | 24.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.133 | 3.83s |
-| azuolas_refined | pvs_stonkus_03 | 35.7 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.343 | 9.84s |
-| turbo_refined | pvs_stonkus_03 | 40.5 | 17.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.148 | 4.24s |
-| svogunas_refined | pvs_stonkus_03 | 52.4 | 22.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.137 | 3.94s |
-| lt_ausys_refined | pvs_stonkus_03 | 52.4 | 22.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.23s |
-| upelis_refined | pvs_stonkus_03 | 50.0 | 20.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 0.90s |
-| paprika_acoustic | pvs_stonkus_04 | 28.8 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 7.82s |
-| paprika_ct2_acoustic | pvs_stonkus_04 | 21.2 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.93s |
-| paprika_ct2_fp16_acoustic | pvs_stonkus_04 | 15.0 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.06s |
-| whisper_small_lt_acoustic | pvs_stonkus_04 | 62.5 | 17.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.263 | 9.19s |
-| azuolas_acoustic | pvs_stonkus_04 | 21.2 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.558 | 19.47s |
-| turbo_acoustic | pvs_stonkus_04 | 35.0 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.227 | 7.91s |
-| svogunas_acoustic | pvs_stonkus_04 | 25.0 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.220 | 7.67s |
-| lt_ausys_acoustic | pvs_stonkus_04 | 6.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.65s |
-| upelis_acoustic | pvs_stonkus_04 | 6.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 1.15s |
-| paprika_refined | pvs_stonkus_04 | 28.8 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 7.81s |
-| paprika_ct2_refined | pvs_stonkus_04 | 21.2 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.92s |
-| paprika_ct2_fp16_refined | pvs_stonkus_04 | 15.0 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.06s |
-| whisper_small_lt_refined | pvs_stonkus_04 | 62.5 | 17.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.263 | 9.18s |
-| azuolas_refined | pvs_stonkus_04 | 21.2 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.557 | 19.47s |
-| turbo_refined | pvs_stonkus_04 | 35.0 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.226 | 7.91s |
-| svogunas_refined | pvs_stonkus_04 | 25.0 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.220 | 7.67s |
-| lt_ausys_refined | pvs_stonkus_04 | 6.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.64s |
-| upelis_refined | pvs_stonkus_04 | 6.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 1.15s |
-| paprika_acoustic | pvs_stonkus_05 | 12.5 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.191 | 6.96s |
-| paprika_ct2_acoustic | pvs_stonkus_05 | 10.9 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.87s |
-| paprika_ct2_fp16_acoustic | pvs_stonkus_05 | 10.9 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.95s |
-| whisper_small_lt_acoustic | pvs_stonkus_05 | 67.2 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.202 | 7.34s |
-| azuolas_acoustic | pvs_stonkus_05 | 15.6 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.407 | 14.80s |
-| turbo_acoustic | pvs_stonkus_05 | 31.2 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.197 | 7.18s |
-| svogunas_acoustic | pvs_stonkus_05 | 15.6 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 6.90s |
-| lt_ausys_acoustic | pvs_stonkus_05 | 12.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.051 | 1.84s |
-| upelis_acoustic | pvs_stonkus_05 | 12.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 1.13s |
-| paprika_refined | pvs_stonkus_05 | 12.5 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.191 | 6.96s |
-| paprika_ct2_refined | pvs_stonkus_05 | 10.9 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.87s |
-| paprika_ct2_fp16_refined | pvs_stonkus_05 | 10.9 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.94s |
-| whisper_small_lt_refined | pvs_stonkus_05 | 67.2 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.202 | 7.34s |
-| azuolas_refined | pvs_stonkus_05 | 15.6 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.406 | 14.79s |
-| turbo_refined | pvs_stonkus_05 | 31.2 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.197 | 7.17s |
-| svogunas_refined | pvs_stonkus_05 | 15.6 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 6.90s |
-| lt_ausys_refined | pvs_stonkus_05 | 12.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.051 | 1.84s |
-| upelis_refined | pvs_stonkus_05 | 12.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 1.13s |
-| paprika_acoustic | pvs_stonkus_06 | 10.1 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.194 | 7.34s |
-| paprika_ct2_acoustic | pvs_stonkus_06 | 7.2 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.94s |
-| paprika_ct2_fp16_acoustic | pvs_stonkus_06 | 10.1 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 1.03s |
-| whisper_small_lt_acoustic | pvs_stonkus_06 | 58.0 | 14.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.195 | 7.37s |
-| azuolas_acoustic | pvs_stonkus_06 | 7.2 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.466 | 17.62s |
-| turbo_acoustic | pvs_stonkus_06 | 21.7 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 7.57s |
-| svogunas_acoustic | pvs_stonkus_06 | 11.6 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.195 | 7.39s |
-| lt_ausys_acoustic | pvs_stonkus_06 | 8.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.050 | 1.89s |
-| upelis_acoustic | pvs_stonkus_06 | 10.1 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.048 | 1.81s |
-| paprika_refined | pvs_stonkus_06 | 10.1 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.194 | 7.34s |
-| paprika_ct2_refined | pvs_stonkus_06 | 7.2 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.94s |
-| paprika_ct2_fp16_refined | pvs_stonkus_06 | 10.1 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 1.02s |
-| whisper_small_lt_refined | pvs_stonkus_06 | 58.0 | 14.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.195 | 7.36s |
-| azuolas_refined | pvs_stonkus_06 | 7.2 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.465 | 17.61s |
-| turbo_refined | pvs_stonkus_06 | 21.7 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 7.57s |
-| svogunas_refined | pvs_stonkus_06 | 11.6 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.195 | 7.38s |
-| lt_ausys_refined | pvs_stonkus_06 | 8.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.050 | 1.89s |
-| upelis_refined | pvs_stonkus_06 | 10.1 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.048 | 1.81s |
-| paprika_acoustic | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.145 | 4.16s |
-| paprika_ct2_acoustic | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.58s |
-| paprika_ct2_fp16_acoustic | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.63s |
-| whisper_small_lt_acoustic | pvs_stonkus_07 | 26.9 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.157 | 4.49s |
-| azuolas_acoustic | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.381 | 10.88s |
-| turbo_acoustic | pvs_stonkus_07 | 9.6 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.154 | 4.39s |
-| svogunas_acoustic | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.144 | 4.12s |
-| lt_ausys_acoustic | pvs_stonkus_07 | 1.9 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.24s |
-| upelis_acoustic | pvs_stonkus_07 | 1.9 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.93s |
-| paprika_refined | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.145 | 4.16s |
-| paprika_ct2_refined | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.58s |
-| paprika_ct2_fp16_refined | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.63s |
-| whisper_small_lt_refined | pvs_stonkus_07 | 26.9 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.157 | 4.48s |
-| azuolas_refined | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.380 | 10.88s |
-| turbo_refined | pvs_stonkus_07 | 9.6 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.153 | 4.39s |
-| svogunas_refined | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.144 | 4.11s |
-| lt_ausys_refined | pvs_stonkus_07 | 1.9 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.23s |
-| upelis_refined | pvs_stonkus_07 | 1.9 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.93s |
-| paprika_acoustic | pvs_stonkus_08 | 15.8 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.183 | 7.49s |
-| paprika_ct2_acoustic | pvs_stonkus_08 | 7.3 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.98s |
-| paprika_ct2_fp16_acoustic | pvs_stonkus_08 | 6.1 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 1.05s |
-| whisper_small_lt_acoustic | pvs_stonkus_08 | 64.6 | 19.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.246 | 10.06s |
-| azuolas_acoustic | pvs_stonkus_08 | 14.6 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.438 | 17.92s |
-| turbo_acoustic | pvs_stonkus_08 | 28.1 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.191 | 7.80s |
-| svogunas_acoustic | pvs_stonkus_08 | 19.5 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 7.43s |
-| lt_ausys_acoustic | pvs_stonkus_08 | 13.4 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.94s |
-| upelis_acoustic | pvs_stonkus_08 | 14.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.118 | 4.82s |
-| paprika_refined | pvs_stonkus_08 | 15.8 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.183 | 7.48s |
-| paprika_ct2_refined | pvs_stonkus_08 | 7.3 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.97s |
-| paprika_ct2_fp16_refined | pvs_stonkus_08 | 6.1 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 1.05s |
-| whisper_small_lt_refined | pvs_stonkus_08 | 64.6 | 19.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.246 | 10.06s |
-| azuolas_refined | pvs_stonkus_08 | 14.6 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.438 | 17.91s |
-| turbo_refined | pvs_stonkus_08 | 28.1 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 7.79s |
-| svogunas_refined | pvs_stonkus_08 | 19.5 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 7.42s |
-| lt_ausys_refined | pvs_stonkus_08 | 13.4 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.93s |
-| upelis_refined | pvs_stonkus_08 | 14.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.118 | 4.82s |
-| paprika_acoustic | vitaziba_01 | 7.7 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.159 | 4.42s |
-| paprika_ct2_acoustic | vitaziba_01 | 3.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.61s |
-| paprika_ct2_fp16_acoustic | vitaziba_01 | 3.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.66s |
-| whisper_small_lt_acoustic | vitaziba_01 | 76.9 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.455 | 12.61s |
-| azuolas_acoustic | vitaziba_01 | 9.2 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.445 | 12.36s |
-| turbo_acoustic | vitaziba_01 | 23.1 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 4.80s |
-| svogunas_acoustic | vitaziba_01 | 9.2 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.156 | 4.33s |
-| lt_ausys_acoustic | vitaziba_01 | 10.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.21s |
-| upelis_acoustic | vitaziba_01 | 10.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.92s |
-| paprika_refined | vitaziba_01 | 7.7 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.159 | 4.42s |
-| paprika_ct2_refined | vitaziba_01 | 3.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.61s |
-| paprika_ct2_fp16_refined | vitaziba_01 | 3.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.66s |
-| whisper_small_lt_refined | vitaziba_01 | 76.9 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.454 | 12.61s |
-| azuolas_refined | vitaziba_01 | 9.2 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.445 | 12.35s |
-| turbo_refined | vitaziba_01 | 23.1 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 4.80s |
-| svogunas_refined | vitaziba_01 | 9.2 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.156 | 4.32s |
-| lt_ausys_refined | vitaziba_01 | 10.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.21s |
-| upelis_refined | vitaziba_01 | 10.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.92s |
-| paprika_acoustic | vitaziba_02 | 22.0 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.203 | 4.30s |
-| paprika_ct2_acoustic | vitaziba_02 | 8.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.58s |
-| paprika_ct2_fp16_acoustic | vitaziba_02 | 8.5 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 0.63s |
-| whisper_small_lt_acoustic | vitaziba_02 | 72.9 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.217 | 4.59s |
-| azuolas_acoustic | vitaziba_02 | 22.0 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.580 | 12.28s |
-| turbo_acoustic | vitaziba_02 | 45.8 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.203 | 4.30s |
-| svogunas_acoustic | vitaziba_02 | 30.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.207 | 4.39s |
-| lt_ausys_acoustic | vitaziba_02 | 10.2 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 0.96s |
-| upelis_acoustic | vitaziba_02 | 3.4 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.040 | 0.85s |
-| paprika_refined | vitaziba_02 | 22.0 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.203 | 4.30s |
-| paprika_ct2_refined | vitaziba_02 | 8.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.57s |
-| paprika_ct2_fp16_refined | vitaziba_02 | 8.5 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 0.63s |
-| whisper_small_lt_refined | vitaziba_02 | 72.9 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.217 | 4.59s |
-| azuolas_refined | vitaziba_02 | 22.0 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.580 | 12.28s |
-| turbo_refined | vitaziba_02 | 45.8 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.203 | 4.30s |
-| svogunas_refined | vitaziba_02 | 30.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.207 | 4.39s |
-| lt_ausys_refined | vitaziba_02 | 10.2 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 0.96s |
-| upelis_refined | vitaziba_02 | 3.4 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.040 | 0.85s |
-| paprika_acoustic | vitaziba_03 | 27.5 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.178 | 3.93s |
-| paprika_ct2_acoustic | vitaziba_03 | 17.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.52s |
-| paprika_ct2_fp16_acoustic | vitaziba_03 | 17.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.56s |
-| whisper_small_lt_acoustic | vitaziba_03 | 82.5 | 26.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.186 | 4.11s |
-| azuolas_acoustic | vitaziba_03 | 27.5 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.444 | 9.82s |
-| turbo_acoustic | vitaziba_03 | 57.5 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.185 | 4.08s |
-| svogunas_acoustic | vitaziba_03 | 37.5 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.176 | 3.90s |
-| lt_ausys_acoustic | vitaziba_03 | 25.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 0.95s |
-| upelis_acoustic | vitaziba_03 | 25.0 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.037 | 0.81s |
-| paprika_refined | vitaziba_03 | 27.5 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.178 | 3.93s |
-| paprika_ct2_refined | vitaziba_03 | 17.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.52s |
-| paprika_ct2_fp16_refined | vitaziba_03 | 17.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.56s |
-| whisper_small_lt_refined | vitaziba_03 | 82.5 | 26.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.186 | 4.11s |
-| azuolas_refined | vitaziba_03 | 27.5 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.444 | 9.82s |
-| turbo_refined | vitaziba_03 | 57.5 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.184 | 4.08s |
-| svogunas_refined | vitaziba_03 | 37.5 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.176 | 3.89s |
-| lt_ausys_refined | vitaziba_03 | 25.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 0.95s |
-| upelis_refined | vitaziba_03 | 25.0 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.036 | 0.81s |
-| paprika_acoustic | vitaziba_05 | 12.9 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.209 | 6.80s |
-| paprika_ct2_acoustic | vitaziba_05 | 7.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.85s |
-| paprika_ct2_fp16_acoustic | vitaziba_05 | 5.7 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.90s |
-| whisper_small_lt_acoustic | vitaziba_05 | 62.9 | 21.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 6.44s |
-| azuolas_acoustic | vitaziba_05 | 64.3 | 59.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.380 | 12.36s |
-| turbo_acoustic | vitaziba_05 | 31.4 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 7.29s |
-| svogunas_acoustic | vitaziba_05 | 20.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.210 | 6.83s |
-| lt_ausys_acoustic | vitaziba_05 | 7.1 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.47s |
-| upelis_acoustic | vitaziba_05 | 5.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.04s |
-| paprika_refined | vitaziba_05 | 12.9 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.209 | 6.79s |
-| paprika_ct2_refined | vitaziba_05 | 7.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.84s |
-| paprika_ct2_fp16_refined | vitaziba_05 | 5.7 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.90s |
-| whisper_small_lt_refined | vitaziba_05 | 62.9 | 21.3 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 6.43s |
-| azuolas_refined | vitaziba_05 | 64.3 | 59.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.379 | 12.36s |
-| turbo_refined | vitaziba_05 | 31.4 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 7.28s |
-| svogunas_refined | vitaziba_05 | 20.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.210 | 6.83s |
-| lt_ausys_refined | vitaziba_05 | 7.1 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.46s |
-| upelis_refined | vitaziba_05 | 5.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.04s |
-| paprika_acoustic | vitaziba_07 | 34.2 | 12.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.228 | 7.34s |
-| paprika_ct2_acoustic | vitaziba_07 | 27.4 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.89s |
-| paprika_ct2_fp16_acoustic | vitaziba_07 | 28.8 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.029 | 0.93s |
-| whisper_small_lt_acoustic | vitaziba_07 | 90.4 | 43.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.386 | 12.44s |
-| azuolas_acoustic | vitaziba_07 | 30.1 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.523 | 16.87s |
-| turbo_acoustic | vitaziba_07 | 45.2 | 24.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.218 | 7.02s |
-| svogunas_acoustic | vitaziba_07 | 45.2 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.218 | 7.02s |
-| lt_ausys_acoustic | vitaziba_07 | 23.3 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.48s |
-| upelis_acoustic | vitaziba_07 | 21.9 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.04s |
-| paprika_refined | vitaziba_07 | 34.2 | 12.9 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.227 | 7.34s |
-| paprika_ct2_refined | vitaziba_07 | 27.4 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.88s |
-| paprika_ct2_fp16_refined | vitaziba_07 | 28.8 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.029 | 0.93s |
-| whisper_small_lt_refined | vitaziba_07 | 90.4 | 43.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.386 | 12.44s |
-| azuolas_refined | vitaziba_07 | 30.1 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.523 | 16.86s |
-| turbo_refined | vitaziba_07 | 45.2 | 24.5 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.218 | 7.02s |
-| svogunas_refined | vitaziba_07 | 45.2 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.217 | 7.01s |
-| lt_ausys_refined | vitaziba_07 | 23.3 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.48s |
-| upelis_refined | vitaziba_07 | 21.9 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.03s |
+| System | Clip | WER% | CER% | Start Med (ms) | End Med (ms) | ≤50ms% | TikTok% | End Bias (ms) | Pause Bleed% | RTF | Latency (s) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| paprika_acoustic | sinkevicius | 10.6 | 3.6 | 38.0 | 28.0 | 52.6 | 69.1 | +11.2 | 12.9% | N/A | N/A |
+| paprika_ct2_acoustic | sinkevicius | 4.8 | 2.4 | 38.0 | 29.0 | 52.4 | 70.9 | +12.5 | 12.9% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | sinkevicius | 3.9 | 1.9 | 38.0 | 29.0 | 52.4 | 70.9 | +13.1 | 12.9% | 0.175 | 8.41s |
+| paprika_ct2_fp16_acoustic | sinkevicius | 4.8 | 2.4 | 38.0 | 29.0 | 52.4 | 70.9 | +12.5 | 12.9% | N/A | N/A |
+| whisper_small_lt_acoustic | sinkevicius | 41.4 | 10.3 | 43.0 | 35.0 | 44.4 | 66.7 | +15.6 | 5.5% | N/A | N/A |
+| azuolas_acoustic | sinkevicius | 51.9 | 41.1 | 45.0 | 40.0 | 37.9 | 57.9 | -455.6 | 28.1% | N/A | N/A |
+| turbo_acoustic | sinkevicius | 31.7 | 9.6 | 34.5 | 27.5 | 56.9 | 72.2 | +12.6 | 5.7% | N/A | N/A |
+| svogunas_acoustic | sinkevicius | 11.5 | 3.5 | 38.0 | 29.0 | 51.6 | 69.5 | +11.3 | 12.9% | N/A | N/A |
+| lt_ausys_acoustic | sinkevicius | 8.7 | 3.2 | 36.5 | 29.0 | 52.0 | 71.4 | +13.3 | 12.9% | N/A | N/A |
+| upelis_acoustic | sinkevicius | 6.7 | 2.7 | 38.0 | 29.0 | 51.0 | 71.0 | +12.9 | 12.9% | N/A | N/A |
+| paprika_refined | sinkevicius | 10.6 | 3.6 | 41.0 | 21.0 | 50.5 | 61.9 | -7.9 | 10.7% | N/A | N/A |
+| paprika_ct2_refined | sinkevicius | 4.8 | 2.4 | 41.0 | 21.0 | 51.5 | 63.1 | -6.3 | 10.7% | N/A | N/A |
+| paprika_ct2_prompt_refined | sinkevicius | 3.9 | 1.9 | 41.0 | 21.0 | 51.5 | 63.1 | -6.3 | 10.7% | 0.174 | 8.40s |
+| paprika_ct2_fp16_refined | sinkevicius | 4.8 | 2.4 | 41.0 | 21.0 | 51.5 | 63.1 | -6.3 | 10.7% | N/A | N/A |
+| whisper_small_lt_refined | sinkevicius | 41.4 | 10.3 | 44.0 | 26.0 | 42.9 | 55.6 | -6.7 | 4.2% | N/A | N/A |
+| azuolas_refined | sinkevicius | 51.9 | 41.1 | 50.0 | 29.0 | 38.9 | 52.6 | -466.9 | 30.8% | N/A | N/A |
+| turbo_refined | sinkevicius | 31.7 | 9.6 | 39.0 | 20.0 | 54.2 | 65.3 | -6.8 | 4.4% | N/A | N/A |
+| svogunas_refined | sinkevicius | 11.5 | 3.5 | 41.0 | 21.0 | 50.5 | 61.1 | -9.0 | 10.7% | N/A | N/A |
+| lt_ausys_refined | sinkevicius | 8.7 | 3.2 | 40.5 | 21.5 | 51.0 | 63.3 | -6.4 | 10.7% | N/A | N/A |
+| upelis_refined | sinkevicius | 6.7 | 2.7 | 41.0 | 21.5 | 50.0 | 63.0 | -7.2 | 10.7% | N/A | N/A |
+| paprika_acoustic | stubbas | 4.3 | 1.2 | 16.5 | 24.5 | 72.7 | 77.3 | -20.9 | 2.6% | N/A | N/A |
+| paprika_ct2_acoustic | stubbas | 0.0 | 0.0 | 17.0 | 25.0 | 69.6 | 73.9 | -22.3 | 2.6% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | stubbas | 0.0 | 0.0 | 17.0 | 25.0 | 69.6 | 73.9 | -22.3 | 2.6% | 0.679 | 7.70s |
+| paprika_ct2_fp16_acoustic | stubbas | 0.0 | 0.0 | 17.0 | 25.0 | 69.6 | 73.9 | -22.3 | 2.6% | N/A | N/A |
+| whisper_small_lt_acoustic | stubbas | 34.8 | 7.0 | 17.0 | 32.0 | 66.7 | 66.7 | -26.5 | 2.6% | N/A | N/A |
+| azuolas_acoustic | stubbas | 13.0 | 1.2 | 16.0 | 25.0 | 71.4 | 76.2 | -21.3 | 2.6% | N/A | N/A |
+| turbo_acoustic | stubbas | 17.4 | 3.5 | 17.0 | 25.0 | 63.2 | 68.4 | -22.1 | 2.6% | N/A | N/A |
+| svogunas_acoustic | stubbas | 4.3 | 1.2 | 16.5 | 24.5 | 72.7 | 77.3 | -20.9 | 2.6% | N/A | N/A |
+| lt_ausys_acoustic | stubbas | 8.7 | 1.7 | 17.0 | 30.0 | 61.9 | 66.7 | -23.8 | 2.6% | N/A | N/A |
+| upelis_acoustic | stubbas | 4.3 | 1.2 | 17.0 | 27.5 | 63.6 | 68.2 | -23.3 | 2.6% | N/A | N/A |
+| paprika_refined | stubbas | 4.3 | 1.2 | 25.5 | 40.0 | 45.5 | 54.5 | -42.5 | 2.1% | N/A | N/A |
+| paprika_ct2_refined | stubbas | 0.0 | 0.0 | 28.0 | 41.0 | 43.5 | 52.2 | -44.9 | 2.1% | N/A | N/A |
+| paprika_ct2_prompt_refined | stubbas | 0.0 | 0.0 | 28.0 | 41.0 | 43.5 | 52.2 | -44.9 | 2.1% | 0.679 | 7.70s |
+| paprika_ct2_fp16_refined | stubbas | 0.0 | 0.0 | 28.0 | 41.0 | 43.5 | 52.2 | -44.9 | 2.1% | N/A | N/A |
+| whisper_small_lt_refined | stubbas | 34.8 | 7.0 | 30.0 | 48.0 | 33.3 | 40.0 | -54.1 | 2.1% | N/A | N/A |
+| azuolas_refined | stubbas | 13.0 | 1.2 | 28.0 | 39.0 | 42.9 | 52.4 | -42.5 | 2.1% | N/A | N/A |
+| turbo_refined | stubbas | 17.4 | 3.5 | 28.0 | 41.0 | 42.1 | 52.6 | -43.9 | 2.1% | N/A | N/A |
+| svogunas_refined | stubbas | 4.3 | 1.2 | 25.5 | 40.0 | 45.5 | 54.5 | -42.5 | 2.1% | N/A | N/A |
+| lt_ausys_refined | stubbas | 8.7 | 1.7 | 30.0 | 41.0 | 38.1 | 47.6 | -47.0 | 2.1% | N/A | N/A |
+| upelis_refined | stubbas | 4.3 | 1.2 | 29.0 | 42.0 | 40.9 | 50.0 | -46.8 | 2.1% | N/A | N/A |
+| paprika_acoustic | jav_kariai | 16.0 | 3.0 | 21.0 | 12.0 | 85.7 | 85.7 | +4.8 | 3.5% | N/A | N/A |
+| paprika_ct2_acoustic | jav_kariai | 8.0 | 1.5 | 21.0 | 12.0 | 87.0 | 87.0 | +5.3 | 3.5% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | jav_kariai | 12.0 | 3.0 | 21.0 | 12.0 | 87.0 | 87.0 | +1.9 | 3.5% | 0.850 | 10.78s |
+| paprika_ct2_fp16_acoustic | jav_kariai | 8.0 | 2.0 | 19.0 | 12.0 | 87.0 | 87.0 | +5.3 | 3.5% | N/A | N/A |
+| whisper_small_lt_acoustic | jav_kariai | 56.0 | 10.5 | 28.0 | 10.0 | 90.9 | 90.9 | +6.4 | 3.5% | N/A | N/A |
+| azuolas_acoustic | jav_kariai | 56.0 | 47.5 | 21.0 | 12.0 | 100.0 | 100.0 | +9.7 | 64.6% | N/A | N/A |
+| turbo_acoustic | jav_kariai | 28.0 | 6.5 | 28.0 | 12.0 | 84.2 | 84.2 | +2.8 | 3.5% | N/A | N/A |
+| svogunas_acoustic | jav_kariai | 16.0 | 3.0 | 25.0 | 12.0 | 85.7 | 85.7 | +4.8 | 3.5% | N/A | N/A |
+| lt_ausys_acoustic | jav_kariai | 0.0 | 0.0 | 21.0 | 12.0 | 88.0 | 88.0 | +4.8 | 3.5% | N/A | N/A |
+| upelis_acoustic | jav_kariai | 8.0 | 9.0 | 19.0 | 12.0 | 87.0 | 87.0 | +4.8 | 3.5% | N/A | N/A |
+| paprika_refined | jav_kariai | 16.0 | 3.0 | 28.0 | 22.0 | 66.7 | 76.2 | -21.4 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | jav_kariai | 8.0 | 1.5 | 28.0 | 22.0 | 69.6 | 78.3 | -21.5 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | jav_kariai | 12.0 | 3.0 | 28.0 | 22.0 | 69.6 | 78.3 | -21.5 | 0.0% | 0.849 | 10.78s |
+| paprika_ct2_fp16_refined | jav_kariai | 8.0 | 2.0 | 28.0 | 22.0 | 69.6 | 78.3 | -21.5 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | jav_kariai | 56.0 | 10.5 | 28.0 | 19.0 | 72.7 | 81.8 | -20.5 | 0.0% | N/A | N/A |
+| azuolas_refined | jav_kariai | 56.0 | 47.5 | 22.0 | 19.0 | 81.8 | 90.9 | -18.3 | 62.2% | N/A | N/A |
+| turbo_refined | jav_kariai | 28.0 | 6.5 | 30.0 | 24.0 | 63.2 | 73.7 | -23.6 | 0.0% | N/A | N/A |
+| svogunas_refined | jav_kariai | 16.0 | 3.0 | 28.0 | 22.0 | 66.7 | 76.2 | -21.4 | 0.0% | N/A | N/A |
+| lt_ausys_refined | jav_kariai | 0.0 | 0.0 | 27.0 | 22.0 | 72.0 | 80.0 | -21.4 | 0.0% | N/A | N/A |
+| upelis_refined | jav_kariai | 8.0 | 9.0 | 25.0 | 22.0 | 69.6 | 78.3 | -21.0 | 0.0% | N/A | N/A |
+| paprika_acoustic | paramedikas | 11.8 | 2.2 | 21.0 | 26.0 | 76.7 | 86.7 | -8.1 | 0.1% | N/A | N/A |
+| paprika_ct2_acoustic | paramedikas | 5.9 | 1.8 | 22.5 | 28.0 | 71.9 | 81.2 | -10.1 | 0.1% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | paramedikas | 2.9 | 0.5 | 22.0 | 24.0 | 75.8 | 84.8 | -8.8 | 0.1% | 0.421 | 6.11s |
+| paprika_ct2_fp16_acoustic | paramedikas | 0.0 | 0.0 | 21.5 | 26.0 | 73.5 | 82.4 | -10.2 | 0.1% | N/A | N/A |
+| whisper_small_lt_acoustic | paramedikas | 79.4 | 21.9 | 23.5 | 29.5 | 75.0 | 75.0 | -35.6 | 0.1% | N/A | N/A |
+| azuolas_acoustic | paramedikas | 8.8 | 2.2 | 21.0 | 24.0 | 74.2 | 83.9 | -8.4 | 0.1% | N/A | N/A |
+| turbo_acoustic | paramedikas | 47.1 | 11.6 | 24.5 | 22.0 | 75.0 | 85.0 | -8.3 | 0.1% | N/A | N/A |
+| svogunas_acoustic | paramedikas | 8.8 | 2.2 | 21.0 | 24.0 | 74.2 | 83.9 | -8.4 | 0.1% | N/A | N/A |
+| lt_ausys_acoustic | paramedikas | 8.8 | 4.0 | 21.0 | 28.0 | 74.2 | 83.9 | -9.3 | 0.1% | N/A | N/A |
+| upelis_acoustic | paramedikas | 2.9 | 0.5 | 21.0 | 24.0 | 72.7 | 81.8 | -9.1 | 0.1% | N/A | N/A |
+| paprika_refined | paramedikas | 11.8 | 2.2 | 28.5 | 23.0 | 63.3 | 73.3 | -24.9 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | paramedikas | 5.9 | 1.8 | 31.5 | 31.5 | 56.2 | 65.6 | -30.7 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | paramedikas | 2.9 | 0.5 | 31.0 | 26.0 | 60.6 | 69.7 | -28.2 | 0.0% | 0.421 | 6.10s |
+| paprika_ct2_fp16_refined | paramedikas | 0.0 | 0.0 | 28.5 | 28.0 | 58.8 | 67.6 | -29.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | paramedikas | 79.4 | 21.9 | 28.5 | 40.0 | 37.5 | 37.5 | -61.0 | 0.0% | N/A | N/A |
+| azuolas_refined | paramedikas | 8.8 | 2.2 | 26.0 | 26.0 | 58.1 | 67.7 | -28.4 | 0.0% | N/A | N/A |
+| turbo_refined | paramedikas | 47.1 | 11.6 | 28.5 | 23.0 | 55.0 | 65.0 | -24.1 | 0.0% | N/A | N/A |
+| svogunas_refined | paramedikas | 8.8 | 2.2 | 26.0 | 26.0 | 58.1 | 67.7 | -28.4 | 0.0% | N/A | N/A |
+| lt_ausys_refined | paramedikas | 8.8 | 4.0 | 26.0 | 26.0 | 58.1 | 67.7 | -28.2 | 0.0% | N/A | N/A |
+| upelis_refined | paramedikas | 2.9 | 0.5 | 26.0 | 30.0 | 57.6 | 66.7 | -29.4 | 0.0% | N/A | N/A |
+| paprika_acoustic | sinica | 9.8 | 1.6 | 17.0 | 18.0 | 84.8 | 93.5 | +3.0 | 2.4% | N/A | N/A |
+| paprika_ct2_acoustic | sinica | 0.0 | 0.0 | 17.0 | 18.0 | 86.3 | 94.1 | +0.9 | 2.4% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | sinica | 2.0 | 1.0 | 17.0 | 18.0 | 86.0 | 94.0 | +1.4 | 2.4% | N/A | N/A |
+| whisper_small_lt_acoustic | sinica | 52.9 | 16.2 | 18.5 | 19.0 | 76.9 | 88.5 | -37.3 | 2.4% | N/A | N/A |
+| azuolas_acoustic | sinica | 15.7 | 8.3 | 17.0 | 18.0 | 82.6 | 91.3 | +1.3 | 36.6% | N/A | N/A |
+| turbo_acoustic | sinica | 23.5 | 8.9 | 18.0 | 17.5 | 85.0 | 95.0 | +6.4 | 2.4% | N/A | N/A |
+| svogunas_acoustic | sinica | 11.8 | 8.9 | 16.5 | 18.0 | 84.8 | 93.5 | +3.3 | 40.9% | N/A | N/A |
+| lt_ausys_acoustic | sinica | 2.0 | 2.2 | 17.0 | 18.0 | 86.3 | 94.1 | +0.9 | 36.8% | N/A | N/A |
+| upelis_acoustic | sinica | 2.0 | 1.3 | 17.0 | 18.0 | 86.3 | 94.1 | +0.9 | 28.8% | N/A | N/A |
+| paprika_refined | sinica | 9.8 | 1.6 | 18.0 | 15.0 | 80.4 | 84.8 | -12.1 | 2.3% | N/A | N/A |
+| paprika_ct2_refined | sinica | 0.0 | 0.0 | 18.0 | 15.0 | 80.4 | 84.3 | -14.7 | 2.3% | N/A | N/A |
+| paprika_ct2_fp16_refined | sinica | 2.0 | 1.0 | 17.5 | 15.0 | 80.0 | 84.0 | -14.6 | 2.3% | N/A | N/A |
+| whisper_small_lt_refined | sinica | 52.9 | 16.2 | 18.0 | 13.0 | 73.1 | 76.9 | -58.3 | 2.3% | N/A | N/A |
+| azuolas_refined | sinica | 15.7 | 8.3 | 18.0 | 15.0 | 78.3 | 82.6 | -14.3 | 30.8% | N/A | N/A |
+| turbo_refined | sinica | 23.5 | 8.9 | 18.0 | 13.5 | 82.5 | 87.5 | -8.2 | 2.3% | N/A | N/A |
+| svogunas_refined | sinica | 11.8 | 8.9 | 18.0 | 15.0 | 80.4 | 84.8 | -13.2 | 45.0% | N/A | N/A |
+| lt_ausys_refined | sinica | 2.0 | 2.2 | 18.0 | 15.0 | 80.4 | 84.3 | -14.7 | 36.5% | N/A | N/A |
+| upelis_refined | sinica | 2.0 | 1.3 | 18.0 | 15.0 | 80.4 | 84.3 | -14.7 | 22.2% | N/A | N/A |
+| paprika_acoustic | gecas | 10.5 | 3.2 | 19.0 | 26.0 | 66.2 | 72.1 | -34.4 | 4.4% | N/A | N/A |
+| paprika_ct2_acoustic | gecas | 0.0 | 0.0 | 19.0 | 27.0 | 68.4 | 73.7 | -33.3 | 3.8% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | gecas | 0.0 | 0.0 | 19.0 | 27.0 | 68.4 | 73.7 | -33.3 | 3.8% | 0.337 | 13.19s |
+| paprika_ct2_fp16_acoustic | gecas | 0.0 | 0.0 | 19.0 | 27.0 | 68.4 | 73.7 | -33.3 | 3.8% | N/A | N/A |
+| whisper_small_lt_acoustic | gecas | 44.7 | 17.8 | 19.0 | 29.0 | 66.7 | 73.8 | -23.5 | 28.6% | N/A | N/A |
+| azuolas_acoustic | gecas | 11.8 | 5.0 | 19.0 | 26.0 | 65.7 | 71.4 | -36.5 | 17.3% | N/A | N/A |
+| turbo_acoustic | gecas | 18.4 | 9.7 | 19.0 | 26.0 | 64.5 | 71.0 | -55.3 | 13.5% | N/A | N/A |
+| svogunas_acoustic | gecas | 11.8 | 3.2 | 19.0 | 25.0 | 68.7 | 74.6 | -30.7 | 3.8% | N/A | N/A |
+| lt_ausys_acoustic | gecas | 0.0 | 0.0 | 19.0 | 27.0 | 68.4 | 73.7 | -33.3 | 3.8% | N/A | N/A |
+| upelis_acoustic | gecas | 0.0 | 0.0 | 19.0 | 27.0 | 68.4 | 73.7 | -33.3 | 3.8% | N/A | N/A |
+| paprika_refined | gecas | 10.5 | 3.2 | 19.0 | 38.0 | 52.9 | 57.4 | -63.1 | 2.2% | N/A | N/A |
+| paprika_ct2_refined | gecas | 0.0 | 0.0 | 19.0 | 36.0 | 53.9 | 59.2 | -59.9 | 1.6% | N/A | N/A |
+| paprika_ct2_prompt_refined | gecas | 0.0 | 0.0 | 19.0 | 36.0 | 53.9 | 59.2 | -59.9 | 1.6% | 0.337 | 13.18s |
+| paprika_ct2_fp16_refined | gecas | 0.0 | 0.0 | 19.0 | 36.0 | 53.9 | 59.2 | -59.9 | 1.6% | N/A | N/A |
+| whisper_small_lt_refined | gecas | 44.7 | 17.8 | 20.5 | 40.0 | 47.6 | 57.1 | -52.6 | 26.8% | N/A | N/A |
+| azuolas_refined | gecas | 11.8 | 5.0 | 19.0 | 40.0 | 51.4 | 55.7 | -64.0 | 14.8% | N/A | N/A |
+| turbo_refined | gecas | 18.4 | 9.7 | 19.0 | 38.0 | 54.8 | 56.5 | -84.1 | 12.2% | N/A | N/A |
+| svogunas_refined | gecas | 11.8 | 3.2 | 19.0 | 36.0 | 53.7 | 59.7 | -58.8 | 1.6% | N/A | N/A |
+| lt_ausys_refined | gecas | 0.0 | 0.0 | 19.0 | 36.0 | 53.9 | 59.2 | -59.9 | 1.6% | N/A | N/A |
+| upelis_refined | gecas | 0.0 | 0.0 | 19.0 | 36.0 | 53.9 | 59.2 | -59.9 | 1.6% | N/A | N/A |
+| paprika_acoustic | tubelis_taiklumas | 19.1 | 6.4 | 15.5 | 16.5 | 72.2 | 83.3 | -19.7 | 2.6% | N/A | N/A |
+| paprika_ct2_acoustic | tubelis_taiklumas | 14.3 | 4.0 | 15.5 | 16.5 | 72.2 | 83.3 | -19.7 | 1.8% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | tubelis_taiklumas | 28.6 | 14.4 | 17.0 | 14.0 | 70.6 | 82.4 | -22.5 | 3.5% | 0.353 | 6.82s |
+| paprika_ct2_fp16_acoustic | tubelis_taiklumas | 14.3 | 3.2 | 15.5 | 16.5 | 72.2 | 83.3 | -19.7 | 1.8% | N/A | N/A |
+| whisper_small_lt_acoustic | tubelis_taiklumas | 66.7 | 24.8 | 12.5 | 9.5 | 75.0 | 87.5 | -8.7 | 2.4% | N/A | N/A |
+| azuolas_acoustic | tubelis_taiklumas | 42.9 | 33.6 | 17.0 | 19.0 | 70.6 | 70.6 | -65.1 | 6.0% | N/A | N/A |
+| turbo_acoustic | tubelis_taiklumas | 33.3 | 7.2 | 15.5 | 11.5 | 85.7 | 92.9 | -8.6 | 7.5% | N/A | N/A |
+| svogunas_acoustic | tubelis_taiklumas | 19.1 | 4.0 | 14.0 | 14.0 | 76.5 | 88.2 | -16.6 | 1.8% | N/A | N/A |
+| lt_ausys_acoustic | tubelis_taiklumas | 19.1 | 4.8 | 14.0 | 14.0 | 76.5 | 88.2 | -10.2 | 1.8% | N/A | N/A |
+| upelis_acoustic | tubelis_taiklumas | 19.1 | 4.8 | 14.0 | 14.0 | 76.5 | 88.2 | -10.2 | 1.8% | N/A | N/A |
+| paprika_refined | tubelis_taiklumas | 19.1 | 6.4 | 15.5 | 40.5 | 77.8 | 77.8 | -44.2 | 1.5% | N/A | N/A |
+| paprika_ct2_refined | tubelis_taiklumas | 14.3 | 4.0 | 15.5 | 40.5 | 77.8 | 77.8 | -44.2 | 0.8% | N/A | N/A |
+| paprika_ct2_prompt_refined | tubelis_taiklumas | 28.6 | 14.4 | 17.0 | 42.0 | 76.5 | 76.5 | -45.2 | 2.4% | 0.353 | 6.81s |
+| paprika_ct2_fp16_refined | tubelis_taiklumas | 14.3 | 3.2 | 15.5 | 40.5 | 77.8 | 77.8 | -44.2 | 0.8% | N/A | N/A |
+| whisper_small_lt_refined | tubelis_taiklumas | 66.7 | 24.8 | 12.0 | 36.0 | 100.0 | 100.0 | -29.4 | 1.9% | N/A | N/A |
+| azuolas_refined | tubelis_taiklumas | 42.9 | 33.6 | 17.0 | 42.0 | 64.7 | 64.7 | -84.8 | 5.2% | N/A | N/A |
+| turbo_refined | tubelis_taiklumas | 33.3 | 7.2 | 15.5 | 36.0 | 85.7 | 85.7 | -33.8 | 6.3% | N/A | N/A |
+| svogunas_refined | tubelis_taiklumas | 19.1 | 4.0 | 14.0 | 39.0 | 82.4 | 82.4 | -39.9 | 0.8% | N/A | N/A |
+| lt_ausys_refined | tubelis_taiklumas | 19.1 | 4.8 | 14.0 | 39.0 | 82.4 | 82.4 | -33.6 | 0.8% | N/A | N/A |
+| upelis_refined | tubelis_taiklumas | 19.1 | 4.8 | 14.0 | 39.0 | 82.4 | 82.4 | -33.6 | 0.8% | N/A | N/A |
+| paprika_acoustic | tubelis_komentaras | 42.9 | 34.5 | 25.0 | 36.0 | 52.9 | 58.8 | -28.8 | 72.5% | N/A | N/A |
+| paprika_ct2_acoustic | tubelis_komentaras | 19.1 | 6.0 | 25.0 | 36.0 | 47.4 | 52.6 | +36.5 | 2.3% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | tubelis_komentaras | 23.8 | 14.7 | 25.0 | 36.0 | 47.4 | 52.6 | +88.9 | 1.7% | 0.521 | 10.90s |
+| paprika_ct2_fp16_acoustic | tubelis_komentaras | 9.5 | 5.2 | 25.0 | 34.0 | 57.9 | 63.2 | -18.7 | 1.7% | N/A | N/A |
+| whisper_small_lt_acoustic | tubelis_komentaras | 81.0 | 40.5 | 26.0 | 11.0 | 100.0 | 100.0 | -0.8 | 1.7% | N/A | N/A |
+| azuolas_acoustic | tubelis_komentaras | 109.5 | 121.5 | 404.0 | 372.0 | 33.3 | 33.3 | +661.5 | 74.8% | N/A | N/A |
+| turbo_acoustic | tubelis_komentaras | 52.4 | 25.0 | 25.0 | 40.0 | 60.0 | 60.0 | -78.7 | 1.7% | N/A | N/A |
+| svogunas_acoustic | tubelis_komentaras | 23.8 | 11.2 | 25.0 | 35.0 | 50.0 | 56.2 | -57.4 | 1.7% | N/A | N/A |
+| lt_ausys_acoustic | tubelis_komentaras | 38.1 | 18.1 | 27.0 | 43.0 | 53.3 | 60.0 | -21.8 | 2.3% | N/A | N/A |
+| upelis_acoustic | tubelis_komentaras | 28.6 | 19.0 | 25.0 | 36.0 | 53.3 | 60.0 | -59.1 | 1.7% | N/A | N/A |
+| paprika_refined | tubelis_komentaras | 42.9 | 34.5 | 18.0 | 35.0 | 35.3 | 41.2 | -40.5 | 73.7% | N/A | N/A |
+| paprika_ct2_refined | tubelis_komentaras | 19.1 | 6.0 | 26.0 | 66.0 | 36.8 | 42.1 | +19.4 | 1.6% | N/A | N/A |
+| paprika_ct2_prompt_refined | tubelis_komentaras | 23.8 | 14.7 | 26.0 | 66.0 | 36.8 | 42.1 | +79.5 | 1.2% | 0.521 | 10.89s |
+| paprika_ct2_fp16_refined | tubelis_komentaras | 9.5 | 5.2 | 23.0 | 47.0 | 42.1 | 47.4 | -36.2 | 1.2% | N/A | N/A |
+| whisper_small_lt_refined | tubelis_komentaras | 81.0 | 40.5 | 0.0 | 0.0 | 75.0 | 75.0 | -19.8 | 1.2% | N/A | N/A |
+| azuolas_refined | tubelis_komentaras | 109.5 | 121.5 | 377.0 | 415.0 | 20.0 | 20.0 | +657.8 | 78.2% | N/A | N/A |
+| turbo_refined | tubelis_komentaras | 52.4 | 25.0 | 15.0 | 76.5 | 30.0 | 30.0 | -99.3 | 1.2% | N/A | N/A |
+| svogunas_refined | tubelis_komentaras | 23.8 | 11.2 | 22.0 | 64.5 | 37.5 | 43.8 | -73.1 | 1.2% | N/A | N/A |
+| lt_ausys_refined | tubelis_komentaras | 38.1 | 18.1 | 23.0 | 63.0 | 33.3 | 40.0 | -43.9 | 1.6% | N/A | N/A |
+| upelis_refined | tubelis_komentaras | 28.6 | 19.0 | 18.0 | 66.0 | 40.0 | 46.7 | -77.9 | 1.2% | N/A | N/A |
+| paprika_acoustic | kaimo_reikalai | 5.1 | 0.7 | 18.0 | 20.0 | 83.8 | 89.2 | +2.3 | 5.7% | N/A | N/A |
+| paprika_ct2_acoustic | kaimo_reikalai | 2.6 | 0.4 | 18.5 | 20.5 | 84.2 | 89.5 | +3.4 | 5.7% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | kaimo_reikalai | 7.7 | 3.2 | 18.0 | 20.0 | 81.1 | 86.5 | -1.3 | 5.7% | 0.545 | 11.72s |
+| paprika_ct2_fp16_acoustic | kaimo_reikalai | 2.6 | 0.4 | 18.5 | 20.5 | 84.2 | 89.5 | +3.4 | 5.7% | N/A | N/A |
+| whisper_small_lt_acoustic | kaimo_reikalai | 43.6 | 11.1 | 12.5 | 19.0 | 86.4 | 86.4 | -0.9 | 5.7% | N/A | N/A |
+| azuolas_acoustic | kaimo_reikalai | 7.7 | 1.1 | 18.0 | 20.0 | 83.8 | 89.2 | +2.3 | 5.7% | N/A | N/A |
+| turbo_acoustic | kaimo_reikalai | 12.8 | 2.5 | 16.0 | 19.0 | 82.4 | 88.2 | +0.7 | 5.7% | N/A | N/A |
+| svogunas_acoustic | kaimo_reikalai | 7.7 | 2.1 | 18.0 | 20.0 | 83.8 | 89.2 | +1.2 | 5.7% | N/A | N/A |
+| lt_ausys_acoustic | kaimo_reikalai | 0.0 | 0.0 | 18.0 | 20.0 | 84.6 | 89.7 | +3.1 | 5.7% | N/A | N/A |
+| upelis_acoustic | kaimo_reikalai | 5.1 | 2.5 | 18.0 | 20.0 | 81.1 | 86.5 | +2.7 | 5.7% | N/A | N/A |
+| paprika_refined | kaimo_reikalai | 5.1 | 0.7 | 5.0 | 4.0 | 67.6 | 73.0 | -23.2 | 1.7% | N/A | N/A |
+| paprika_ct2_refined | kaimo_reikalai | 2.6 | 0.4 | 5.5 | 3.0 | 68.4 | 73.7 | -22.6 | 1.7% | N/A | N/A |
+| paprika_ct2_prompt_refined | kaimo_reikalai | 7.7 | 3.2 | 5.0 | 10.0 | 64.9 | 70.3 | -25.9 | 1.7% | 0.545 | 11.71s |
+| paprika_ct2_fp16_refined | kaimo_reikalai | 2.6 | 0.4 | 5.5 | 3.0 | 68.4 | 73.7 | -22.6 | 1.7% | N/A | N/A |
+| whisper_small_lt_refined | kaimo_reikalai | 43.6 | 11.1 | 0.0 | 2.0 | 72.7 | 72.7 | -27.3 | 1.7% | N/A | N/A |
+| azuolas_refined | kaimo_reikalai | 7.7 | 1.1 | 5.0 | 4.0 | 67.6 | 73.0 | -23.2 | 1.7% | N/A | N/A |
+| turbo_refined | kaimo_reikalai | 12.8 | 2.5 | 2.5 | 3.0 | 67.6 | 70.6 | -24.6 | 1.7% | N/A | N/A |
+| svogunas_refined | kaimo_reikalai | 7.7 | 2.1 | 5.0 | 4.0 | 67.6 | 73.0 | -23.2 | 1.7% | N/A | N/A |
+| lt_ausys_refined | kaimo_reikalai | 0.0 | 0.0 | 5.0 | 2.0 | 69.2 | 74.4 | -22.1 | 1.7% | N/A | N/A |
+| upelis_refined | kaimo_reikalai | 5.1 | 2.5 | 5.0 | 4.0 | 70.3 | 73.0 | -23.3 | 1.7% | N/A | N/A |
+| paprika_acoustic | karalius_short_01 | 20.2 | 5.8 | 13.0 | 15.5 | 62.5 | 78.1 | +3.5 | 14.7% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_short_01 | 12.7 | 4.9 | 14.0 | 15.5 | 62.9 | 81.4 | +5.8 | 14.7% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_short_01 | 13.9 | 6.0 | 14.0 | 15.5 | 64.7 | 82.4 | +6.8 | 14.7% | 0.377 | 11.96s |
+| paprika_ct2_fp16_acoustic | karalius_short_01 | 12.7 | 4.9 | 14.0 | 15.5 | 62.9 | 81.4 | +5.8 | 14.7% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_short_01 | 76.0 | 31.1 | 14.0 | 25.0 | 57.9 | 63.2 | -31.1 | 32.1% | N/A | N/A |
+| azuolas_acoustic | karalius_short_01 | 22.8 | 9.2 | 12.0 | 14.0 | 65.1 | 79.4 | +5.4 | 14.7% | N/A | N/A |
+| turbo_acoustic | karalius_short_01 | 39.2 | 16.5 | 11.5 | 14.5 | 60.4 | 79.2 | +6.1 | 3.5% | N/A | N/A |
+| svogunas_acoustic | karalius_short_01 | 48.1 | 36.0 | 12.0 | 16.0 | 68.3 | 80.5 | -1.9 | 3.4% | N/A | N/A |
+| lt_ausys_acoustic | karalius_short_01 | 10.1 | 4.9 | 12.0 | 16.0 | 60.6 | 78.9 | +4.7 | 14.7% | N/A | N/A |
+| upelis_acoustic | karalius_short_01 | 12.7 | 7.3 | 14.0 | 16.0 | 59.4 | 78.3 | +5.5 | 32.7% | N/A | N/A |
+| paprika_refined | karalius_short_01 | 20.2 | 5.8 | 16.5 | 20.0 | 57.8 | 71.9 | -10.3 | 13.2% | N/A | N/A |
+| paprika_ct2_refined | karalius_short_01 | 12.7 | 4.9 | 16.0 | 20.0 | 60.0 | 75.7 | -9.4 | 13.2% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_short_01 | 13.9 | 6.0 | 15.5 | 18.5 | 63.2 | 77.9 | -7.5 | 13.2% | 0.376 | 11.95s |
+| paprika_ct2_fp16_refined | karalius_short_01 | 12.7 | 4.9 | 16.0 | 20.0 | 60.0 | 75.7 | -9.4 | 13.2% | N/A | N/A |
+| whisper_small_lt_refined | karalius_short_01 | 76.0 | 31.1 | 13.0 | 45.0 | 47.4 | 57.9 | -40.3 | 31.3% | N/A | N/A |
+| azuolas_refined | karalius_short_01 | 22.8 | 9.2 | 16.0 | 17.0 | 63.5 | 76.2 | -7.0 | 13.2% | N/A | N/A |
+| turbo_refined | karalius_short_01 | 39.2 | 16.5 | 12.0 | 13.5 | 56.2 | 72.9 | -7.7 | 1.9% | N/A | N/A |
+| svogunas_refined | karalius_short_01 | 48.1 | 36.0 | 16.0 | 22.0 | 65.9 | 78.0 | -16.9 | 2.2% | N/A | N/A |
+| lt_ausys_refined | karalius_short_01 | 10.1 | 4.9 | 14.0 | 22.0 | 59.2 | 74.6 | -11.2 | 13.2% | N/A | N/A |
+| upelis_refined | karalius_short_01 | 12.7 | 7.3 | 16.0 | 22.0 | 59.4 | 75.4 | -11.1 | 31.4% | N/A | N/A |
+| paprika_acoustic | karalius_short_04 | 17.4 | 6.2 | 15.0 | 18.0 | 79.5 | 82.1 | -35.5 | 4.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_short_04 | 6.5 | 1.0 | 14.0 | 16.0 | 82.2 | 84.4 | -15.7 | 3.8% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_short_04 | 10.9 | 3.8 | 15.0 | 18.0 | 81.4 | 83.7 | -16.3 | 3.8% | 0.568 | 11.57s |
+| paprika_ct2_fp16_acoustic | karalius_short_04 | 6.5 | 1.0 | 14.0 | 16.0 | 82.2 | 84.4 | -15.7 | 3.8% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_short_04 | 67.4 | 17.0 | 19.0 | 16.0 | 73.7 | 78.9 | -17.6 | 20.9% | N/A | N/A |
+| azuolas_acoustic | karalius_short_04 | 28.3 | 5.2 | 14.5 | 16.0 | 81.6 | 84.2 | -15.7 | 3.8% | N/A | N/A |
+| turbo_acoustic | karalius_short_04 | 39.1 | 9.7 | 14.5 | 17.0 | 73.3 | 80.0 | -16.4 | 3.6% | N/A | N/A |
+| svogunas_acoustic | karalius_short_04 | 19.6 | 6.6 | 14.5 | 18.5 | 78.9 | 81.6 | -36.7 | 3.8% | N/A | N/A |
+| lt_ausys_acoustic | karalius_short_04 | 13.0 | 4.2 | 15.0 | 16.0 | 81.0 | 83.3 | -16.2 | 3.6% | N/A | N/A |
+| upelis_acoustic | karalius_short_04 | 10.9 | 2.8 | 15.0 | 16.0 | 78.0 | 82.9 | -15.5 | 2.9% | N/A | N/A |
+| paprika_refined | karalius_short_04 | 17.4 | 6.2 | 13.0 | 20.0 | 71.8 | 71.8 | -49.8 | 1.8% | N/A | N/A |
+| paprika_ct2_refined | karalius_short_04 | 6.5 | 1.0 | 13.0 | 20.0 | 71.1 | 71.1 | -31.3 | 1.8% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_short_04 | 10.9 | 3.8 | 13.0 | 20.0 | 72.1 | 72.1 | -31.4 | 1.8% | 0.567 | 11.56s |
+| paprika_ct2_fp16_refined | karalius_short_04 | 6.5 | 1.0 | 13.0 | 20.0 | 71.1 | 71.1 | -31.3 | 1.8% | N/A | N/A |
+| whisper_small_lt_refined | karalius_short_04 | 67.4 | 17.0 | 22.0 | 17.0 | 63.2 | 63.2 | -38.6 | 19.3% | N/A | N/A |
+| azuolas_refined | karalius_short_04 | 28.3 | 5.2 | 13.0 | 20.0 | 73.7 | 73.7 | -30.1 | 1.8% | N/A | N/A |
+| turbo_refined | karalius_short_04 | 39.1 | 9.7 | 13.0 | 28.5 | 66.7 | 66.7 | -34.7 | 1.8% | N/A | N/A |
+| svogunas_refined | karalius_short_04 | 19.6 | 6.6 | 13.0 | 20.0 | 71.1 | 71.1 | -50.4 | 1.8% | N/A | N/A |
+| lt_ausys_refined | karalius_short_04 | 13.0 | 4.2 | 13.0 | 23.5 | 69.0 | 69.0 | -33.1 | 1.8% | N/A | N/A |
+| upelis_refined | karalius_short_04 | 10.9 | 2.8 | 13.0 | 27.0 | 68.3 | 68.3 | -33.4 | 1.4% | N/A | N/A |
+| paprika_acoustic | karalius_10s_01 | 12.1 | 3.7 | 12.0 | 7.0 | 93.1 | 93.1 | -1.0 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_10s_01 | 3.0 | 1.1 | 13.0 | 6.5 | 93.8 | 93.8 | -2.6 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_10s_01 | 6.1 | 2.6 | 13.0 | 6.5 | 93.8 | 93.8 | -2.6 | 22.1% | 0.541 | 5.04s |
+| paprika_ct2_fp16_acoustic | karalius_10s_01 | 3.0 | 1.1 | 13.0 | 6.5 | 93.8 | 93.8 | -2.6 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_10s_01 | 75.8 | 33.7 | 12.0 | 10.5 | 100.0 | 100.0 | +3.6 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_10s_01 | 15.2 | 4.2 | 12.0 | 6.0 | 93.1 | 93.1 | -0.1 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_10s_01 | 33.3 | 13.7 | 14.0 | 8.5 | 95.5 | 95.5 | -1.5 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_10s_01 | 18.2 | 7.9 | 11.0 | 9.0 | 96.3 | 96.3 | -1.1 | 22.1% | N/A | N/A |
+| lt_ausys_acoustic | karalius_10s_01 | 6.1 | 4.2 | 14.0 | 6.0 | 93.5 | 93.5 | -1.8 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_10s_01 | 6.1 | 3.7 | 14.0 | 7.0 | 93.5 | 93.5 | -2.7 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_10s_01 | 12.1 | 3.7 | 12.0 | 9.0 | 89.7 | 89.7 | -10.8 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_10s_01 | 3.0 | 1.1 | 13.0 | 10.0 | 90.6 | 90.6 | -11.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_10s_01 | 6.1 | 2.6 | 13.0 | 10.0 | 90.6 | 90.6 | -11.0 | 8.5% | 0.541 | 5.04s |
+| paprika_ct2_fp16_refined | karalius_10s_01 | 3.0 | 1.1 | 13.0 | 10.0 | 90.6 | 90.6 | -11.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_10s_01 | 75.8 | 33.7 | 14.0 | 14.0 | 100.0 | 100.0 | -3.4 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_10s_01 | 15.2 | 4.2 | 12.0 | 10.0 | 89.7 | 89.7 | -10.4 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_10s_01 | 33.3 | 13.7 | 13.0 | 9.0 | 95.5 | 95.5 | -12.0 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_10s_01 | 18.2 | 7.9 | 12.0 | 9.0 | 92.6 | 92.6 | -11.9 | 8.5% | N/A | N/A |
+| lt_ausys_refined | karalius_10s_01 | 6.1 | 4.2 | 14.0 | 10.0 | 93.5 | 93.5 | -8.4 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_10s_01 | 6.1 | 3.7 | 14.0 | 10.0 | 90.3 | 90.3 | -11.0 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_10s_02 | 33.3 | 9.7 | 8.0 | 15.0 | 92.0 | 96.0 | -10.9 | 8.2% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_10s_02 | 12.1 | 4.6 | 9.0 | 15.5 | 90.0 | 93.3 | -14.3 | 8.2% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_10s_02 | 21.2 | 8.7 | 8.0 | 16.5 | 85.7 | 89.3 | -18.3 | 8.2% | 1.061 | 10.94s |
+| paprika_ct2_fp16_acoustic | karalius_10s_02 | 18.2 | 7.1 | 8.0 | 16.5 | 89.3 | 92.9 | -15.6 | 8.2% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_10s_02 | 72.7 | 25.0 | 14.0 | 15.0 | 100.0 | 100.0 | -13.0 | 8.2% | N/A | N/A |
+| azuolas_acoustic | karalius_10s_02 | 21.2 | 8.7 | 14.5 | 15.0 | 89.3 | 96.4 | -10.7 | 8.2% | N/A | N/A |
+| turbo_acoustic | karalius_10s_02 | 24.2 | 7.7 | 8.0 | 16.0 | 92.0 | 96.0 | -11.6 | 8.2% | N/A | N/A |
+| svogunas_acoustic | karalius_10s_02 | 24.2 | 8.7 | 9.0 | 15.5 | 88.5 | 96.2 | -11.9 | 8.2% | N/A | N/A |
+| lt_ausys_acoustic | karalius_10s_02 | 21.2 | 7.7 | 8.0 | 17.0 | 88.9 | 92.6 | -19.1 | 6.5% | N/A | N/A |
+| upelis_acoustic | karalius_10s_02 | 9.1 | 5.6 | 9.0 | 18.5 | 83.3 | 90.0 | +10.7 | 75.6% | N/A | N/A |
+| paprika_refined | karalius_10s_02 | 33.3 | 9.7 | 10.0 | 23.0 | 72.0 | 76.0 | -20.0 | 4.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_10s_02 | 12.1 | 4.6 | 10.0 | 22.5 | 66.7 | 70.0 | -25.9 | 4.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_10s_02 | 21.2 | 8.7 | 9.5 | 26.5 | 67.9 | 71.4 | -28.0 | 4.0% | 1.061 | 10.94s |
+| paprika_ct2_fp16_refined | karalius_10s_02 | 18.2 | 7.1 | 9.5 | 26.5 | 67.9 | 71.4 | -27.3 | 4.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_10s_02 | 72.7 | 25.0 | 9.0 | 23.0 | 77.8 | 77.8 | -26.0 | 4.0% | N/A | N/A |
+| azuolas_refined | karalius_10s_02 | 21.2 | 8.7 | 11.0 | 22.5 | 71.4 | 75.0 | -19.5 | 4.0% | N/A | N/A |
+| turbo_refined | karalius_10s_02 | 24.2 | 7.7 | 9.0 | 23.0 | 72.0 | 76.0 | -20.7 | 4.0% | N/A | N/A |
+| svogunas_refined | karalius_10s_02 | 24.2 | 8.7 | 10.0 | 26.5 | 73.1 | 76.9 | -20.6 | 4.0% | N/A | N/A |
+| lt_ausys_refined | karalius_10s_02 | 21.2 | 7.7 | 10.0 | 23.0 | 74.1 | 74.1 | -30.0 | 2.3% | N/A | N/A |
+| upelis_refined | karalius_10s_02 | 9.1 | 5.6 | 10.0 | 30.0 | 66.7 | 70.0 | -1.0 | 71.5% | N/A | N/A |
+| paprika_acoustic | karalius_10s_03 | 23.3 | 8.2 | 15.5 | 20.0 | 79.2 | 79.2 | -25.3 | 3.4% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_10s_03 | 6.7 | 1.2 | 16.5 | 19.0 | 82.1 | 82.1 | -23.0 | 3.4% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_10s_03 | 6.7 | 1.2 | 16.5 | 19.0 | 82.1 | 82.1 | -23.0 | 3.4% | 1.085 | 11.09s |
+| paprika_ct2_fp16_acoustic | karalius_10s_03 | 10.0 | 2.9 | 17.0 | 20.0 | 81.5 | 81.5 | -23.7 | 3.4% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_10s_03 | 46.7 | 17.0 | 20.5 | 21.0 | 75.0 | 75.0 | -30.5 | 3.4% | N/A | N/A |
+| azuolas_acoustic | karalius_10s_03 | 83.3 | 70.2 | 15.0 | 21.0 | 60.0 | 60.0 | -39.2 | 49.6% | N/A | N/A |
+| turbo_acoustic | karalius_10s_03 | 36.7 | 16.4 | 19.0 | 18.0 | 78.9 | 78.9 | -15.4 | 26.4% | N/A | N/A |
+| svogunas_acoustic | karalius_10s_03 | 20.0 | 7.0 | 15.0 | 18.0 | 84.0 | 84.0 | -21.0 | 3.4% | N/A | N/A |
+| lt_ausys_acoustic | karalius_10s_03 | 10.0 | 3.5 | 16.5 | 19.0 | 82.1 | 82.1 | -23.0 | 3.4% | N/A | N/A |
+| upelis_acoustic | karalius_10s_03 | 0.0 | 0.0 | 16.5 | 17.0 | 83.3 | 83.3 | -22.0 | 3.4% | N/A | N/A |
+| paprika_refined | karalius_10s_03 | 23.3 | 8.2 | 13.5 | 25.0 | 70.8 | 70.8 | -37.3 | 3.3% | N/A | N/A |
+| paprika_ct2_refined | karalius_10s_03 | 6.7 | 1.2 | 14.5 | 29.0 | 67.9 | 67.9 | -39.7 | 3.3% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_10s_03 | 6.7 | 1.2 | 14.5 | 29.0 | 67.9 | 67.9 | -39.7 | 3.3% | 1.085 | 11.09s |
+| paprika_ct2_fp16_refined | karalius_10s_03 | 10.0 | 2.9 | 15.0 | 29.0 | 66.7 | 66.7 | -39.3 | 3.3% | N/A | N/A |
+| whisper_small_lt_refined | karalius_10s_03 | 46.7 | 17.0 | 18.5 | 33.0 | 56.2 | 56.2 | -45.1 | 3.3% | N/A | N/A |
+| azuolas_refined | karalius_10s_03 | 83.3 | 70.2 | 13.0 | 58.0 | 40.0 | 40.0 | -58.8 | 49.6% | N/A | N/A |
+| turbo_refined | karalius_10s_03 | 36.7 | 16.4 | 17.0 | 22.0 | 68.4 | 73.7 | -26.7 | 26.4% | N/A | N/A |
+| svogunas_refined | karalius_10s_03 | 20.0 | 7.0 | 13.0 | 22.0 | 76.0 | 76.0 | -35.2 | 3.3% | N/A | N/A |
+| lt_ausys_refined | karalius_10s_03 | 10.0 | 3.5 | 14.5 | 29.0 | 67.9 | 67.9 | -39.7 | 3.3% | N/A | N/A |
+| upelis_refined | karalius_10s_03 | 0.0 | 0.0 | 14.5 | 28.5 | 70.0 | 70.0 | -37.3 | 3.3% | N/A | N/A |
+| paprika_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | 50.0 | -64.8 | 1.1% | 0.586 | 5.75s |
+| paprika_ct2_fp16_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_10s_04 | 70.6 | 31.7 | 28.0 | 92.0 | 20.0 | 20.0 | -98.8 | 0.6% | N/A | N/A |
+| azuolas_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
+| turbo_acoustic | karalius_10s_04 | 17.6 | 5.9 | 16.5 | 31.5 | 57.1 | 57.1 | -48.5 | 1.1% | N/A | N/A |
+| svogunas_acoustic | karalius_10s_04 | 11.8 | 4.0 | 16.5 | 42.0 | 50.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
+| lt_ausys_acoustic | karalius_10s_04 | 17.6 | 3.0 | 16.5 | 42.0 | 50.0 | 50.0 | -64.8 | 1.1% | N/A | N/A |
+| upelis_acoustic | karalius_10s_04 | 11.8 | 4.0 | 15.0 | 35.0 | 53.3 | 53.3 | -50.6 | 1.1% | N/A | N/A |
+| paprika_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | 43.8 | -85.8 | 0.8% | N/A | N/A |
+| paprika_ct2_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | 43.8 | -85.8 | 0.8% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | 43.8 | -85.8 | 0.8% | 0.585 | 5.75s |
+| paprika_ct2_fp16_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | 43.8 | -85.8 | 0.8% | N/A | N/A |
+| whisper_small_lt_refined | karalius_10s_04 | 70.6 | 31.7 | 28.0 | 137.0 | 20.0 | 20.0 | -127.4 | 0.3% | N/A | N/A |
+| azuolas_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | 43.8 | -85.8 | 0.8% | N/A | N/A |
+| turbo_refined | karalius_10s_04 | 17.6 | 5.9 | 29.5 | 47.5 | 50.0 | 50.0 | -66.1 | 0.8% | N/A | N/A |
+| svogunas_refined | karalius_10s_04 | 11.8 | 4.0 | 29.5 | 57.5 | 43.8 | 43.8 | -85.8 | 0.8% | N/A | N/A |
+| lt_ausys_refined | karalius_10s_04 | 17.6 | 3.0 | 29.5 | 57.5 | 43.8 | 43.8 | -85.8 | 0.8% | N/A | N/A |
+| upelis_refined | karalius_10s_04 | 11.8 | 4.0 | 28.0 | 54.0 | 46.7 | 46.7 | -69.9 | 0.8% | N/A | N/A |
+| paprika_acoustic | karalius_10s_05 | 15.8 | 2.4 | 16.5 | 27.5 | 62.5 | 68.8 | -54.9 | 5.6% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_10s_05 | 0.0 | 0.0 | 15.0 | 26.0 | 63.2 | 73.7 | -42.4 | 5.6% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_10s_05 | 10.5 | 1.6 | 15.0 | 26.0 | 64.7 | 70.6 | -53.2 | 5.6% | 0.708 | 7.51s |
+| paprika_ct2_fp16_acoustic | karalius_10s_05 | 10.5 | 1.6 | 15.0 | 26.0 | 64.7 | 70.6 | -53.2 | 5.6% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_10s_05 | 36.8 | 11.2 | 15.0 | 25.5 | 66.7 | 75.0 | -35.8 | 2.5% | N/A | N/A |
+| azuolas_acoustic | karalius_10s_05 | 10.5 | 8.8 | 18.0 | 26.0 | 64.7 | 76.5 | -38.4 | 5.6% | N/A | N/A |
+| turbo_acoustic | karalius_10s_05 | 21.1 | 5.6 | 15.0 | 29.0 | 60.0 | 66.7 | -58.3 | 2.5% | N/A | N/A |
+| svogunas_acoustic | karalius_10s_05 | 15.8 | 3.2 | 16.5 | 27.5 | 62.5 | 68.8 | -54.9 | 4.8% | N/A | N/A |
+| lt_ausys_acoustic | karalius_10s_05 | 0.0 | 0.0 | 15.0 | 26.0 | 63.2 | 73.7 | -42.4 | 5.6% | N/A | N/A |
+| upelis_acoustic | karalius_10s_05 | 0.0 | 0.0 | 15.0 | 26.0 | 63.2 | 73.7 | -42.4 | 5.6% | N/A | N/A |
+| paprika_refined | karalius_10s_05 | 15.8 | 2.4 | 17.5 | 37.0 | 50.0 | 56.2 | -68.6 | 5.2% | N/A | N/A |
+| paprika_ct2_refined | karalius_10s_05 | 0.0 | 0.0 | 17.0 | 35.0 | 52.6 | 63.2 | -54.1 | 5.2% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_10s_05 | 10.5 | 1.6 | 17.0 | 35.0 | 52.9 | 58.8 | -65.5 | 5.2% | 0.708 | 7.51s |
+| paprika_ct2_fp16_refined | karalius_10s_05 | 10.5 | 1.6 | 17.0 | 35.0 | 52.9 | 58.8 | -65.5 | 5.2% | N/A | N/A |
+| whisper_small_lt_refined | karalius_10s_05 | 36.8 | 11.2 | 21.5 | 31.5 | 58.3 | 66.7 | -47.4 | 2.1% | N/A | N/A |
+| azuolas_refined | karalius_10s_05 | 10.5 | 8.8 | 18.0 | 35.0 | 52.9 | 64.7 | -49.4 | 5.2% | N/A | N/A |
+| turbo_refined | karalius_10s_05 | 21.1 | 5.6 | 18.0 | 39.0 | 46.7 | 53.3 | -73.7 | 2.1% | N/A | N/A |
+| svogunas_refined | karalius_10s_05 | 15.8 | 3.2 | 17.5 | 37.0 | 50.0 | 56.2 | -68.6 | 4.4% | N/A | N/A |
+| lt_ausys_refined | karalius_10s_05 | 0.0 | 0.0 | 17.0 | 35.0 | 52.6 | 63.2 | -54.1 | 5.2% | N/A | N/A |
+| upelis_refined | karalius_10s_05 | 0.0 | 0.0 | 17.0 | 35.0 | 52.6 | 63.2 | -54.1 | 5.2% | N/A | N/A |
+| paprika_acoustic | karalius_prof_01 | 0.0 | 0.0 | 17.0 | 28.0 | 90.9 | 90.9 | -27.9 | 2.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_01 | 0.0 | 0.0 | 17.0 | 28.0 | 90.9 | 90.9 | -27.9 | 2.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_prof_01 | 18.2 | 1.4 | 9.0 | 26.0 | 88.9 | 88.9 | -26.7 | 2.0% | 0.783 | 4.71s |
+| paprika_ct2_fp16_acoustic | karalius_prof_01 | 0.0 | 0.0 | 17.0 | 28.0 | 90.9 | 90.9 | -27.9 | 2.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_01 | 63.6 | 17.8 | 13.0 | 18.5 | 75.0 | 75.0 | -31.2 | 2.0% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_01 | 9.1 | 2.7 | 18.0 | 27.0 | 90.0 | 90.0 | -26.8 | 2.0% | N/A | N/A |
+| turbo_acoustic | karalius_prof_01 | 45.5 | 8.2 | 14.0 | 22.0 | 100.0 | 100.0 | -17.5 | 2.0% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_01 | 27.3 | 2.7 | 9.0 | 22.5 | 87.5 | 87.5 | -26.0 | 2.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_01 | 0.0 | 0.0 | 17.0 | 28.0 | 90.9 | 90.9 | -27.9 | 2.0% | N/A | N/A |
+| upelis_acoustic | karalius_prof_01 | 9.1 | 1.4 | 13.0 | 27.0 | 90.0 | 90.0 | -27.5 | 2.0% | N/A | N/A |
+| paprika_refined | karalius_prof_01 | 0.0 | 0.0 | 19.0 | 39.0 | 54.5 | 54.5 | -43.7 | 2.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_01 | 0.0 | 0.0 | 19.0 | 39.0 | 54.5 | 54.5 | -43.7 | 2.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_prof_01 | 18.2 | 1.4 | 18.0 | 39.0 | 55.6 | 55.6 | -39.8 | 2.0% | 0.782 | 4.71s |
+| paprika_ct2_fp16_refined | karalius_prof_01 | 0.0 | 0.0 | 19.0 | 39.0 | 54.5 | 54.5 | -43.7 | 2.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_01 | 63.6 | 17.8 | 14.5 | 44.5 | 50.0 | 50.0 | -47.5 | 2.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_01 | 9.1 | 2.7 | 19.0 | 46.5 | 50.0 | 50.0 | -44.2 | 2.0% | N/A | N/A |
+| turbo_refined | karalius_prof_01 | 45.5 | 8.2 | 18.5 | 46.5 | 50.0 | 50.0 | -37.2 | 2.0% | N/A | N/A |
+| svogunas_refined | karalius_prof_01 | 27.3 | 2.7 | 15.5 | 47.5 | 50.0 | 50.0 | -40.7 | 2.0% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_01 | 0.0 | 0.0 | 19.0 | 39.0 | 54.5 | 54.5 | -43.7 | 2.0% | N/A | N/A |
+| upelis_refined | karalius_prof_01 | 9.1 | 1.4 | 18.5 | 47.5 | 50.0 | 50.0 | -44.9 | 2.0% | N/A | N/A |
+| paprika_acoustic | orlauskas_prof_02 | 14.3 | 5.0 | 11.0 | 9.0 | 100.0 | 100.0 | -0.5 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | orlauskas_prof_02 | 14.3 | 3.8 | 11.0 | 9.0 | 100.0 | 100.0 | -0.5 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | orlauskas_prof_02 | 14.3 | 5.0 | 11.0 | 9.0 | 100.0 | 100.0 | -0.5 | 0.0% | 1.946 | 6.19s |
+| paprika_ct2_fp16_acoustic | orlauskas_prof_02 | 14.3 | 5.0 | 11.0 | 9.0 | 100.0 | 100.0 | -0.5 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | orlauskas_prof_02 | 71.4 | 22.5 | 11.0 | 10.0 | 100.0 | 100.0 | +6.3 | 0.0% | N/A | N/A |
+| azuolas_acoustic | orlauskas_prof_02 | 7.1 | 2.5 | 11.0 | 10.0 | 100.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
+| turbo_acoustic | orlauskas_prof_02 | 35.7 | 10.0 | 11.0 | 10.0 | 100.0 | 100.0 | -0.3 | 0.0% | N/A | N/A |
+| svogunas_acoustic | orlauskas_prof_02 | 14.3 | 7.5 | 11.0 | 9.0 | 100.0 | 100.0 | -0.5 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | orlauskas_prof_02 | 7.1 | 2.5 | 11.0 | 10.0 | 100.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
+| upelis_acoustic | orlauskas_prof_02 | 7.1 | 2.5 | 11.0 | 10.0 | 100.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
+| paprika_refined | orlauskas_prof_02 | 14.3 | 5.0 | 11.5 | 15.5 | 91.7 | 100.0 | +0.1 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | orlauskas_prof_02 | 14.3 | 3.8 | 11.5 | 15.5 | 91.7 | 100.0 | +0.1 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | orlauskas_prof_02 | 14.3 | 5.0 | 11.5 | 15.5 | 91.7 | 100.0 | +0.1 | 0.0% | 1.945 | 6.19s |
+| paprika_ct2_fp16_refined | orlauskas_prof_02 | 14.3 | 5.0 | 11.5 | 15.5 | 91.7 | 100.0 | +0.1 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | orlauskas_prof_02 | 71.4 | 22.5 | 13.0 | 18.5 | 100.0 | 100.0 | +4.3 | 0.0% | N/A | N/A |
+| azuolas_refined | orlauskas_prof_02 | 7.1 | 2.5 | 13.0 | 17.0 | 92.3 | 100.0 | -1.5 | 0.0% | N/A | N/A |
+| turbo_refined | orlauskas_prof_02 | 35.7 | 10.0 | 13.0 | 17.0 | 88.9 | 100.0 | +0.9 | 0.0% | N/A | N/A |
+| svogunas_refined | orlauskas_prof_02 | 14.3 | 7.5 | 11.5 | 15.5 | 91.7 | 100.0 | +0.1 | 0.0% | N/A | N/A |
+| lt_ausys_refined | orlauskas_prof_02 | 7.1 | 2.5 | 13.0 | 17.0 | 92.3 | 100.0 | -1.5 | 0.0% | N/A | N/A |
+| upelis_refined | orlauskas_prof_02 | 7.1 | 2.5 | 13.0 | 17.0 | 92.3 | 100.0 | -1.5 | 0.0% | N/A | N/A |
+| paprika_acoustic | orlauskas_prof_03 | 13.3 | 2.3 | 8.0 | 14.0 | 92.3 | 92.3 | -27.1 | 1.7% | N/A | N/A |
+| paprika_ct2_acoustic | orlauskas_prof_03 | 26.7 | 5.8 | 0.0 | 16.0 | 90.9 | 90.9 | -31.0 | 1.7% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | orlauskas_prof_03 | 20.0 | 3.5 | 4.0 | 15.0 | 91.7 | 91.7 | -28.4 | 1.7% | 0.803 | 4.03s |
+| paprika_ct2_fp16_acoustic | orlauskas_prof_03 | 13.3 | 2.3 | 8.0 | 14.0 | 92.3 | 92.3 | -27.1 | 1.7% | N/A | N/A |
+| whisper_small_lt_acoustic | orlauskas_prof_03 | 66.7 | 18.4 | 14.0 | 12.0 | 100.0 | 100.0 | -13.2 | 1.7% | N/A | N/A |
+| azuolas_acoustic | orlauskas_prof_03 | 6.7 | 2.3 | 8.0 | 14.0 | 86.7 | 86.7 | -21.3 | 1.7% | N/A | N/A |
+| turbo_acoustic | orlauskas_prof_03 | 40.0 | 9.2 | 0.0 | 32.0 | 77.8 | 88.9 | -28.4 | 1.7% | N/A | N/A |
+| svogunas_acoustic | orlauskas_prof_03 | 20.0 | 3.5 | 4.0 | 15.0 | 91.7 | 91.7 | -28.4 | 1.7% | N/A | N/A |
+| lt_ausys_acoustic | orlauskas_prof_03 | 6.7 | 1.1 | 8.0 | 13.0 | 85.7 | 85.7 | -25.7 | 1.7% | N/A | N/A |
+| upelis_acoustic | orlauskas_prof_03 | 0.0 | 0.0 | 8.0 | 14.0 | 86.7 | 86.7 | -21.3 | 1.7% | N/A | N/A |
+| paprika_refined | orlauskas_prof_03 | 13.3 | 2.3 | 6.0 | 21.0 | 84.6 | 84.6 | -36.2 | 1.6% | N/A | N/A |
+| paprika_ct2_refined | orlauskas_prof_03 | 26.7 | 5.8 | 6.0 | 33.0 | 81.8 | 81.8 | -41.8 | 1.6% | N/A | N/A |
+| paprika_ct2_prompt_refined | orlauskas_prof_03 | 20.0 | 3.5 | 6.0 | 24.0 | 83.3 | 83.3 | -37.5 | 1.6% | 0.803 | 4.03s |
+| paprika_ct2_fp16_refined | orlauskas_prof_03 | 13.3 | 2.3 | 6.0 | 21.0 | 84.6 | 84.6 | -36.2 | 1.6% | N/A | N/A |
+| whisper_small_lt_refined | orlauskas_prof_03 | 66.7 | 18.4 | 13.0 | 15.0 | 80.0 | 80.0 | -13.8 | 1.6% | N/A | N/A |
+| azuolas_refined | orlauskas_prof_03 | 6.7 | 2.3 | 8.0 | 21.0 | 80.0 | 80.0 | -29.1 | 1.6% | N/A | N/A |
+| turbo_refined | orlauskas_prof_03 | 40.0 | 9.2 | 6.0 | 33.0 | 77.8 | 77.8 | -48.8 | 1.6% | N/A | N/A |
+| svogunas_refined | orlauskas_prof_03 | 20.0 | 3.5 | 6.0 | 24.0 | 83.3 | 83.3 | -37.5 | 1.6% | N/A | N/A |
+| lt_ausys_refined | orlauskas_prof_03 | 6.7 | 1.1 | 7.0 | 18.5 | 78.6 | 78.6 | -34.8 | 1.6% | N/A | N/A |
+| upelis_refined | orlauskas_prof_03 | 0.0 | 0.0 | 8.0 | 21.0 | 80.0 | 80.0 | -29.1 | 1.6% | N/A | N/A |
+| paprika_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 9.0 | 12.0 | 100.0 | 100.0 | -6.9 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 9.0 | 12.0 | 100.0 | 100.0 | -6.9 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 9.0 | 12.0 | 100.0 | 100.0 | -6.9 | 0.0% | 1.096 | 4.02s |
+| paprika_ct2_fp16_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 9.0 | 12.0 | 100.0 | 100.0 | -6.9 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | orlauskas_prof_04 | 80.0 | 33.3 | 20.0 | 8.5 | 100.0 | 100.0 | +3.5 | 0.0% | N/A | N/A |
+| azuolas_acoustic | orlauskas_prof_04 | 30.0 | 5.0 | 9.0 | 12.0 | 100.0 | 100.0 | -8.3 | 0.0% | N/A | N/A |
+| turbo_acoustic | orlauskas_prof_04 | 40.0 | 21.7 | 1.0 | 12.0 | 100.0 | 100.0 | -8.3 | 0.0% | N/A | N/A |
+| svogunas_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 9.0 | 12.0 | 100.0 | 100.0 | -6.9 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 19.5 | 11.0 | 87.5 | 87.5 | -6.0 | 0.0% | N/A | N/A |
+| upelis_acoustic | orlauskas_prof_04 | 20.0 | 6.7 | 11.5 | 14.0 | 87.5 | 87.5 | -9.2 | 0.0% | N/A | N/A |
+| paprika_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.0 | 23.0 | 77.8 | 77.8 | -31.2 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.0 | 23.0 | 77.8 | 77.8 | -31.2 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.0 | 23.0 | 77.8 | 77.8 | -31.2 | 0.0% | 1.095 | 4.02s |
+| paprika_ct2_fp16_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.0 | 23.0 | 77.8 | 77.8 | -31.2 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | orlauskas_prof_04 | 80.0 | 33.3 | 19.5 | 25.0 | 100.0 | 100.0 | -25.0 | 0.0% | N/A | N/A |
+| azuolas_refined | orlauskas_prof_04 | 30.0 | 5.0 | 24.0 | 23.0 | 71.4 | 71.4 | -33.4 | 0.0% | N/A | N/A |
+| turbo_refined | orlauskas_prof_04 | 40.0 | 21.7 | 24.0 | 23.0 | 71.4 | 71.4 | -33.4 | 0.0% | N/A | N/A |
+| svogunas_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.0 | 23.0 | 77.8 | 77.8 | -31.2 | 0.0% | N/A | N/A |
+| lt_ausys_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.5 | 21.0 | 50.0 | 50.0 | -31.5 | 0.0% | N/A | N/A |
+| upelis_refined | orlauskas_prof_04 | 20.0 | 6.7 | 26.5 | 21.0 | 62.5 | 62.5 | -31.2 | 0.0% | N/A | N/A |
+| paprika_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | 62.5 | -44.7 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | 62.5 | -44.7 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | 62.5 | -44.7 | 0.0% | 2.022 | 5.91s |
+| paprika_ct2_fp16_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | 62.5 | -44.7 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | orlauskas_prof_05 | 25.0 | 5.4 | 15.5 | 22.5 | 66.7 | 66.7 | -40.7 | 0.0% | N/A | N/A |
+| azuolas_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | 62.5 | -44.7 | 0.0% | N/A | N/A |
+| turbo_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | 62.5 | -44.7 | 0.0% | N/A | N/A |
+| svogunas_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | 62.5 | -44.7 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | 62.5 | -44.7 | 0.0% | N/A | N/A |
+| upelis_acoustic | orlauskas_prof_05 | 0.0 | 0.0 | 6.0 | 28.0 | 62.5 | 62.5 | -44.7 | 0.0% | N/A | N/A |
+| paprika_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | 37.5 | -81.6 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | 37.5 | -81.6 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | 37.5 | -81.6 | 0.0% | 2.021 | 5.91s |
+| paprika_ct2_fp16_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | 37.5 | -81.6 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | orlauskas_prof_05 | 25.0 | 5.4 | 15.5 | 55.5 | 33.3 | 50.0 | -75.3 | 0.0% | N/A | N/A |
+| azuolas_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | 37.5 | -81.6 | 0.0% | N/A | N/A |
+| turbo_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | 37.5 | -81.6 | 0.0% | N/A | N/A |
+| svogunas_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | 37.5 | -81.6 | 0.0% | N/A | N/A |
+| lt_ausys_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | 37.5 | -81.6 | 0.0% | N/A | N/A |
+| upelis_refined | orlauskas_prof_05 | 0.0 | 0.0 | 22.5 | 64.5 | 25.0 | 37.5 | -81.6 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_prof_02 | 26.7 | 5.6 | 15.0 | 9.0 | 90.9 | 100.0 | -3.0 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_02 | 13.3 | 1.9 | 5.0 | 4.0 | 92.3 | 100.0 | -3.2 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_prof_02 | 0.0 | 0.0 | 5.0 | 7.0 | 93.3 | 100.0 | -2.1 | 0.0% | 2.366 | 12.42s |
+| paprika_ct2_fp16_acoustic | karalius_prof_02 | 13.3 | 1.9 | 5.0 | 4.0 | 92.3 | 100.0 | -3.2 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_02 | 60.0 | 14.8 | 16.0 | 10.0 | 83.3 | 100.0 | -10.5 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_02 | 53.3 | 41.7 | 15.0 | 16.0 | 85.7 | 100.0 | -6.1 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_prof_02 | 33.3 | 11.1 | 10.0 | 3.5 | 90.0 | 100.0 | -4.4 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_02 | 40.0 | 8.3 | 15.5 | 12.5 | 90.0 | 100.0 | -3.3 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_02 | 13.3 | 2.8 | 5.0 | 4.0 | 92.3 | 100.0 | -3.2 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_prof_02 | 13.3 | 1.9 | 5.0 | 4.0 | 92.3 | 100.0 | -3.2 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_prof_02 | 26.7 | 5.6 | 9.0 | 26.0 | 72.7 | 90.9 | -14.8 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_02 | 13.3 | 1.9 | 2.0 | 24.0 | 84.6 | 92.3 | -8.9 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_prof_02 | 0.0 | 0.0 | 5.0 | 23.0 | 80.0 | 93.3 | -9.5 | 0.0% | 2.366 | 12.42s |
+| paprika_ct2_fp16_refined | karalius_prof_02 | 13.3 | 1.9 | 2.0 | 24.0 | 84.6 | 92.3 | -8.9 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_02 | 60.0 | 14.8 | 13.0 | 28.5 | 66.7 | 83.3 | -16.5 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_02 | 53.3 | 41.7 | 9.0 | 26.0 | 71.4 | 85.7 | -17.3 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_prof_02 | 33.3 | 11.1 | 7.0 | 28.0 | 80.0 | 90.0 | -14.7 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_prof_02 | 40.0 | 8.3 | 9.5 | 25.0 | 70.0 | 90.0 | -19.3 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_02 | 13.3 | 2.8 | 2.0 | 24.0 | 84.6 | 92.3 | -8.9 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_prof_02 | 13.3 | 1.9 | 2.0 | 24.0 | 84.6 | 92.3 | -8.9 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_prof_03 | 0.0 | 0.0 | 8.5 | 4.0 | 100.0 | 100.0 | -11.6 | 3.1% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_03 | 6.2 | 1.2 | 7.0 | 3.0 | 100.0 | 100.0 | -11.2 | 3.1% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_prof_03 | 0.0 | 0.0 | 8.5 | 4.0 | 100.0 | 100.0 | -11.6 | 3.1% | 2.326 | 13.14s |
+| paprika_ct2_fp16_acoustic | karalius_prof_03 | 6.2 | 1.2 | 7.0 | 3.0 | 100.0 | 100.0 | -11.2 | 3.1% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_03 | 62.5 | 33.7 | 8.5 | 7.5 | 83.3 | 83.3 | +161.7 | 51.1% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_03 | 0.0 | 0.0 | 8.5 | 4.0 | 100.0 | 100.0 | -11.6 | 3.1% | N/A | N/A |
+| turbo_acoustic | karalius_prof_03 | 12.5 | 1.2 | 7.0 | 4.0 | 100.0 | 100.0 | -12.0 | 3.1% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_03 | 18.8 | 4.8 | 8.5 | 1.5 | 100.0 | 100.0 | -9.4 | 3.1% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_03 | 6.2 | 2.4 | 7.0 | 3.0 | 100.0 | 100.0 | -11.2 | 3.1% | N/A | N/A |
+| upelis_acoustic | karalius_prof_03 | 0.0 | 0.0 | 8.5 | 4.0 | 100.0 | 100.0 | -11.6 | 3.1% | N/A | N/A |
+| paprika_refined | karalius_prof_03 | 0.0 | 0.0 | 11.0 | 8.5 | 100.0 | 100.0 | -12.9 | 1.9% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_03 | 6.2 | 1.2 | 10.0 | 8.0 | 100.0 | 100.0 | -12.6 | 1.9% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_prof_03 | 0.0 | 0.0 | 11.0 | 8.5 | 100.0 | 100.0 | -12.9 | 1.9% | 2.326 | 13.14s |
+| paprika_ct2_fp16_refined | karalius_prof_03 | 6.2 | 1.2 | 10.0 | 8.0 | 100.0 | 100.0 | -12.6 | 1.9% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_03 | 62.5 | 33.7 | 6.5 | 30.0 | 83.3 | 83.3 | +143.8 | 50.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_03 | 0.0 | 0.0 | 11.0 | 8.5 | 100.0 | 100.0 | -12.9 | 1.9% | N/A | N/A |
+| turbo_refined | karalius_prof_03 | 12.5 | 1.2 | 10.0 | 8.5 | 100.0 | 100.0 | -13.4 | 1.9% | N/A | N/A |
+| svogunas_refined | karalius_prof_03 | 18.8 | 4.8 | 10.0 | 8.0 | 100.0 | 100.0 | -10.9 | 1.9% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_03 | 6.2 | 2.4 | 10.0 | 8.0 | 100.0 | 100.0 | -12.6 | 1.9% | N/A | N/A |
+| upelis_refined | karalius_prof_03 | 0.0 | 0.0 | 11.0 | 8.5 | 100.0 | 100.0 | -12.9 | 1.9% | N/A | N/A |
+| paprika_acoustic | karalius_prof_04 | 6.2 | 1.1 | 5.0 | 5.0 | 100.0 | 100.0 | -1.3 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 5.0 | 100.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_04 | 6.2 | 4.4 | 5.0 | 5.0 | 100.0 | 100.0 | -1.1 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_04 | 50.0 | 20.9 | 5.0 | 5.0 | 100.0 | 100.0 | +6.0 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_04 | 6.2 | 2.2 | 5.0 | 5.0 | 100.0 | 100.0 | -1.3 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_prof_04 | 25.0 | 14.3 | 5.0 | 4.5 | 100.0 | 100.0 | -1.7 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 5.0 | 100.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 5.0 | 100.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 5.0 | 100.0 | 100.0 | -1.2 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_prof_04 | 6.2 | 1.1 | 5.0 | 15.0 | 100.0 | 100.0 | -7.6 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 15.0 | 100.0 | 100.0 | -7.1 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_04 | 6.2 | 4.4 | 5.0 | 15.0 | 100.0 | 100.0 | -6.6 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_04 | 50.0 | 20.9 | 5.0 | 15.0 | 100.0 | 100.0 | -2.7 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_04 | 6.2 | 2.2 | 5.0 | 15.0 | 100.0 | 100.0 | -7.6 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_prof_04 | 25.0 | 14.3 | 5.0 | 15.0 | 100.0 | 100.0 | -12.8 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 15.0 | 100.0 | 100.0 | -7.1 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 15.0 | 100.0 | 100.0 | -7.1 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_prof_04 | 0.0 | 0.0 | 5.0 | 15.0 | 100.0 | 100.0 | -7.1 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_prof_05 | 7.7 | 2.2 | 30.5 | 24.5 | 66.7 | 91.7 | +1.3 | 0.4% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_05 | 15.4 | 4.3 | 30.5 | 24.5 | 66.7 | 91.7 | +1.3 | 0.4% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 24.0 | 72.7 | 90.9 | -8.5 | 0.4% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_05 | 69.2 | 17.4 | 42.0 | 27.0 | 60.0 | 80.0 | -17.8 | 0.4% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_05 | 15.4 | 4.3 | 14.0 | 25.0 | 72.7 | 90.9 | -9.8 | 0.4% | N/A | N/A |
+| turbo_acoustic | karalius_prof_05 | 23.1 | 4.3 | 40.5 | 26.0 | 60.0 | 90.0 | +2.9 | 0.4% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 24.0 | 72.7 | 90.9 | -8.5 | 0.4% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 24.0 | 72.7 | 90.9 | -8.5 | 0.4% | N/A | N/A |
+| upelis_acoustic | karalius_prof_05 | 23.1 | 9.8 | 13.0 | 24.5 | 80.0 | 90.0 | -13.5 | 0.4% | N/A | N/A |
+| paprika_refined | karalius_prof_05 | 7.7 | 2.2 | 37.0 | 34.5 | 58.3 | 75.0 | -18.3 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_05 | 15.4 | 4.3 | 37.0 | 34.5 | 58.3 | 75.0 | -18.3 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 32.0 | 63.6 | 72.7 | -26.1 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_05 | 69.2 | 17.4 | 52.0 | 46.0 | 40.0 | 40.0 | -39.2 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_05 | 15.4 | 4.3 | 35.0 | 32.0 | 63.6 | 72.7 | -26.1 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_prof_05 | 23.1 | 4.3 | 44.0 | 37.5 | 50.0 | 70.0 | -21.7 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 32.0 | 63.6 | 72.7 | -26.1 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_05 | 15.4 | 3.3 | 39.0 | 32.0 | 63.6 | 72.7 | -26.1 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_prof_05 | 23.1 | 9.8 | 27.5 | 34.5 | 70.0 | 80.0 | -28.4 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | 0.480 | 3.79s |
+| paprika_ct2_fp16_acoustic | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_06 | 58.8 | 16.7 | 0.0 | 0.0 | 100.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_06 | 17.6 | 5.3 | 0.0 | 0.0 | 100.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_prof_06 | 35.3 | 8.8 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_06 | 11.8 | 2.6 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_06 | 5.9 | 0.9 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_prof_06 | 11.8 | 3.5 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 7.0 | 100.0 | 100.0 | -7.9 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 7.0 | 100.0 | 100.0 | -7.9 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 7.0 | 100.0 | 100.0 | -7.9 | 0.0% | 0.480 | 3.79s |
+| paprika_ct2_fp16_refined | karalius_prof_06 | 0.0 | 0.0 | 0.0 | 7.0 | 100.0 | 100.0 | -7.9 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_06 | 58.8 | 16.7 | 1.0 | 3.0 | 100.0 | 100.0 | -12.3 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_06 | 17.6 | 5.3 | 0.5 | 8.0 | 100.0 | 100.0 | -8.7 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_prof_06 | 35.3 | 8.8 | 1.0 | 3.0 | 100.0 | 100.0 | -7.7 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_prof_06 | 11.8 | 2.6 | 1.0 | 5.0 | 100.0 | 100.0 | -8.9 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_06 | 5.9 | 0.9 | 0.5 | 7.0 | 100.0 | 100.0 | -8.1 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_prof_06 | 11.8 | 3.5 | 1.0 | 7.0 | 100.0 | 100.0 | -8.1 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_silence_01 | 0.0 | 0.0 | 78.0 | 4521.0 | 0.0 | 0.0 | +4521.0 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_silence_01 | 0.0 | 0.0 | 78.0 | 4521.0 | 0.0 | 0.0 | +4521.0 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_silence_01 | 0.0 | 0.0 | 78.0 | 4521.0 | 0.0 | 0.0 | +4521.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_silence_01 | 0.0 | 0.0 | 78.0 | 4521.0 | 0.0 | 0.0 | +4521.0 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_silence_01 | 0.0 | 0.0 | 78.0 | 4521.0 | 0.0 | 0.0 | +4521.0 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_silence_01 | 100.0 | 50.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| svogunas_acoustic | karalius_silence_01 | 1300.0 | 1875.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| lt_ausys_acoustic | karalius_silence_01 | 200.0 | 100.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| upelis_acoustic | karalius_silence_01 | 0.0 | 0.0 | 78.0 | 4521.0 | 0.0 | 0.0 | +4521.0 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_silence_01 | 0.0 | 0.0 | 53.0 | 4519.0 | 0.0 | 0.0 | +4519.0 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_silence_01 | 0.0 | 0.0 | 53.0 | 4519.0 | 0.0 | 0.0 | +4519.0 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_silence_01 | 0.0 | 0.0 | 53.0 | 4519.0 | 0.0 | 0.0 | +4519.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_silence_01 | 0.0 | 0.0 | 53.0 | 4519.0 | 0.0 | 0.0 | +4519.0 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_silence_01 | 0.0 | 0.0 | 53.0 | 4519.0 | 0.0 | 0.0 | +4519.0 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_silence_01 | 100.0 | 50.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| svogunas_refined | karalius_silence_01 | 1300.0 | 1875.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| lt_ausys_refined | karalius_silence_01 | 200.0 | 100.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| upelis_refined | karalius_silence_01 | 0.0 | 0.0 | 53.0 | 4519.0 | 0.0 | 0.0 | +4519.0 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_silence_02 | 20.0 | 12.9 | 18.0 | 5.0 | 80.0 | 80.0 | -58.8 | 0.8% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_silence_02 | 20.0 | 12.9 | 18.0 | 5.0 | 80.0 | 80.0 | -58.8 | 0.8% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_silence_02 | 40.0 | 22.6 | 39.0 | 0.0 | 66.7 | 66.7 | +4.7 | 100.0% | 0.560 | 4.12s |
+| paprika_ct2_fp16_acoustic | karalius_silence_02 | 20.0 | 12.9 | 18.0 | 5.0 | 80.0 | 80.0 | -58.8 | 0.8% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_silence_02 | 40.0 | 19.4 | 13.0 | 5.0 | 33.3 | 33.3 | -102.7 | 100.0% | N/A | N/A |
+| azuolas_acoustic | karalius_silence_02 | 20.0 | 12.9 | 18.0 | 5.0 | 80.0 | 80.0 | -58.8 | 0.8% | N/A | N/A |
+| turbo_acoustic | karalius_silence_02 | 40.0 | 51.6 | 13.0 | 5.0 | 66.7 | 66.7 | -102.7 | 9.1% | N/A | N/A |
+| svogunas_acoustic | karalius_silence_02 | 20.0 | 12.9 | 18.0 | 5.0 | 80.0 | 80.0 | -58.8 | 0.8% | N/A | N/A |
+| lt_ausys_acoustic | karalius_silence_02 | 20.0 | 29.0 | 15.5 | 2.5 | 75.0 | 75.0 | -77.0 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_silence_02 | 0.0 | 0.0 | 18.0 | 5.0 | 60.0 | 60.0 | -58.8 | 100.0% | N/A | N/A |
+| paprika_refined | karalius_silence_02 | 20.0 | 12.9 | 10.0 | 24.0 | 80.0 | 80.0 | -80.8 | 0.2% | N/A | N/A |
+| paprika_ct2_refined | karalius_silence_02 | 20.0 | 12.9 | 10.0 | 24.0 | 80.0 | 80.0 | -80.8 | 0.2% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_silence_02 | 40.0 | 22.6 | 43.0 | 1.0 | 66.7 | 66.7 | -11.0 | 100.0% | 0.560 | 4.12s |
+| paprika_ct2_fp16_refined | karalius_silence_02 | 20.0 | 12.9 | 10.0 | 24.0 | 80.0 | 80.0 | -80.8 | 0.2% | N/A | N/A |
+| whisper_small_lt_refined | karalius_silence_02 | 40.0 | 19.4 | 39.0 | 24.0 | 33.3 | 33.3 | -123.7 | 100.0% | N/A | N/A |
+| azuolas_refined | karalius_silence_02 | 20.0 | 12.9 | 10.0 | 24.0 | 80.0 | 80.0 | -80.8 | 0.2% | N/A | N/A |
+| turbo_refined | karalius_silence_02 | 40.0 | 51.6 | 6.0 | 24.0 | 66.7 | 66.7 | -123.7 | 9.1% | N/A | N/A |
+| svogunas_refined | karalius_silence_02 | 20.0 | 12.9 | 10.0 | 24.0 | 80.0 | 80.0 | -80.8 | 0.2% | N/A | N/A |
+| lt_ausys_refined | karalius_silence_02 | 20.0 | 29.0 | 22.5 | 12.5 | 75.0 | 75.0 | -93.0 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_silence_02 | 0.0 | 0.0 | 39.0 | 24.0 | 60.0 | 60.0 | -80.8 | 100.0% | N/A | N/A |
+| paprika_acoustic | karalius_silence_03 | 0.0 | 0.0 | 2408.5 | 120.0 | 25.0 | 25.0 | -1323.8 | 99.3% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_silence_03 | 0.0 | 0.0 | 2408.5 | 120.0 | 25.0 | 25.0 | -1323.8 | 99.3% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_silence_03 | 100.0 | 100.0 | N/A | N/A | N/A | N/A | N/A | N/A | 0.508 | 3.51s |
+| paprika_ct2_fp16_acoustic | karalius_silence_03 | 0.0 | 0.0 | 2408.5 | 120.0 | 25.0 | 25.0 | -1323.8 | 99.3% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_silence_03 | 100.0 | 71.4 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| azuolas_acoustic | karalius_silence_03 | 25.0 | 9.5 | 53.0 | 256.0 | 33.3 | 33.3 | -1837.3 | 3.0% | N/A | N/A |
+| turbo_acoustic | karalius_silence_03 | 25.0 | 14.3 | 4804.0 | 5243.0 | 33.3 | 33.3 | -3541.3 | 3.6% | N/A | N/A |
+| svogunas_acoustic | karalius_silence_03 | 0.0 | 0.0 | 2408.5 | 120.0 | 25.0 | 25.0 | -1323.8 | 99.3% | N/A | N/A |
+| lt_ausys_acoustic | karalius_silence_03 | 0.0 | 0.0 | 2408.5 | 120.0 | 25.0 | 25.0 | -1323.8 | 99.3% | N/A | N/A |
+| upelis_acoustic | karalius_silence_03 | 25.0 | 28.6 | 53.0 | 176.0 | 33.3 | 33.3 | -1860.7 | 3.0% | N/A | N/A |
+| paprika_refined | karalius_silence_03 | 0.0 | 0.0 | 2408.5 | 105.0 | 25.0 | 25.0 | -1316.3 | 100.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_silence_03 | 0.0 | 0.0 | 2408.5 | 105.0 | 25.0 | 25.0 | -1316.3 | 100.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_silence_03 | 100.0 | 100.0 | N/A | N/A | N/A | N/A | N/A | N/A | 0.508 | 3.51s |
+| paprika_ct2_fp16_refined | karalius_silence_03 | 0.0 | 0.0 | 2408.5 | 105.0 | 25.0 | 25.0 | -1316.3 | 100.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_silence_03 | 100.0 | 71.4 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| azuolas_refined | karalius_silence_03 | 25.0 | 9.5 | 53.0 | 226.0 | 33.3 | 33.3 | -1827.3 | 2.1% | N/A | N/A |
+| turbo_refined | karalius_silence_03 | 25.0 | 14.3 | 4804.0 | 5213.0 | 33.3 | 33.3 | -3551.7 | 2.9% | N/A | N/A |
+| svogunas_refined | karalius_silence_03 | 0.0 | 0.0 | 2408.5 | 105.0 | 25.0 | 25.0 | -1316.3 | 100.0% | N/A | N/A |
+| lt_ausys_refined | karalius_silence_03 | 0.0 | 0.0 | 2408.5 | 105.0 | 25.0 | 25.0 | -1316.3 | 100.0% | N/A | N/A |
+| upelis_refined | karalius_silence_03 | 25.0 | 28.6 | 53.0 | 146.0 | 33.3 | 33.3 | -1876.0 | 2.1% | N/A | N/A |
+| paprika_acoustic | karalius_silence_04 | 0.0 | 0.0 | 11.0 | 42.0 | 66.7 | 66.7 | -43.7 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_silence_04 | 0.0 | 0.0 | 11.0 | 42.0 | 66.7 | 66.7 | -43.7 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_silence_04 | 0.0 | 0.0 | 11.0 | 42.0 | 66.7 | 66.7 | -43.7 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_silence_04 | 33.3 | 11.8 | 17.0 | 47.5 | 50.0 | 50.0 | -47.5 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_silence_04 | 0.0 | 0.0 | 11.0 | 42.0 | 66.7 | 66.7 | -43.7 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_silence_04 | 100.0 | 64.7 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| svogunas_acoustic | karalius_silence_04 | 0.0 | 0.0 | 11.0 | 42.0 | 66.7 | 66.7 | -43.7 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_silence_04 | 33.3 | 29.4 | 17.0 | 47.5 | 50.0 | 50.0 | -47.5 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_silence_04 | 33.3 | 29.4 | 17.0 | 47.5 | 50.0 | 50.0 | -47.5 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_silence_04 | 0.0 | 0.0 | 23.0 | 69.0 | 33.3 | 33.3 | -62.7 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_silence_04 | 0.0 | 0.0 | 23.0 | 69.0 | 33.3 | 33.3 | -62.7 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_silence_04 | 0.0 | 0.0 | 23.0 | 69.0 | 33.3 | 33.3 | -62.7 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_silence_04 | 33.3 | 11.8 | 19.0 | 59.5 | 50.0 | 50.0 | -59.5 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_silence_04 | 0.0 | 0.0 | 23.0 | 69.0 | 33.3 | 33.3 | -62.7 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_silence_04 | 100.0 | 64.7 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| svogunas_refined | karalius_silence_04 | 0.0 | 0.0 | 23.0 | 69.0 | 33.3 | 33.3 | -62.7 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_silence_04 | 33.3 | 29.4 | 19.0 | 59.5 | 50.0 | 50.0 | -59.5 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_silence_04 | 33.3 | 29.4 | 19.0 | 59.5 | 50.0 | 50.0 | -59.5 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_silence_05 | 25.0 | 9.3 | 10.0 | 9.5 | 90.0 | 90.0 | -13.4 | 2.4% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_silence_05 | 33.3 | 7.0 | 14.5 | 9.5 | 87.5 | 87.5 | -14.0 | 2.9% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_silence_05 | 33.3 | 7.0 | 14.5 | 9.5 | 87.5 | 87.5 | -14.0 | 2.9% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_silence_05 | 66.7 | 18.6 | 24.0 | 23.5 | 75.0 | 75.0 | -28.0 | 2.9% | N/A | N/A |
+| azuolas_acoustic | karalius_silence_05 | 16.7 | 7.0 | 10.0 | 9.5 | 90.0 | 90.0 | -13.4 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_silence_05 | 83.3 | 65.1 | 20.0 | 18.0 | 100.0 | 100.0 | -18.0 | 2.9% | N/A | N/A |
+| svogunas_acoustic | karalius_silence_05 | 33.3 | 10.5 | 14.5 | 9.5 | 87.5 | 87.5 | -14.0 | 2.9% | N/A | N/A |
+| lt_ausys_acoustic | karalius_silence_05 | 16.7 | 5.8 | 14.0 | 9.0 | 90.9 | 90.9 | -12.3 | 2.6% | N/A | N/A |
+| upelis_acoustic | karalius_silence_05 | 33.3 | 32.6 | 18.5 | 16.5 | 62.5 | 62.5 | -27.4 | 97.0% | N/A | N/A |
+| paprika_refined | karalius_silence_05 | 25.0 | 9.3 | 16.5 | 10.5 | 90.0 | 90.0 | -19.0 | 1.4% | N/A | N/A |
+| paprika_ct2_refined | karalius_silence_05 | 33.3 | 7.0 | 21.5 | 12.0 | 87.5 | 87.5 | -21.1 | 2.1% | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_silence_05 | 33.3 | 7.0 | 21.5 | 12.0 | 87.5 | 87.5 | -21.1 | 2.1% | N/A | N/A |
+| whisper_small_lt_refined | karalius_silence_05 | 66.7 | 18.6 | 24.0 | 25.5 | 75.0 | 75.0 | -29.5 | 2.1% | N/A | N/A |
+| azuolas_refined | karalius_silence_05 | 16.7 | 7.0 | 16.5 | 10.5 | 90.0 | 90.0 | -19.0 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_silence_05 | 83.3 | 65.1 | 26.5 | 11.0 | 100.0 | 100.0 | -11.0 | 2.1% | N/A | N/A |
+| svogunas_refined | karalius_silence_05 | 33.3 | 10.5 | 21.5 | 12.0 | 87.5 | 87.5 | -21.1 | 2.1% | N/A | N/A |
+| lt_ausys_refined | karalius_silence_05 | 16.7 | 5.8 | 19.0 | 11.0 | 90.9 | 90.9 | -21.5 | 2.1% | N/A | N/A |
+| upelis_refined | karalius_silence_05 | 33.3 | 32.6 | 28.5 | 19.0 | 62.5 | 62.5 | -40.0 | 104.4% | N/A | N/A |
+| paprika_acoustic | vaziuok_nachuj | 90.5 | 40.7 | 18.0 | 0.0 | 88.9 | 100.0 | +8.9 | 20.1% | N/A | N/A |
+| paprika_ct2_acoustic | vaziuok_nachuj | 95.2 | 40.7 | 18.0 | 15.0 | 55.6 | 66.7 | +1287.0 | 20.1% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | vaziuok_nachuj | 66.7 | 33.3 | 15.5 | 11.0 | 87.5 | 87.5 | -9.4 | 21.8% | 0.216 | 3.99s |
+| paprika_ct2_fp16_acoustic | vaziuok_nachuj | 81.0 | 34.1 | 12.0 | 0.0 | 80.0 | 80.0 | -6.0 | 44.0% | N/A | N/A |
+| whisper_small_lt_acoustic | vaziuok_nachuj | 90.5 | 60.0 | 34.5 | 33.0 | 50.0 | 50.0 | -33.0 | 26.8% | N/A | N/A |
+| azuolas_acoustic | vaziuok_nachuj | 57.1 | 28.9 | 18.0 | 8.0 | 80.0 | 90.0 | +2.6 | 4.3% | N/A | N/A |
+| turbo_acoustic | vaziuok_nachuj | 85.7 | 37.8 | 42.0 | 10.0 | 33.3 | 66.7 | -27.0 | 5.2% | N/A | N/A |
+| svogunas_acoustic | vaziuok_nachuj | 81.0 | 45.9 | 13.0 | 0.0 | 80.0 | 80.0 | -18.4 | 44.0% | N/A | N/A |
+| lt_ausys_acoustic | vaziuok_nachuj | 81.0 | 45.2 | 11.5 | 7.5 | 100.0 | 100.0 | -2.8 | 4.3% | N/A | N/A |
+| upelis_acoustic | vaziuok_nachuj | 71.4 | 40.0 | 12.5 | 6.0 | 83.3 | 83.3 | +149.5 | 48.1% | N/A | N/A |
+| paprika_refined | vaziuok_nachuj | 90.5 | 40.7 | 15.0 | 30.0 | 100.0 | 100.0 | -14.2 | 18.5% | N/A | N/A |
+| paprika_ct2_refined | vaziuok_nachuj | 95.2 | 40.7 | 15.0 | 30.0 | 66.7 | 66.7 | +1262.0 | 18.5% | N/A | N/A |
+| paprika_ct2_prompt_refined | vaziuok_nachuj | 66.7 | 33.3 | 20.5 | 30.0 | 87.5 | 87.5 | -32.4 | 21.4% | 0.216 | 3.98s |
+| paprika_ct2_fp16_refined | vaziuok_nachuj | 81.0 | 34.1 | 15.0 | 30.0 | 80.0 | 80.0 | -27.8 | 43.0% | N/A | N/A |
+| whisper_small_lt_refined | vaziuok_nachuj | 90.5 | 60.0 | 34.5 | 57.5 | 50.0 | 50.0 | -57.5 | 26.2% | N/A | N/A |
+| azuolas_refined | vaziuok_nachuj | 57.1 | 28.9 | 15.0 | 30.0 | 90.0 | 90.0 | -20.4 | 1.8% | N/A | N/A |
+| turbo_refined | vaziuok_nachuj | 85.7 | 37.8 | 42.0 | 33.0 | 33.3 | 66.7 | -40.7 | 3.5% | N/A | N/A |
+| svogunas_refined | vaziuok_nachuj | 81.0 | 45.9 | 15.0 | 43.0 | 80.0 | 80.0 | -38.8 | 43.0% | N/A | N/A |
+| lt_ausys_refined | vaziuok_nachuj | 81.0 | 45.2 | 21.0 | 36.5 | 100.0 | 100.0 | -38.0 | 1.8% | N/A | N/A |
+| upelis_refined | vaziuok_nachuj | 71.4 | 40.0 | 14.5 | 36.5 | 83.3 | 83.3 | +128.5 | 47.6% | N/A | N/A |
+| paprika_acoustic | karalius_prof_07 | 63.2 | 23.4 | 16.5 | 6.5 | 87.5 | 100.0 | -7.2 | 24.4% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_07 | 36.8 | 15.9 | 17.0 | 0.0 | 92.3 | 100.0 | -3.9 | 24.4% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_prof_07 | 52.6 | 16.8 | 13.0 | 0.0 | 90.9 | 100.0 | -1.2 | 24.4% | 1.061 | 7.44s |
+| paprika_ct2_fp16_acoustic | karalius_prof_07 | 42.1 | 15.9 | 13.0 | 0.0 | 92.3 | 100.0 | -3.9 | 24.4% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_07 | 68.4 | 27.1 | 9.5 | 0.0 | 83.3 | 100.0 | +1.0 | 24.4% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_07 | 68.4 | 60.8 | 12.0 | 7.0 | 66.7 | 83.3 | +44.8 | 100.0% | N/A | N/A |
+| turbo_acoustic | karalius_prof_07 | 52.6 | 14.0 | 19.0 | 27.0 | 70.0 | 80.0 | -26.9 | 24.4% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_07 | 52.6 | 20.6 | 21.0 | 13.0 | 88.9 | 100.0 | -5.3 | 24.4% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_07 | 26.3 | 9.3 | 14.5 | 13.5 | 85.7 | 92.9 | -9.1 | 24.4% | N/A | N/A |
+| upelis_acoustic | karalius_prof_07 | 26.3 | 17.8 | 14.5 | 10.0 | 78.6 | 85.7 | +1.0 | 24.4% | N/A | N/A |
+| paprika_refined | karalius_prof_07 | 63.2 | 23.4 | 17.5 | 15.5 | 87.5 | 100.0 | -18.1 | 23.2% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_07 | 36.8 | 15.9 | 17.0 | 15.0 | 92.3 | 100.0 | -18.5 | 23.2% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_prof_07 | 52.6 | 16.8 | 21.0 | 17.0 | 90.9 | 100.0 | -19.5 | 23.2% | 1.061 | 7.44s |
+| paprika_ct2_fp16_refined | karalius_prof_07 | 42.1 | 15.9 | 17.0 | 15.0 | 92.3 | 100.0 | -18.5 | 23.2% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_07 | 68.4 | 27.1 | 13.5 | 19.5 | 83.3 | 100.0 | -18.3 | 23.2% | N/A | N/A |
+| azuolas_refined | karalius_prof_07 | 68.4 | 60.8 | 14.0 | 22.0 | 66.7 | 83.3 | +29.3 | 100.0% | N/A | N/A |
+| turbo_refined | karalius_prof_07 | 52.6 | 14.0 | 19.0 | 28.5 | 70.0 | 80.0 | -29.6 | 23.2% | N/A | N/A |
+| svogunas_refined | karalius_prof_07 | 52.6 | 20.6 | 21.0 | 17.0 | 77.8 | 88.9 | -21.4 | 23.2% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_07 | 26.3 | 9.3 | 15.5 | 16.0 | 92.9 | 100.0 | -19.1 | 23.2% | N/A | N/A |
+| upelis_refined | karalius_prof_07 | 26.3 | 17.8 | 15.5 | 19.0 | 85.7 | 100.0 | -9.1 | 23.2% | N/A | N/A |
+| paprika_acoustic | karalius_prof_08 | 26.1 | 12.6 | 17.0 | 0.0 | 100.0 | 100.0 | -2.9 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_08 | 30.4 | 13.3 | 15.5 | 0.0 | 100.0 | 100.0 | -3.1 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_prof_08 | 30.4 | 8.9 | 15.5 | 0.0 | 100.0 | 100.0 | -2.3 | 0.0% | 0.507 | 3.58s |
+| paprika_ct2_fp16_acoustic | karalius_prof_08 | 30.4 | 13.3 | 15.5 | 0.0 | 100.0 | 100.0 | -3.1 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_08 | 69.6 | 27.4 | 17.0 | 0.0 | 100.0 | 100.0 | -10.9 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_08 | 30.4 | 15.6 | 14.0 | 0.0 | 94.1 | 94.1 | -7.4 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_prof_08 | 43.5 | 14.8 | 12.0 | 0.0 | 100.0 | 100.0 | -2.7 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_08 | 21.7 | 9.6 | 13.0 | 0.0 | 100.0 | 100.0 | -3.3 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_08 | 26.1 | 13.3 | 14.0 | 0.0 | 100.0 | 100.0 | -3.5 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_prof_08 | 30.4 | 12.6 | 13.0 | 0.0 | 100.0 | 100.0 | -2.9 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_prof_08 | 26.1 | 12.6 | 17.0 | 19.0 | 94.1 | 94.1 | -16.0 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_08 | 30.4 | 13.3 | 14.5 | 20.5 | 93.8 | 93.8 | -17.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_prof_08 | 30.4 | 8.9 | 14.5 | 16.5 | 87.5 | 93.8 | -15.6 | 0.0% | 0.507 | 3.58s |
+| paprika_ct2_fp16_refined | karalius_prof_08 | 30.4 | 13.3 | 14.5 | 20.5 | 93.8 | 93.8 | -17.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_08 | 69.6 | 27.4 | 17.0 | 29.0 | 71.4 | 85.7 | -25.6 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_08 | 30.4 | 15.6 | 17.0 | 14.0 | 94.1 | 94.1 | -16.5 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_prof_08 | 43.5 | 14.8 | 12.0 | 14.0 | 92.3 | 100.0 | -16.0 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_prof_08 | 21.7 | 9.6 | 17.0 | 16.5 | 94.4 | 94.4 | -15.8 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_08 | 26.1 | 13.3 | 17.0 | 19.0 | 94.1 | 94.1 | -16.6 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_prof_08 | 30.4 | 12.6 | 14.5 | 16.5 | 93.8 | 93.8 | -16.2 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_prof_09 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_09 | 10.0 | 6.1 | 0.0 | 0.0 | 100.0 | 100.0 | +1.7 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_prof_09 | 20.0 | 10.1 | 0.0 | 0.0 | 100.0 | 100.0 | +1.9 | 0.0% | 1.130 | 7.24s |
+| paprika_ct2_fp16_acoustic | karalius_prof_09 | 10.0 | 7.1 | 0.0 | 0.0 | 100.0 | 100.0 | +1.7 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_09 | 60.0 | 16.2 | 0.0 | 0.0 | 100.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_09 | 10.0 | 6.1 | 0.0 | 0.0 | 100.0 | 100.0 | +1.7 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_prof_09 | 20.0 | 10.1 | 0.0 | 0.0 | 100.0 | 100.0 | +2.3 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_09 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_09 | 25.0 | 12.1 | 0.0 | 0.0 | 100.0 | 100.0 | +2.0 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_prof_09 | 20.0 | 12.1 | 0.0 | 0.0 | 100.0 | 100.0 | +1.9 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_prof_09 | 0.0 | 0.0 | 0.0 | 20.5 | 100.0 | 100.0 | -17.1 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_09 | 10.0 | 6.1 | 0.5 | 26.0 | 100.0 | 100.0 | -19.6 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_prof_09 | 20.0 | 10.1 | 0.5 | 29.5 | 100.0 | 100.0 | -21.2 | 0.0% | 1.130 | 7.24s |
+| paprika_ct2_fp16_refined | karalius_prof_09 | 10.0 | 7.1 | 0.5 | 26.0 | 100.0 | 100.0 | -19.6 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_09 | 60.0 | 16.2 | 1.0 | 23.5 | 100.0 | 100.0 | -22.4 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_09 | 10.0 | 6.1 | 0.5 | 26.0 | 100.0 | 100.0 | -19.6 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_prof_09 | 20.0 | 10.1 | 0.5 | 29.5 | 100.0 | 100.0 | -20.0 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_prof_09 | 0.0 | 0.0 | 0.0 | 20.5 | 100.0 | 100.0 | -17.1 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_09 | 25.0 | 12.1 | 1.0 | 30.0 | 100.0 | 100.0 | -22.7 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_prof_09 | 20.0 | 12.1 | 0.5 | 29.5 | 100.0 | 100.0 | -22.7 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_prof_10 | 0.0 | 0.0 | 23.5 | 10.5 | 60.0 | 60.0 | -26.2 | 4.4% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_10 | 10.0 | 1.6 | 21.0 | 0.0 | 66.7 | 66.7 | -31.4 | 11.2% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_prof_10 | 20.0 | 4.7 | 18.0 | 11.0 | 62.5 | 62.5 | -35.4 | 11.2% | 1.155 | 6.89s |
+| paprika_ct2_fp16_acoustic | karalius_prof_10 | 10.0 | 1.6 | 21.0 | 21.0 | 55.6 | 55.6 | -29.1 | 4.4% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_10 | 70.0 | 25.0 | 3.5 | 52.5 | 25.0 | 25.0 | -65.2 | 11.2% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_10 | 20.0 | 9.4 | 23.5 | 21.5 | 50.0 | 50.0 | -32.7 | 15.9% | N/A | N/A |
+| turbo_acoustic | karalius_prof_10 | 20.0 | 4.7 | 19.0 | 21.5 | 50.0 | 50.0 | -32.7 | 4.4% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_10 | 10.0 | 6.2 | 23.5 | 11.0 | 60.0 | 60.0 | -33.6 | 16.5% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_10 | 0.0 | 0.0 | 23.5 | 10.5 | 60.0 | 60.0 | -26.2 | 4.4% | N/A | N/A |
+| upelis_acoustic | karalius_prof_10 | 10.0 | 7.8 | 15.0 | 21.0 | 55.6 | 55.6 | -28.0 | 4.4% | N/A | N/A |
+| paprika_refined | karalius_prof_10 | 0.0 | 0.0 | 24.5 | 29.0 | 60.0 | 60.0 | -49.1 | 0.6% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_10 | 10.0 | 1.6 | 23.0 | 30.0 | 66.7 | 66.7 | -52.0 | 10.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_prof_10 | 20.0 | 4.7 | 15.5 | 30.0 | 62.5 | 62.5 | -59.7 | 10.0% | 1.155 | 6.89s |
+| paprika_ct2_fp16_refined | karalius_prof_10 | 10.0 | 1.6 | 23.0 | 30.0 | 55.6 | 55.6 | -55.7 | 0.6% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_10 | 70.0 | 25.0 | 7.5 | 75.5 | 25.0 | 25.0 | -95.2 | 10.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_10 | 20.0 | 9.4 | 24.5 | 30.0 | 50.0 | 50.0 | -56.0 | 10.3% | N/A | N/A |
+| turbo_refined | karalius_prof_10 | 20.0 | 4.7 | 15.5 | 27.0 | 50.0 | 50.0 | -54.1 | 0.6% | N/A | N/A |
+| svogunas_refined | karalius_prof_10 | 10.0 | 6.2 | 24.5 | 29.0 | 60.0 | 60.0 | -49.1 | 10.0% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_10 | 0.0 | 0.0 | 24.5 | 29.0 | 60.0 | 60.0 | -49.1 | 0.6% | N/A | N/A |
+| upelis_refined | karalius_prof_10 | 10.0 | 7.8 | 23.0 | 30.0 | 55.6 | 55.6 | -51.4 | 0.6% | N/A | N/A |
+| paprika_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | 0.976 | 6.59s |
+| paprika_ct2_fp16_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_11 | 52.9 | 18.2 | 0.0 | 0.0 | 100.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_prof_11 | 29.4 | 9.1 | 0.0 | 0.0 | 100.0 | 100.0 | +0.0 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_11 | 5.9 | 0.9 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 0.0 | 100.0 | 100.0 | -0.0 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | 100.0 | -9.4 | 0.0% | 0.976 | 6.59s |
+| paprika_ct2_fp16_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_11 | 52.9 | 18.2 | 6.0 | 10.5 | 100.0 | 100.0 | -18.0 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_prof_11 | 29.4 | 9.1 | 1.0 | 10.0 | 100.0 | 100.0 | -9.2 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_11 | 5.9 | 0.9 | 0.0 | 10.0 | 100.0 | 100.0 | -10.6 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_prof_11 | 0.0 | 0.0 | 0.0 | 10.0 | 100.0 | 100.0 | -9.4 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | 0.501 | 3.76s |
+| paprika_ct2_fp16_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_silence_06 | 200.0 | 133.3 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_silence_06 | 700.0 | 466.7 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | 0.501 | 3.76s |
+| paprika_ct2_fp16_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_silence_06 | 200.0 | 133.3 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_silence_06 | 700.0 | 466.7 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_silence_06 | 0.0 | 0.0 | 0.0 | 102.0 | 0.0 | 100.0 | +102.0 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_silence_07 | 16.7 | 2.8 | 19.0 | 10.0 | 60.0 | 80.0 | -14.4 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_silence_07 | 16.7 | 2.8 | 19.0 | 10.0 | 60.0 | 80.0 | -14.4 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_silence_07 | 0.0 | 0.0 | 32.0 | 16.5 | 66.7 | 83.3 | -8.2 | 0.0% | 0.408 | 3.59s |
+| paprika_ct2_fp16_acoustic | karalius_silence_07 | 16.7 | 2.8 | 19.0 | 10.0 | 60.0 | 80.0 | -14.4 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_silence_07 | 83.3 | 22.2 | 13.0 | 92.0 | 0.0 | 0.0 | -92.0 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_silence_07 | 0.0 | 0.0 | 32.0 | 16.5 | 66.7 | 83.3 | -8.2 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_silence_07 | 66.7 | 19.4 | 16.0 | 47.5 | 50.0 | 50.0 | -44.5 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_silence_07 | 0.0 | 0.0 | 32.0 | 16.5 | 66.7 | 83.3 | -8.2 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_silence_07 | 16.7 | 2.8 | 19.0 | 10.0 | 60.0 | 80.0 | -14.4 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_silence_07 | 0.0 | 0.0 | 32.0 | 16.5 | 66.7 | 83.3 | -8.2 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_silence_07 | 16.7 | 2.8 | 18.0 | 10.0 | 60.0 | 80.0 | -27.0 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_silence_07 | 16.7 | 2.8 | 18.0 | 10.0 | 60.0 | 80.0 | -27.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_silence_07 | 0.0 | 0.0 | 33.5 | 9.5 | 50.0 | 66.7 | -23.7 | 0.0% | 0.408 | 3.59s |
+| paprika_ct2_fp16_refined | karalius_silence_07 | 16.7 | 2.8 | 18.0 | 10.0 | 60.0 | 80.0 | -27.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_silence_07 | 83.3 | 22.2 | 13.0 | 138.0 | 0.0 | 0.0 | -138.0 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_silence_07 | 0.0 | 0.0 | 33.5 | 9.5 | 50.0 | 66.7 | -23.7 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_silence_07 | 66.7 | 19.4 | 15.5 | 69.0 | 50.0 | 50.0 | -69.0 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_silence_07 | 0.0 | 0.0 | 33.5 | 9.5 | 50.0 | 66.7 | -23.7 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_silence_07 | 16.7 | 2.8 | 18.0 | 10.0 | 60.0 | 80.0 | -27.0 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_silence_07 | 0.0 | 0.0 | 33.5 | 9.5 | 50.0 | 66.7 | -23.7 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_silence_08 | 0.0 | 0.0 | 17.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_silence_08 | 0.0 | 0.0 | 17.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_silence_08 | 0.0 | 0.0 | 17.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | 0.606 | 3.10s |
+| paprika_ct2_fp16_acoustic | karalius_silence_08 | 0.0 | 0.0 | 17.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_silence_08 | 0.0 | 0.0 | 17.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_silence_08 | 0.0 | 0.0 | 17.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_silence_08 | 200.0 | 42.9 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| svogunas_acoustic | karalius_silence_08 | 700.0 | 457.1 | 17.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_silence_08 | 0.0 | 0.0 | 17.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_silence_08 | 0.0 | 0.0 | 17.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_silence_08 | 0.0 | 0.0 | 42.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_silence_08 | 0.0 | 0.0 | 42.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_silence_08 | 0.0 | 0.0 | 42.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | 0.606 | 3.10s |
+| paprika_ct2_fp16_refined | karalius_silence_08 | 0.0 | 0.0 | 42.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_silence_08 | 0.0 | 0.0 | 42.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_silence_08 | 0.0 | 0.0 | 42.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_silence_08 | 200.0 | 42.9 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| svogunas_refined | karalius_silence_08 | 700.0 | 457.1 | 42.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_silence_08 | 0.0 | 0.0 | 42.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_silence_08 | 0.0 | 0.0 | 42.0 | 3644.0 | 0.0 | 0.0 | +3644.0 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_silence_09 | 28.6 | 8.1 | 45.0 | 84.0 | 40.0 | 40.0 | -107.4 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_silence_09 | 28.6 | 8.1 | 45.0 | 84.0 | 40.0 | 40.0 | -107.4 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_silence_09 | 28.6 | 8.1 | 45.0 | 84.0 | 40.0 | 40.0 | -107.4 | 0.0% | 0.688 | 3.79s |
+| paprika_ct2_fp16_acoustic | karalius_silence_09 | 28.6 | 8.1 | 45.0 | 84.0 | 40.0 | 40.0 | -107.4 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_silence_09 | 100.0 | 35.1 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| azuolas_acoustic | karalius_silence_09 | 42.9 | 13.5 | 41.5 | 52.5 | 50.0 | 50.0 | -113.0 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_silence_09 | 28.6 | 10.8 | 38.0 | 84.0 | 40.0 | 40.0 | -130.2 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_silence_09 | 28.6 | 8.1 | 45.0 | 84.0 | 40.0 | 40.0 | -107.4 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_silence_09 | 28.6 | 13.5 | 38.0 | 84.0 | 40.0 | 40.0 | -130.2 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_silence_09 | 14.3 | 5.4 | 41.5 | 84.5 | 33.3 | 33.3 | -122.7 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_silence_09 | 28.6 | 8.1 | 46.0 | 84.0 | 40.0 | 40.0 | -140.6 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_silence_09 | 28.6 | 8.1 | 46.0 | 84.0 | 40.0 | 40.0 | -140.6 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_silence_09 | 28.6 | 8.1 | 46.0 | 84.0 | 40.0 | 40.0 | -140.6 | 0.0% | 0.688 | 3.79s |
+| paprika_ct2_fp16_refined | karalius_silence_09 | 28.6 | 8.1 | 46.0 | 84.0 | 40.0 | 40.0 | -140.6 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_silence_09 | 100.0 | 35.1 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| azuolas_refined | karalius_silence_09 | 42.9 | 13.5 | 45.5 | 63.5 | 50.0 | 50.0 | -143.0 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_silence_09 | 28.6 | 10.8 | 45.0 | 84.0 | 40.0 | 40.0 | -163.0 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_silence_09 | 28.6 | 8.1 | 46.0 | 84.0 | 40.0 | 40.0 | -140.6 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_silence_09 | 28.6 | 13.5 | 45.0 | 84.0 | 40.0 | 40.0 | -163.0 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_silence_09 | 14.3 | 5.4 | 45.5 | 107.5 | 33.3 | 33.3 | -157.7 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_silence_10 | 40.0 | 20.8 | 11.0 | 9.0 | 100.0 | 100.0 | -15.3 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_silence_10 | 20.0 | 12.5 | 8.5 | 6.5 | 100.0 | 100.0 | -12.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_silence_10 | 20.0 | 12.5 | 8.5 | 6.5 | 100.0 | 100.0 | -12.0 | 0.0% | 0.622 | 3.42s |
+| paprika_ct2_fp16_acoustic | karalius_silence_10 | 20.0 | 12.5 | 8.5 | 6.5 | 100.0 | 100.0 | -12.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_silence_10 | 100.0 | 50.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| azuolas_acoustic | karalius_silence_10 | 20.0 | 8.3 | 8.5 | 6.5 | 100.0 | 100.0 | -12.0 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_silence_10 | 100.0 | 29.2 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| svogunas_acoustic | karalius_silence_10 | 20.0 | 12.5 | 8.5 | 6.5 | 100.0 | 100.0 | -12.0 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_silence_10 | 160.0 | 125.0 | 6.0 | 4.0 | 100.0 | 100.0 | -5.0 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_silence_10 | 60.0 | 16.7 | 23.0 | 17.5 | 100.0 | 100.0 | -17.5 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_silence_10 | 40.0 | 20.8 | 11.0 | 19.0 | 66.7 | 66.7 | -31.0 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_silence_10 | 20.0 | 12.5 | 9.0 | 25.0 | 75.0 | 75.0 | -31.0 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_silence_10 | 20.0 | 12.5 | 9.0 | 25.0 | 75.0 | 75.0 | -31.0 | 0.0% | 0.622 | 3.42s |
+| paprika_ct2_fp16_refined | karalius_silence_10 | 20.0 | 12.5 | 9.0 | 25.0 | 75.0 | 75.0 | -31.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_silence_10 | 100.0 | 50.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| azuolas_refined | karalius_silence_10 | 20.0 | 8.3 | 9.0 | 25.0 | 75.0 | 75.0 | -31.0 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_silence_10 | 100.0 | 29.2 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| svogunas_refined | karalius_silence_10 | 20.0 | 12.5 | 9.0 | 25.0 | 75.0 | 75.0 | -31.0 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_silence_10 | 160.0 | 125.0 | 7.0 | 19.0 | 100.0 | 100.0 | -14.7 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_silence_10 | 60.0 | 16.7 | 24.0 | 55.5 | 50.0 | 50.0 | -55.5 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_broken_01 | 27.8 | 31.5 | 16.0 | 0.0 | 100.0 | 100.0 | +0.9 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_broken_01 | 22.2 | 18.5 | 16.5 | 5.0 | 92.9 | 92.9 | -3.2 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_broken_01 | 16.7 | 17.4 | 16.0 | 10.0 | 93.3 | 93.3 | -1.0 | 0.0% | 0.595 | 3.34s |
+| paprika_ct2_fp16_acoustic | karalius_broken_01 | 22.2 | 18.5 | 16.5 | 5.0 | 92.9 | 92.9 | -3.2 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_broken_01 | 83.3 | 66.3 | 16.0 | 0.0 | 100.0 | 100.0 | +7.0 | 100.0% | N/A | N/A |
+| azuolas_acoustic | karalius_broken_01 | 38.9 | 22.8 | 16.0 | 10.0 | 100.0 | 100.0 | +1.1 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_broken_01 | 33.3 | 19.6 | 17.0 | 5.0 | 100.0 | 100.0 | -1.1 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_broken_01 | 27.8 | 20.6 | 18.0 | 0.0 | 92.3 | 100.0 | +2.5 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_broken_01 | 33.3 | 21.7 | 16.0 | 5.0 | 100.0 | 100.0 | +1.0 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_broken_01 | 50.0 | 19.6 | 16.0 | 10.0 | 100.0 | 100.0 | +1.1 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_broken_01 | 27.8 | 31.5 | 25.0 | 18.0 | 92.3 | 100.0 | -13.2 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_broken_01 | 22.2 | 18.5 | 20.5 | 18.0 | 85.7 | 92.9 | -19.4 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_broken_01 | 16.7 | 17.4 | 25.0 | 18.0 | 80.0 | 93.3 | -14.1 | 0.0% | 0.594 | 3.34s |
+| paprika_ct2_fp16_refined | karalius_broken_01 | 22.2 | 18.5 | 20.5 | 18.0 | 85.7 | 92.9 | -19.4 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_broken_01 | 83.3 | 66.3 | 9.0 | 3.0 | 100.0 | 100.0 | -10.0 | 100.0% | N/A | N/A |
+| azuolas_refined | karalius_broken_01 | 38.9 | 22.8 | 16.0 | 18.0 | 100.0 | 100.0 | -11.9 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_broken_01 | 33.3 | 19.6 | 27.0 | 19.5 | 75.0 | 91.7 | -17.7 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_broken_01 | 27.8 | 20.6 | 27.0 | 18.0 | 84.6 | 100.0 | -12.7 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_broken_01 | 33.3 | 21.7 | 20.5 | 18.0 | 100.0 | 100.0 | -13.4 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_broken_01 | 50.0 | 19.6 | 16.0 | 18.0 | 100.0 | 100.0 | -11.9 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_broken_02 | 40.0 | 13.6 | 6.0 | 13.0 | 71.4 | 71.4 | -44.9 | 7.5% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_broken_02 | 40.0 | 15.2 | 7.0 | 13.0 | 71.4 | 71.4 | -44.9 | 7.5% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_broken_02 | 10.0 | 3.4 | 7.0 | 14.0 | 55.6 | 66.7 | -46.4 | 7.5% | 0.807 | 3.77s |
+| paprika_ct2_fp16_acoustic | karalius_broken_02 | 30.0 | 10.2 | 6.0 | 13.0 | 71.4 | 71.4 | -44.9 | 7.5% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_broken_02 | 80.0 | 22.0 | 8.0 | 109.5 | 50.0 | 50.0 | -109.5 | 7.5% | N/A | N/A |
+| azuolas_acoustic | karalius_broken_02 | 20.0 | 8.5 | 6.5 | 12.5 | 75.0 | 75.0 | -37.8 | 7.5% | N/A | N/A |
+| turbo_acoustic | karalius_broken_02 | 20.0 | 3.4 | 7.0 | 13.5 | 62.5 | 75.0 | -44.4 | 7.5% | N/A | N/A |
+| svogunas_acoustic | karalius_broken_02 | 40.0 | 16.9 | 6.0 | 13.0 | 71.4 | 71.4 | -44.9 | 7.5% | N/A | N/A |
+| lt_ausys_acoustic | karalius_broken_02 | 30.0 | 10.2 | 6.0 | 12.0 | 85.7 | 85.7 | -34.1 | 7.5% | N/A | N/A |
+| upelis_acoustic | karalius_broken_02 | 30.0 | 8.5 | 6.0 | 12.0 | 85.7 | 85.7 | -34.1 | 7.5% | N/A | N/A |
+| paprika_refined | karalius_broken_02 | 40.0 | 13.6 | 10.0 | 15.0 | 71.4 | 71.4 | -59.9 | 7.5% | N/A | N/A |
+| paprika_ct2_refined | karalius_broken_02 | 40.0 | 15.2 | 10.0 | 15.0 | 71.4 | 71.4 | -59.9 | 7.5% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_broken_02 | 10.0 | 3.4 | 16.0 | 22.0 | 55.6 | 66.7 | -57.1 | 7.5% | 0.807 | 3.77s |
+| paprika_ct2_fp16_refined | karalius_broken_02 | 30.0 | 10.2 | 10.0 | 15.0 | 71.4 | 71.4 | -59.9 | 7.5% | N/A | N/A |
+| whisper_small_lt_refined | karalius_broken_02 | 80.0 | 22.0 | 13.0 | 131.0 | 50.0 | 50.0 | -131.0 | 7.5% | N/A | N/A |
+| azuolas_refined | karalius_broken_02 | 20.0 | 8.5 | 13.0 | 18.5 | 75.0 | 75.0 | -56.4 | 7.5% | N/A | N/A |
+| turbo_refined | karalius_broken_02 | 20.0 | 3.4 | 13.0 | 18.5 | 62.5 | 75.0 | -51.0 | 7.5% | N/A | N/A |
+| svogunas_refined | karalius_broken_02 | 40.0 | 16.9 | 10.0 | 15.0 | 71.4 | 71.4 | -59.9 | 7.5% | N/A | N/A |
+| lt_ausys_refined | karalius_broken_02 | 30.0 | 10.2 | 10.0 | 15.0 | 85.7 | 85.7 | -49.3 | 7.5% | N/A | N/A |
+| upelis_refined | karalius_broken_02 | 30.0 | 8.5 | 10.0 | 15.0 | 85.7 | 85.7 | -49.3 | 7.5% | N/A | N/A |
+| paprika_acoustic | karalius_broken_05 | 28.6 | 4.9 | 8.5 | 20.5 | 90.0 | 90.0 | -18.3 | 4.4% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_broken_05 | 28.6 | 4.9 | 8.5 | 20.5 | 90.0 | 90.0 | -18.3 | 4.4% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_broken_05 | 28.6 | 4.9 | 8.5 | 20.5 | 90.0 | 90.0 | -18.3 | 4.4% | 0.722 | 3.80s |
+| paprika_ct2_fp16_acoustic | karalius_broken_05 | 28.6 | 4.9 | 8.5 | 20.5 | 90.0 | 90.0 | -18.3 | 4.4% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_broken_05 | 64.3 | 19.8 | 9.0 | 25.0 | 100.0 | 100.0 | -15.4 | 34.5% | N/A | N/A |
+| azuolas_acoustic | karalius_broken_05 | 14.3 | 6.2 | 8.5 | 21.5 | 91.7 | 91.7 | -15.5 | 4.4% | N/A | N/A |
+| turbo_acoustic | karalius_broken_05 | 50.0 | 19.8 | 9.0 | 25.0 | 85.7 | 85.7 | -20.1 | 1.3% | N/A | N/A |
+| svogunas_acoustic | karalius_broken_05 | 28.6 | 6.2 | 8.5 | 20.5 | 90.0 | 90.0 | -18.3 | 4.4% | N/A | N/A |
+| lt_ausys_acoustic | karalius_broken_05 | 14.3 | 7.4 | 8.5 | 24.0 | 91.7 | 91.7 | -20.6 | 4.4% | N/A | N/A |
+| upelis_acoustic | karalius_broken_05 | 28.6 | 9.9 | 8.5 | 20.5 | 90.0 | 90.0 | -18.3 | 4.4% | N/A | N/A |
+| paprika_refined | karalius_broken_05 | 28.6 | 4.9 | 8.0 | 28.0 | 60.0 | 60.0 | -39.4 | 1.3% | N/A | N/A |
+| paprika_ct2_refined | karalius_broken_05 | 28.6 | 4.9 | 8.0 | 28.0 | 60.0 | 60.0 | -39.4 | 1.3% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_broken_05 | 28.6 | 4.9 | 8.0 | 28.0 | 60.0 | 60.0 | -39.4 | 1.3% | 0.721 | 3.80s |
+| paprika_ct2_fp16_refined | karalius_broken_05 | 28.6 | 4.9 | 8.0 | 28.0 | 60.0 | 60.0 | -39.4 | 1.3% | N/A | N/A |
+| whisper_small_lt_refined | karalius_broken_05 | 64.3 | 19.8 | 9.0 | 30.0 | 60.0 | 60.0 | -37.0 | 34.5% | N/A | N/A |
+| azuolas_refined | karalius_broken_05 | 14.3 | 6.2 | 8.0 | 28.0 | 66.7 | 66.7 | -31.4 | 1.3% | N/A | N/A |
+| turbo_refined | karalius_broken_05 | 50.0 | 19.8 | 9.0 | 30.0 | 57.1 | 57.1 | -40.3 | 1.3% | N/A | N/A |
+| svogunas_refined | karalius_broken_05 | 28.6 | 6.2 | 8.0 | 28.0 | 60.0 | 60.0 | -39.4 | 1.3% | N/A | N/A |
+| lt_ausys_refined | karalius_broken_05 | 14.3 | 7.4 | 8.0 | 21.5 | 66.7 | 66.7 | -34.8 | 1.3% | N/A | N/A |
+| upelis_refined | karalius_broken_05 | 28.6 | 9.9 | 8.0 | 28.0 | 60.0 | 60.0 | -39.4 | 1.3% | N/A | N/A |
+| paprika_acoustic | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 25.0 | 76.9 | 76.9 | -29.1 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 25.0 | 76.9 | 76.9 | -29.1 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_broken_07 | 0.0 | 0.0 | 11.0 | 7.0 | 73.3 | 73.3 | -25.2 | 0.0% | 0.706 | 3.33s |
+| paprika_ct2_fp16_acoustic | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 25.0 | 76.9 | 76.9 | -29.1 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_broken_07 | 33.3 | 10.8 | 12.0 | 16.0 | 80.0 | 80.0 | -25.2 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 25.0 | 76.9 | 76.9 | -29.1 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_broken_07 | 13.3 | 9.5 | 11.0 | 25.0 | 69.2 | 69.2 | -24.2 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 25.0 | 76.9 | 76.9 | -29.1 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_broken_07 | 6.7 | 1.4 | 10.0 | 4.5 | 71.4 | 71.4 | -25.1 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_broken_07 | 20.0 | 9.5 | 7.5 | 16.0 | 75.0 | 75.0 | -29.3 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 31.0 | 76.9 | 76.9 | -50.5 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 31.0 | 76.9 | 76.9 | -50.5 | 0.0% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_broken_07 | 0.0 | 0.0 | 11.0 | 30.0 | 73.3 | 73.3 | -44.5 | 0.0% | 0.706 | 3.33s |
+| paprika_ct2_fp16_refined | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 31.0 | 76.9 | 76.9 | -50.5 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_broken_07 | 33.3 | 10.8 | 10.0 | 26.0 | 80.0 | 80.0 | -37.5 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 31.0 | 76.9 | 76.9 | -50.5 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_broken_07 | 13.3 | 9.5 | 11.0 | 31.0 | 69.2 | 69.2 | -48.9 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_broken_07 | 13.3 | 4.0 | 9.0 | 31.0 | 76.9 | 76.9 | -50.5 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_broken_07 | 6.7 | 1.4 | 10.0 | 30.5 | 71.4 | 71.4 | -45.9 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_broken_07 | 20.0 | 9.5 | 9.0 | 31.0 | 75.0 | 75.0 | -52.6 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_broken_08 | 30.0 | 32.1 | 5.0 | 0.0 | 100.0 | 100.0 | +4.7 | 3.9% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_broken_08 | 30.0 | 32.1 | 5.0 | 0.0 | 100.0 | 100.0 | +4.7 | 3.9% | N/A | N/A |
+| paprika_ct2_prompt_acoustic | karalius_broken_08 | 10.0 | 11.3 | 6.0 | 0.0 | 100.0 | 100.0 | +0.2 | 3.9% | 0.724 | 3.89s |
+| paprika_ct2_fp16_acoustic | karalius_broken_08 | 20.0 | 24.5 | 5.5 | 5.0 | 100.0 | 100.0 | +0.2 | 3.9% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_broken_08 | 70.0 | 43.4 | 18.0 | 10.0 | 100.0 | 100.0 | -7.8 | 3.9% | N/A | N/A |
+| azuolas_acoustic | karalius_broken_08 | 20.0 | 18.9 | 5.5 | 4.0 | 75.0 | 87.5 | +53.6 | 19.8% | N/A | N/A |
+| turbo_acoustic | karalius_broken_08 | 20.0 | 17.0 | 15.0 | 0.0 | 100.0 | 100.0 | +4.1 | 3.9% | N/A | N/A |
+| svogunas_acoustic | karalius_broken_08 | 30.0 | 30.2 | 5.0 | 0.0 | 100.0 | 100.0 | +4.7 | 3.9% | N/A | N/A |
+| lt_ausys_acoustic | karalius_broken_08 | 30.0 | 24.5 | 5.0 | 0.0 | 100.0 | 100.0 | +4.7 | 3.9% | N/A | N/A |
+| upelis_acoustic | karalius_broken_08 | 20.0 | 26.4 | 5.5 | 5.0 | 100.0 | 100.0 | +0.2 | 3.9% | N/A | N/A |
+| paprika_refined | karalius_broken_08 | 30.0 | 32.1 | 25.0 | 22.0 | 71.4 | 85.7 | -19.0 | 3.6% | N/A | N/A |
+| paprika_ct2_refined | karalius_broken_08 | 30.0 | 32.1 | 25.0 | 22.0 | 71.4 | 85.7 | -19.0 | 3.6% | N/A | N/A |
+| paprika_ct2_prompt_refined | karalius_broken_08 | 10.0 | 11.3 | 25.0 | 22.0 | 66.7 | 77.8 | -21.7 | 3.6% | 0.724 | 3.88s |
+| paprika_ct2_fp16_refined | karalius_broken_08 | 20.0 | 24.5 | 24.5 | 22.0 | 75.0 | 87.5 | -20.5 | 3.6% | N/A | N/A |
+| whisper_small_lt_refined | karalius_broken_08 | 70.0 | 43.4 | 29.5 | 26.5 | 50.0 | 75.0 | -22.2 | 3.6% | N/A | N/A |
+| azuolas_refined | karalius_broken_08 | 20.0 | 18.9 | 24.5 | 23.0 | 62.5 | 87.5 | +27.0 | 19.6% | N/A | N/A |
+| turbo_refined | karalius_broken_08 | 20.0 | 17.0 | 26.0 | 22.0 | 62.5 | 75.0 | -20.5 | 3.6% | N/A | N/A |
+| svogunas_refined | karalius_broken_08 | 30.0 | 30.2 | 25.0 | 22.0 | 71.4 | 85.7 | -19.0 | 3.6% | N/A | N/A |
+| lt_ausys_refined | karalius_broken_08 | 30.0 | 24.5 | 25.0 | 22.0 | 71.4 | 85.7 | -19.0 | 3.6% | N/A | N/A |
+| upelis_refined | karalius_broken_08 | 20.0 | 26.4 | 24.5 | 22.0 | 75.0 | 87.5 | -20.5 | 3.6% | N/A | N/A |
+| paprika_acoustic | karalius_prof_12 | 18.2 | 7.5 | 11.5 | 19.0 | 81.5 | 83.3 | -25.9 | 0.7% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_12 | 19.7 | 7.2 | 11.0 | 20.0 | 81.1 | 83.0 | -26.3 | 0.7% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_12 | 22.7 | 8.0 | 10.0 | 20.0 | 81.1 | 83.0 | -26.3 | 2.5% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_12 | 68.2 | 28.0 | 5.0 | 21.0 | 81.0 | 81.0 | -15.2 | 21.6% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_12 | 28.8 | 19.4 | 10.5 | 20.0 | 79.2 | 79.2 | -41.0 | 1.2% | N/A | N/A |
+| turbo_acoustic | karalius_prof_12 | 43.9 | 24.1 | 12.0 | 30.0 | 75.7 | 75.7 | -25.8 | 0.7% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_12 | 21.2 | 8.0 | 11.5 | 19.0 | 82.7 | 84.6 | -21.0 | 0.7% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_12 | 21.2 | 5.8 | 10.0 | 20.5 | 83.3 | 85.2 | -23.7 | 0.7% | N/A | N/A |
+| upelis_acoustic | karalius_prof_12 | 16.7 | 10.8 | 13.0 | 20.0 | 78.2 | 81.8 | -23.6 | 0.7% | N/A | N/A |
+| paprika_refined | karalius_prof_12 | 18.2 | 7.5 | 10.0 | 27.0 | 75.9 | 77.8 | -35.6 | 0.1% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_12 | 19.7 | 7.2 | 10.0 | 27.0 | 77.4 | 77.4 | -36.1 | 0.1% | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_12 | 22.7 | 8.0 | 10.0 | 27.0 | 77.4 | 77.4 | -36.1 | 0.7% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_12 | 68.2 | 28.0 | 5.0 | 27.0 | 76.2 | 76.2 | -28.1 | 20.9% | N/A | N/A |
+| azuolas_refined | karalius_prof_12 | 28.8 | 19.4 | 9.5 | 26.5 | 75.0 | 75.0 | -49.3 | 0.4% | N/A | N/A |
+| turbo_refined | karalius_prof_12 | 43.9 | 24.1 | 10.0 | 34.0 | 75.7 | 75.7 | -32.6 | 0.1% | N/A | N/A |
+| svogunas_refined | karalius_prof_12 | 21.2 | 8.0 | 10.0 | 27.0 | 76.9 | 78.8 | -31.3 | 0.1% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_12 | 21.2 | 5.8 | 10.0 | 27.0 | 79.6 | 79.6 | -35.0 | 0.1% | N/A | N/A |
+| upelis_refined | karalius_prof_12 | 16.7 | 10.8 | 10.0 | 27.0 | 80.0 | 80.0 | -35.0 | 0.1% | N/A | N/A |
+| paprika_acoustic | karalius_prof_13 | 18.8 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_13 | 1.4 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_13 | 4.3 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_13 | 63.8 | 24.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_13 | 31.9 | 20.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_13 | 44.9 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_13 | 21.7 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_13 | 13.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_13 | 20.3 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_13 | 18.8 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_13 | 1.4 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_13 | 4.3 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_13 | 63.8 | 24.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_13 | 31.9 | 20.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_13 | 44.9 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_13 | 21.7 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_13 | 13.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_13 | 20.3 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_14 | 5.9 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_14 | 3.9 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_14 | 5.9 | 0.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_14 | 54.9 | 16.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_14 | 23.5 | 20.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_14 | 25.5 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_14 | 5.9 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_14 | 3.9 | 0.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_14 | 3.9 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_14 | 5.9 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_14 | 3.9 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_14 | 5.9 | 0.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_14 | 54.9 | 16.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_14 | 23.5 | 20.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_14 | 25.5 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_14 | 5.9 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_14 | 3.9 | 0.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_14 | 3.9 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_15 | 25.5 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_15 | 9.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_15 | 9.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_15 | 66.7 | 28.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_15 | 17.6 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_15 | 27.4 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_15 | 23.5 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_15 | 17.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_15 | 19.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_15 | 25.5 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_15 | 9.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_15 | 9.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_15 | 66.7 | 28.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_15 | 17.6 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_15 | 27.4 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_15 | 23.5 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_15 | 17.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_15 | 19.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_16 | 18.9 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_16 | 3.8 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_16 | 7.5 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_16 | 79.2 | 28.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_16 | 26.4 | 12.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_16 | 30.2 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_16 | 24.5 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_16 | 9.4 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_16 | 7.5 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_16 | 18.9 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_16 | 3.8 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_16 | 7.5 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_16 | 79.2 | 28.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_16 | 26.4 | 12.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_16 | 30.2 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_16 | 24.5 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_16 | 9.4 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_16 | 7.5 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_17 | 6.5 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_17 | 45.6 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_17 | 17.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_17 | 10.9 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_17 | 6.5 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_17 | 6.5 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_17 | 6.5 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_17 | 45.6 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_17 | 4.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_17 | 17.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_17 | 10.9 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_17 | 6.5 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_17 | 6.5 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_18 | 26.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_18 | 9.5 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_18 | 9.5 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_18 | 45.2 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_18 | 42.9 | 31.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_18 | 40.5 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_18 | 23.8 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_18 | 7.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_18 | 7.1 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_18 | 26.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_18 | 9.5 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_18 | 9.5 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_18 | 45.2 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_18 | 42.9 | 31.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_18 | 40.5 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_18 | 23.8 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_18 | 7.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_18 | 7.1 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_19 | 18.6 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_19 | 13.9 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_19 | 13.9 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_19 | 55.8 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_19 | 13.9 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_19 | 32.6 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_19 | 23.3 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_19 | 4.7 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_19 | 4.7 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_19 | 18.6 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_19 | 13.9 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_19 | 13.9 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_19 | 55.8 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_19 | 13.9 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_19 | 32.6 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_19 | 23.3 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_19 | 4.7 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_19 | 4.7 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_20 | 7.7 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_20 | 3.1 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_20 | 6.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_20 | 53.9 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_20 | 29.2 | 26.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_20 | 29.2 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_20 | 16.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_20 | 6.2 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_20 | 6.2 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_20 | 7.7 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_20 | 3.1 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_20 | 6.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_20 | 53.9 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_20 | 29.2 | 26.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_20 | 29.2 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_20 | 16.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_20 | 6.2 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_20 | 6.2 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_21 | 11.3 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_21 | 5.7 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_21 | 7.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_21 | 81.1 | 45.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_21 | 11.3 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_21 | 28.3 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_21 | 18.9 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_21 | 11.3 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_21 | 11.3 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_21 | 11.3 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_21 | 5.7 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_21 | 7.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_21 | 81.1 | 45.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_21 | 11.3 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_21 | 28.3 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_21 | 18.9 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_21 | 11.3 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_21 | 11.3 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_45 | 10.0 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_45 | 6.0 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_45 | 6.0 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_45 | 60.0 | 22.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_45 | 12.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_45 | 48.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_45 | 26.0 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_45 | 18.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_45 | 24.0 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_45 | 10.0 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_45 | 6.0 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_45 | 6.0 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_45 | 60.0 | 22.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_45 | 12.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_45 | 48.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_45 | 26.0 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_45 | 18.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_45 | 24.0 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_46 | 15.0 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_46 | 7.5 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_46 | 5.0 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_46 | 52.5 | 17.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_46 | 15.0 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_46 | 30.0 | 12.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_46 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_46 | 7.5 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_46 | 17.5 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_46 | 15.0 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_46 | 7.5 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_46 | 5.0 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_46 | 52.5 | 17.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_46 | 15.0 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_46 | 30.0 | 12.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_46 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_46 | 7.5 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_46 | 17.5 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_47 | 12.7 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_47 | 5.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_47 | 5.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_47 | 69.0 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_47 | 18.3 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_47 | 23.9 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_47 | 12.7 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_47 | 5.6 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_47 | 7.0 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_47 | 12.7 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_47 | 5.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_47 | 5.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_47 | 69.0 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_47 | 18.3 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_47 | 23.9 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_47 | 12.7 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_47 | 5.6 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_47 | 7.0 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_48 | 4.8 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_48 | 4.8 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_48 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_48 | 58.7 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_48 | 7.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_48 | 30.2 | 11.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_48 | 7.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_48 | 7.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_48 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_48 | 4.8 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_48 | 4.8 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_48 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_48 | 58.7 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_48 | 7.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_48 | 30.2 | 11.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_48 | 7.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_48 | 7.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_48 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_49 | 16.7 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_49 | 13.3 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_49 | 15.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_49 | 56.7 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_49 | 13.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_49 | 26.7 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_49 | 20.0 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_49 | 23.3 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_49 | 16.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_49 | 16.7 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_49 | 13.3 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_49 | 15.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_49 | 56.7 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_49 | 13.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_49 | 26.7 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_49 | 20.0 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_49 | 23.3 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_49 | 16.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_50 | 29.6 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_50 | 25.0 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_50 | 20.4 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_50 | 72.7 | 23.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_50 | 47.7 | 28.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_50 | 36.4 | 15.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_50 | 31.8 | 8.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_50 | 27.3 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_50 | 20.4 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_50 | 29.6 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_50 | 25.0 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_50 | 20.4 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_50 | 72.7 | 23.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_50 | 47.7 | 28.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_50 | 36.4 | 15.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_50 | 31.8 | 8.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_50 | 27.3 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_50 | 20.4 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_51 | 14.0 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_51 | 6.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_51 | 6.0 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_51 | 58.0 | 19.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_51 | 8.0 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_51 | 30.0 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_51 | 20.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_51 | 8.0 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_51 | 2.0 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_51 | 14.0 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_51 | 6.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_51 | 6.0 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_51 | 58.0 | 19.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_51 | 8.0 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_51 | 30.0 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_51 | 20.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_51 | 8.0 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_51 | 2.0 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_52 | 23.3 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_52 | 7.0 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_52 | 7.0 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_52 | 65.1 | 28.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_52 | 27.9 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_52 | 34.9 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_52 | 20.9 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_52 | 7.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_52 | 16.3 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_52 | 23.3 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_52 | 7.0 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_52 | 7.0 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_52 | 65.1 | 28.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_52 | 27.9 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_52 | 34.9 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_52 | 20.9 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_52 | 7.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_52 | 16.3 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_53 | 13.8 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_53 | 7.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_53 | 6.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_53 | 61.5 | 24.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_53 | 18.5 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_53 | 41.5 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_53 | 20.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_53 | 10.8 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_53 | 10.8 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_53 | 13.8 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_53 | 7.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_53 | 6.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_53 | 61.5 | 24.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_53 | 18.5 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_53 | 41.5 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_53 | 20.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_53 | 10.8 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_53 | 10.8 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_55 | 25.0 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_55 | 18.8 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_55 | 18.8 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_55 | 68.8 | 29.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_55 | 21.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_55 | 43.8 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_55 | 34.4 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_55 | 21.9 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_55 | 28.1 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_55 | 25.0 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_55 | 18.8 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_55 | 18.8 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_55 | 68.8 | 29.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_55 | 21.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_55 | 43.8 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_55 | 34.4 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_55 | 21.9 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_55 | 28.1 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_56 | 15.2 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_56 | 13.0 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_56 | 10.9 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_56 | 65.2 | 23.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_56 | 23.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_56 | 45.6 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_56 | 17.4 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_56 | 17.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_56 | 19.6 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_56 | 15.2 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_56 | 13.0 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_56 | 10.9 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_56 | 65.2 | 23.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_56 | 23.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_56 | 45.6 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_56 | 17.4 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_56 | 17.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_56 | 19.6 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_58 | 22.0 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_58 | 8.5 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_58 | 13.6 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_58 | 69.5 | 23.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_58 | 71.2 | 60.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_58 | 45.8 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_58 | 25.4 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_58 | 16.9 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_58 | 16.9 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_58 | 22.0 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_58 | 8.5 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_58 | 13.6 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_58 | 69.5 | 23.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_58 | 71.2 | 60.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_58 | 45.8 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_58 | 25.4 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_58 | 16.9 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_58 | 16.9 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_59 | 8.8 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_59 | 7.0 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_59 | 8.8 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_59 | 50.9 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_59 | 8.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_59 | 26.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_59 | 15.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_59 | 14.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_59 | 3.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_59 | 8.8 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_59 | 7.0 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_59 | 8.8 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_59 | 50.9 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_59 | 8.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_59 | 26.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_59 | 15.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_59 | 14.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_59 | 3.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_60 | 20.4 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_60 | 9.1 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_60 | 6.8 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_60 | 45.5 | 11.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_60 | 38.6 | 32.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_60 | 36.4 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_60 | 13.6 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_60 | 18.2 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_60 | 18.2 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_60 | 20.4 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_60 | 9.1 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_60 | 6.8 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_60 | 45.5 | 11.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_60 | 38.6 | 32.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_60 | 36.4 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_60 | 13.6 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_60 | 18.2 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_60 | 18.2 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_61 | 37.8 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_61 | 29.7 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_61 | 27.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_61 | 59.5 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_61 | 46.0 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_61 | 43.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_61 | 43.2 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_61 | 24.3 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_61 | 18.9 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_61 | 37.8 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_61 | 29.7 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_61 | 27.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_61 | 59.5 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_61 | 46.0 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_61 | 43.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_61 | 43.2 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_61 | 24.3 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_61 | 18.9 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_62 | 7.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_62 | 5.0 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_62 | 5.0 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_62 | 57.5 | 18.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_62 | 17.5 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_62 | 35.0 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_62 | 10.0 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_62 | 10.0 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_62 | 15.0 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_62 | 7.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_62 | 5.0 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_62 | 5.0 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_62 | 57.5 | 18.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_62 | 17.5 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_62 | 35.0 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_62 | 10.0 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_62 | 10.0 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_62 | 15.0 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_63 | 13.5 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_63 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_63 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_63 | 48.1 | 17.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_63 | 5.8 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_63 | 26.9 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_63 | 19.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_63 | 15.4 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_63 | 15.4 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_63 | 13.5 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_63 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_63 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_63 | 48.1 | 17.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_63 | 5.8 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_63 | 26.9 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_63 | 19.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_63 | 15.4 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_63 | 15.4 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_64 | 3.7 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_64 | 3.7 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_64 | 68.5 | 19.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_64 | 20.4 | 6.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_64 | 7.4 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_64 | 9.3 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_64 | 3.7 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_64 | 3.7 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_64 | 68.5 | 19.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_64 | 20.4 | 6.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_64 | 7.4 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_64 | 5.6 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_64 | 9.3 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_65 | 5.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_65 | 10.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_65 | 5.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_65 | 70.0 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_65 | 20.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_65 | 50.0 | 20.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_65 | 5.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_65 | 25.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_65 | 20.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_65 | 5.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_65 | 10.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_65 | 5.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_65 | 70.0 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_65 | 20.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_65 | 50.0 | 20.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_65 | 5.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_65 | 25.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_65 | 20.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_66 | 19.7 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_66 | 15.5 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_66 | 15.5 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_66 | 67.6 | 21.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_66 | 23.9 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_66 | 22.5 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_66 | 23.9 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_66 | 22.5 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_66 | 18.3 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_66 | 19.7 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_66 | 15.5 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_66 | 15.5 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_66 | 67.6 | 21.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_66 | 23.9 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_66 | 22.5 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_66 | 23.9 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_66 | 22.5 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_66 | 18.3 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_67 | 15.8 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_67 | 14.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_67 | 14.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_67 | 75.4 | 25.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_67 | 8.8 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_67 | 35.1 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_67 | 24.6 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_67 | 7.0 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_67 | 14.0 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_67 | 15.8 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_67 | 14.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_67 | 14.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_67 | 75.4 | 25.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_67 | 8.8 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_67 | 35.1 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_67 | 24.6 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_67 | 7.0 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_67 | 14.0 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_68 | 0.0 | 0.0 | 3.0 | 52.0 | 44.4 | 44.4 | -54.9 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_68 | 0.0 | 0.0 | 3.0 | 52.0 | 44.4 | 44.4 | -54.9 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_68 | 0.0 | 0.0 | 3.0 | 52.0 | 44.4 | 44.4 | -54.9 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_68 | 22.2 | 4.3 | 3.0 | 54.0 | 42.9 | 42.9 | -59.6 | 0.0% | N/A | N/A |
+| azuolas_acoustic | karalius_prof_68 | 0.0 | 0.0 | 3.0 | 52.0 | 44.4 | 44.4 | -54.9 | 0.0% | N/A | N/A |
+| turbo_acoustic | karalius_prof_68 | 33.3 | 4.3 | 2.5 | 32.0 | 66.7 | 66.7 | -38.5 | 0.0% | N/A | N/A |
+| svogunas_acoustic | karalius_prof_68 | 22.2 | 5.8 | 3.0 | 36.0 | 57.1 | 57.1 | -48.3 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_68 | 11.1 | 4.3 | 3.5 | 45.0 | 50.0 | 50.0 | -55.3 | 0.0% | N/A | N/A |
+| upelis_acoustic | karalius_prof_68 | 22.2 | 1.4 | 3.0 | 36.0 | 57.1 | 57.1 | -47.6 | 0.0% | N/A | N/A |
+| paprika_refined | karalius_prof_68 | 0.0 | 0.0 | 4.0 | 97.0 | 22.2 | 22.2 | -75.1 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_68 | 0.0 | 0.0 | 4.0 | 97.0 | 22.2 | 22.2 | -75.1 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_68 | 0.0 | 0.0 | 4.0 | 97.0 | 22.2 | 22.2 | -75.1 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_68 | 22.2 | 4.3 | 5.0 | 98.0 | 14.3 | 14.3 | -80.6 | 0.0% | N/A | N/A |
+| azuolas_refined | karalius_prof_68 | 0.0 | 0.0 | 4.0 | 97.0 | 22.2 | 22.2 | -75.1 | 0.0% | N/A | N/A |
+| turbo_refined | karalius_prof_68 | 33.3 | 4.3 | 4.5 | 56.0 | 33.3 | 33.3 | -54.0 | 0.0% | N/A | N/A |
+| svogunas_refined | karalius_prof_68 | 22.2 | 5.8 | 4.0 | 83.0 | 28.6 | 28.6 | -68.0 | 0.0% | N/A | N/A |
+| lt_ausys_refined | karalius_prof_68 | 11.1 | 4.3 | 4.5 | 90.5 | 25.0 | 25.0 | -72.4 | 0.0% | N/A | N/A |
+| upelis_refined | karalius_prof_68 | 22.2 | 1.4 | 5.0 | 83.0 | 28.6 | 28.6 | -60.9 | 0.0% | N/A | N/A |
+| paprika_acoustic | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_69 | 83.0 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_69 | 25.5 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_69 | 80.8 | 64.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_69 | 42.5 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_69 | 46.8 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_69 | 36.2 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_69 | 31.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_69 | 83.0 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_69 | 25.5 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_69 | 80.8 | 64.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_69 | 42.5 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_69 | 46.8 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_69 | 36.2 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_70 | 13.0 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_70 | 8.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_70 | 10.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_70 | 58.7 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_70 | 15.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_70 | 23.9 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_70 | 15.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_70 | 10.9 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_70 | 8.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_70 | 13.0 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_70 | 8.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_70 | 10.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_70 | 58.7 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_70 | 15.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_70 | 23.9 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_70 | 15.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_70 | 10.9 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_70 | 8.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_71 | 20.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_71 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_71 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_71 | 52.0 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_71 | 18.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_71 | 34.0 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_71 | 22.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_71 | 18.0 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_71 | 16.0 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_71 | 20.0 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_71 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_71 | 10.0 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_71 | 52.0 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_71 | 18.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_71 | 34.0 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_71 | 22.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_71 | 18.0 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_71 | 16.0 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_72 | 5.0 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_72 | 35.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_72 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_72 | 20.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_72 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_72 | 10.0 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_72 | 5.0 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_72 | 35.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_72 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_72 | 20.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_72 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_72 | 10.0 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_72 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_74 | 18.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_74 | 12.1 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_74 | 12.1 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_74 | 72.7 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_74 | 18.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_74 | 27.3 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_74 | 18.2 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_74 | 15.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_74 | 18.2 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_74 | 18.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_74 | 12.1 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_74 | 12.1 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_74 | 72.7 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_74 | 18.2 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_74 | 27.3 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_74 | 18.2 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_74 | 15.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_74 | 18.2 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_75 | 8.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_75 | 6.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_75 | 6.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_75 | 57.8 | 19.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_75 | 8.9 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_75 | 28.9 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_75 | 15.6 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_75 | 11.1 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_75 | 11.1 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_75 | 8.9 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_75 | 6.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_75 | 6.7 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_75 | 57.8 | 19.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_75 | 8.9 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_75 | 28.9 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_75 | 15.6 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_75 | 11.1 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_75 | 11.1 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_76 | 12.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_76 | 7.8 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_76 | 6.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_76 | 54.7 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_76 | 29.7 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_76 | 29.7 | 11.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_76 | 10.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_76 | 9.4 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_76 | 6.2 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_76 | 12.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_76 | 7.8 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_76 | 6.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_76 | 54.7 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_76 | 29.7 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_76 | 29.7 | 11.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_76 | 10.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_76 | 9.4 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_76 | 6.2 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_78 | 23.8 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_78 | 17.5 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_78 | 20.6 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_78 | 61.9 | 29.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_78 | 87.3 | 80.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_78 | 49.2 | 20.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_78 | 34.9 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_78 | 20.6 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_78 | 17.5 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_78 | 23.8 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_78 | 17.5 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_78 | 20.6 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_78 | 61.9 | 29.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_78 | 87.3 | 80.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_78 | 49.2 | 20.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_78 | 34.9 | 14.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_78 | 20.6 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_78 | 17.5 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_80 | 3.5 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_80 | 1.7 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_80 | 1.7 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_80 | 55.2 | 14.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_80 | 5.2 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_80 | 20.7 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_80 | 5.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_80 | 5.2 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_80 | 6.9 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_80 | 3.5 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_80 | 1.7 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_80 | 1.7 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_80 | 55.2 | 14.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_80 | 5.2 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_80 | 20.7 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_80 | 5.2 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_80 | 5.2 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_80 | 6.9 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_81 | 26.1 | 8.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_81 | 17.4 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_81 | 19.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_81 | 71.7 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_81 | 15.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_81 | 43.5 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_81 | 30.4 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_81 | 19.6 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_81 | 13.0 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_81 | 26.1 | 8.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_81 | 17.4 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_81 | 19.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_81 | 71.7 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_81 | 15.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_81 | 43.5 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_81 | 30.4 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_81 | 19.6 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_81 | 13.0 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_82 | 16.7 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_82 | 12.5 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_82 | 18.8 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_82 | 54.2 | 17.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_82 | 16.7 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_82 | 39.6 | 13.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_82 | 18.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_82 | 18.8 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_82 | 14.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_82 | 16.7 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_82 | 12.5 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_82 | 18.8 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_82 | 54.2 | 17.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_82 | 16.7 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_82 | 39.6 | 13.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_82 | 18.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_82 | 18.8 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_82 | 14.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_83 | 17.9 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_83 | 10.7 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_83 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_83 | 55.4 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_83 | 8.9 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_83 | 21.4 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_83 | 21.4 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_83 | 7.1 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_83 | 1.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_83 | 17.9 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_83 | 10.7 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_83 | 12.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_83 | 55.4 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_83 | 8.9 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_83 | 21.4 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_83 | 21.4 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_83 | 7.1 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_83 | 1.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_84 | 22.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_84 | 9.1 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_84 | 11.4 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_84 | 54.5 | 20.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_84 | 29.6 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_84 | 36.4 | 21.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_84 | 20.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_84 | 18.2 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_84 | 20.4 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_84 | 22.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_84 | 9.1 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_84 | 11.4 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_84 | 54.5 | 20.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_84 | 29.6 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_84 | 36.4 | 21.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_84 | 20.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_84 | 18.2 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_84 | 20.4 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_85 | 15.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_85 | 6.8 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_85 | 9.1 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_85 | 68.2 | 25.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_85 | 27.3 | 25.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_85 | 36.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_85 | 15.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_85 | 9.1 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_85 | 6.8 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_85 | 15.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_85 | 6.8 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_85 | 9.1 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_85 | 68.2 | 25.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_85 | 27.3 | 25.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_85 | 36.4 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_85 | 15.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_85 | 9.1 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_85 | 6.8 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_86 | 7.7 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_86 | 3.9 | 1.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_86 | 5.8 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_86 | 50.0 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_86 | 9.6 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_86 | 30.8 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_86 | 9.6 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_86 | 7.7 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_86 | 3.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_86 | 7.7 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_86 | 3.9 | 1.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_86 | 5.8 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_86 | 50.0 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_86 | 9.6 | 3.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_86 | 30.8 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_86 | 9.6 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_86 | 7.7 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_86 | 3.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_87 | 11.9 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_87 | 4.8 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_87 | 4.8 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_87 | 61.9 | 19.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_87 | 11.9 | 6.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_87 | 38.1 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_87 | 16.7 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_87 | 2.4 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_87 | 14.3 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_87 | 11.9 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_87 | 4.8 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_87 | 4.8 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_87 | 61.9 | 19.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_87 | 11.9 | 6.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_87 | 38.1 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_87 | 16.7 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_87 | 2.4 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_87 | 14.3 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_88 | 15.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_88 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_88 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_88 | 54.4 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_88 | 50.0 | 44.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_88 | 39.1 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_88 | 10.9 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_88 | 26.1 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_88 | 21.7 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_88 | 15.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_88 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_88 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_88 | 54.4 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_88 | 50.0 | 44.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_88 | 39.1 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_88 | 10.9 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_88 | 26.1 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_88 | 21.7 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_89 | 52.8 | 26.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_89 | 11.1 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_89 | 30.6 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_89 | 25.0 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_89 | 11.1 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_89 | 13.9 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_89 | 11.1 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_89 | 52.8 | 26.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_89 | 11.1 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_89 | 30.6 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_89 | 25.0 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_89 | 11.1 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_89 | 13.9 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_90 | 12.1 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_90 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_90 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_90 | 69.7 | 24.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_90 | 27.3 | 19.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_90 | 27.3 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_90 | 18.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_90 | 15.2 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_90 | 15.2 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_90 | 12.1 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_90 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_90 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_90 | 69.7 | 24.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_90 | 27.3 | 19.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_90 | 27.3 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_90 | 18.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_90 | 15.2 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_90 | 15.2 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_91 | 17.4 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_91 | 6.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_91 | 6.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_91 | 63.0 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_91 | 15.2 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_91 | 37.0 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_91 | 17.4 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_91 | 8.7 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_91 | 8.7 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_91 | 17.4 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_91 | 6.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_91 | 6.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_91 | 63.0 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_91 | 15.2 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_91 | 37.0 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_91 | 17.4 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_91 | 8.7 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_91 | 8.7 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_92 | 15.7 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_92 | 5.9 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_92 | 7.8 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_92 | 54.9 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_92 | 11.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_92 | 27.4 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_92 | 13.7 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_92 | 5.9 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_92 | 11.8 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_92 | 15.7 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_92 | 5.9 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_92 | 7.8 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_92 | 54.9 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_92 | 11.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_92 | 27.4 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_92 | 13.7 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_92 | 5.9 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_92 | 11.8 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_93 | 16.7 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_93 | 13.3 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_93 | 11.7 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_93 | 58.3 | 18.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_93 | 15.0 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_93 | 33.3 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_93 | 18.3 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_93 | 10.0 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_93 | 5.0 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_93 | 16.7 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_93 | 13.3 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_93 | 11.7 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_93 | 58.3 | 18.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_93 | 15.0 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_93 | 33.3 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_93 | 18.3 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_93 | 10.0 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_93 | 5.0 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_94 | 9.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_94 | 9.4 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_94 | 12.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_94 | 75.0 | 29.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_94 | 15.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_94 | 25.0 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_94 | 12.5 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_94 | 21.9 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_94 | 15.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_94 | 9.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_94 | 9.4 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_94 | 12.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_94 | 75.0 | 29.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_94 | 15.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_94 | 25.0 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_94 | 12.5 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_94 | 21.9 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_94 | 15.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_95 | 18.8 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_95 | 12.5 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_95 | 15.6 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_95 | 84.4 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_95 | 28.1 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_95 | 40.6 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_95 | 12.5 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_95 | 18.8 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_95 | 15.6 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_95 | 18.8 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_95 | 12.5 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_95 | 15.6 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_95 | 84.4 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_95 | 28.1 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_95 | 40.6 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_95 | 12.5 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_95 | 18.8 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_95 | 15.6 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_96 | 28.9 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_96 | 26.3 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_96 | 23.7 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_96 | 76.3 | 32.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_96 | 44.7 | 37.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_96 | 42.1 | 11.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_96 | 34.2 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_96 | 26.3 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_96 | 34.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_96 | 28.9 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_96 | 26.3 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_96 | 23.7 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_96 | 76.3 | 32.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_96 | 44.7 | 37.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_96 | 42.1 | 11.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_96 | 34.2 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_96 | 26.3 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_96 | 34.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_97 | 9.1 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_97 | 47.7 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_97 | 2.3 | 0.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_97 | 2.3 | 0.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_97 | 4.5 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_97 | 2.3 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_97 | 9.1 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_97 | 47.7 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_97 | 2.3 | 0.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_97 | 2.3 | 0.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_97 | 4.5 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_97 | 4.5 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_97 | 2.3 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_98 | 3.9 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_98 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_98 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_98 | 51.9 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_98 | 13.5 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_98 | 17.3 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_98 | 11.5 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_98 | 11.5 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_98 | 5.8 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_98 | 3.9 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_98 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_98 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_98 | 51.9 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_98 | 13.5 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_98 | 17.3 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_98 | 11.5 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_98 | 11.5 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_98 | 5.8 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_99 | 11.9 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_99 | 2.4 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_99 | 2.4 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_99 | 47.6 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_99 | 78.6 | 76.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_99 | 38.1 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_99 | 14.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_99 | 11.9 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_99 | 4.8 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_99 | 11.9 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_99 | 2.4 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_99 | 2.4 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_99 | 47.6 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_99 | 78.6 | 76.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_99 | 38.1 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_99 | 14.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_99 | 11.9 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_99 | 4.8 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_100 | 14.6 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_100 | 4.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_100 | 4.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_100 | 56.1 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_100 | 7.3 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_100 | 12.2 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_100 | 17.1 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_100 | 14.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_100 | 12.2 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_100 | 14.6 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_100 | 4.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_100 | 4.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_100 | 56.1 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_100 | 7.3 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_100 | 12.2 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_100 | 17.1 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_100 | 14.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_100 | 12.2 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_101 | 15.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_101 | 12.8 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_101 | 15.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_101 | 61.5 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_101 | 12.8 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_101 | 33.3 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_101 | 15.4 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_101 | 20.5 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_101 | 20.5 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_101 | 15.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_101 | 12.8 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_101 | 15.4 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_101 | 61.5 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_101 | 12.8 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_101 | 33.3 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_101 | 15.4 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_101 | 20.5 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_101 | 20.5 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_102 | 29.4 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_102 | 11.8 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_102 | 13.7 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_102 | 98.0 | 85.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_102 | 33.3 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_102 | 37.2 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_102 | 31.4 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_102 | 15.7 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_102 | 21.6 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_102 | 29.4 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_102 | 11.8 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_102 | 13.7 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_102 | 98.0 | 85.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_102 | 33.3 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_102 | 37.2 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_102 | 31.4 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_102 | 15.7 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_102 | 21.6 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_103 | 10.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_103 | 1.8 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_103 | 1.8 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_103 | 54.4 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_103 | 54.4 | 51.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_103 | 15.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_103 | 8.8 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_103 | 1.8 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_103 | 1.8 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_103 | 10.5 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_103 | 1.8 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_103 | 1.8 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_103 | 54.4 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_103 | 54.4 | 51.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_103 | 15.8 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_103 | 8.8 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_103 | 1.8 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_103 | 1.8 | 0.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_104 | 25.0 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_104 | 16.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_104 | 16.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_104 | 61.1 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_104 | 36.1 | 28.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_104 | 36.1 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_104 | 27.8 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_104 | 25.0 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_104 | 25.0 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_104 | 25.0 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_104 | 16.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_104 | 16.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_104 | 61.1 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_104 | 36.1 | 28.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_104 | 36.1 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_104 | 27.8 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_104 | 25.0 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_104 | 25.0 | 9.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_105 | 10.0 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_105 | 8.0 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_105 | 8.0 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_105 | 32.0 | 12.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_105 | 14.0 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_105 | 24.0 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_105 | 14.0 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_105 | 14.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_105 | 14.0 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_105 | 10.0 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_105 | 8.0 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_105 | 8.0 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_105 | 32.0 | 12.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_105 | 14.0 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_105 | 24.0 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_105 | 14.0 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_105 | 14.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_105 | 14.0 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_106 | 47.1 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_106 | 14.7 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_106 | 26.5 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_106 | 61.8 | 20.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_106 | 38.2 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_106 | 38.2 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_106 | 41.2 | 15.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_106 | 26.5 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_106 | 26.5 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_106 | 47.1 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_106 | 14.7 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_106 | 26.5 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_106 | 61.8 | 20.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_106 | 38.2 | 11.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_106 | 38.2 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_106 | 41.2 | 15.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_106 | 26.5 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_106 | 26.5 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_107 | 21.7 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_107 | 15.2 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_107 | 13.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_107 | 73.9 | 53.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_107 | 71.7 | 65.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_107 | 45.6 | 22.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_107 | 32.6 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_107 | 13.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_107 | 6.5 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_107 | 21.7 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_107 | 15.2 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_107 | 13.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_107 | 73.9 | 53.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_107 | 71.7 | 65.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_107 | 45.6 | 22.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_107 | 32.6 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_107 | 13.0 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_107 | 6.5 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_108 | 14.6 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_108 | 53.7 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_108 | 19.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_108 | 34.1 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_108 | 12.2 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_108 | 14.6 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_108 | 53.7 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_108 | 19.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_108 | 34.1 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_108 | 12.2 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_108 | 12.2 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_109 | 17.3 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_109 | 9.6 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_109 | 17.3 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_109 | 53.9 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_109 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_109 | 34.6 | 14.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_109 | 17.3 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_109 | 23.1 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_109 | 23.1 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_109 | 17.3 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_109 | 9.6 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_109 | 17.3 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_109 | 53.9 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_109 | 11.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_109 | 34.6 | 14.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_109 | 17.3 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_109 | 23.1 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_109 | 23.1 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_110 | 11.1 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_110 | 8.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_110 | 5.6 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_110 | 44.4 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_110 | 6.9 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_110 | 20.8 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_110 | 13.9 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_110 | 5.6 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_110 | 5.6 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_110 | 11.1 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_110 | 8.3 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_110 | 5.6 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_110 | 44.4 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_110 | 6.9 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_110 | 20.8 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_110 | 13.9 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_110 | 5.6 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_110 | 5.6 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_111 | 11.6 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_111 | 4.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_111 | 4.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_111 | 46.5 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_111 | 25.6 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_111 | 27.9 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_111 | 9.3 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_111 | 9.3 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_111 | 4.7 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_111 | 11.6 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_111 | 4.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_111 | 4.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_111 | 46.5 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_111 | 25.6 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_111 | 27.9 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_111 | 9.3 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_111 | 9.3 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_111 | 4.7 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_112 | 5.5 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_112 | 3.6 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_112 | 3.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_112 | 61.8 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_112 | 5.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_112 | 34.5 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_112 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_112 | 7.3 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_112 | 5.5 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_112 | 5.5 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_112 | 3.6 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_112 | 3.6 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_112 | 61.8 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_112 | 5.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_112 | 34.5 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_112 | 9.1 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_112 | 7.3 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_112 | 5.5 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_113 | 13.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_113 | 13.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_113 | 8.7 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_113 | 65.2 | 27.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_113 | 13.0 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_113 | 32.6 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_113 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_113 | 4.3 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_113 | 13.0 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_113 | 13.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_113 | 13.0 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_113 | 8.7 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_113 | 65.2 | 27.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_113 | 13.0 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_113 | 32.6 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_113 | 8.7 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_113 | 4.3 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_113 | 13.0 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_114 | 17.0 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_114 | 6.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_114 | 6.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_114 | 89.4 | 74.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_114 | 14.9 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_114 | 17.0 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_114 | 25.5 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_114 | 8.5 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_114 | 19.1 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_114 | 17.0 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_114 | 6.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_114 | 6.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_114 | 89.4 | 74.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_114 | 14.9 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_114 | 17.0 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_114 | 25.5 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_114 | 8.5 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_114 | 19.1 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_115 | 8.6 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_115 | 3.5 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_115 | 5.2 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_115 | 60.3 | 23.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_115 | 8.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_115 | 25.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_115 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_115 | 8.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_115 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_115 | 8.6 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_115 | 3.5 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_115 | 5.2 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_115 | 60.3 | 23.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_115 | 8.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_115 | 25.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_115 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_115 | 8.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_115 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_116 | 40.0 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_116 | 30.0 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_116 | 30.0 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_116 | 60.0 | 33.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_116 | 25.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_116 | 25.0 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_116 | 30.0 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_116 | 45.0 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_116 | 35.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_116 | 40.0 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_116 | 30.0 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_116 | 30.0 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_116 | 60.0 | 33.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_116 | 25.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_116 | 25.0 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_116 | 30.0 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_116 | 45.0 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_116 | 35.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_117 | 33.3 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_117 | 18.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_117 | 18.2 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_117 | 60.6 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_117 | 72.7 | 64.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_117 | 90.9 | 91.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_117 | 30.3 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_117 | 21.2 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_117 | 15.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_117 | 33.3 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_117 | 18.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_117 | 18.2 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_117 | 60.6 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_117 | 72.7 | 64.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_117 | 90.9 | 91.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_117 | 30.3 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_117 | 21.2 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_117 | 15.2 | 1.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_118 | 8.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_118 | 8.2 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_118 | 8.2 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_118 | 55.1 | 22.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_118 | 14.3 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_118 | 22.4 | 8.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_118 | 14.3 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_118 | 12.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_118 | 10.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_118 | 8.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_118 | 8.2 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_118 | 8.2 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_118 | 55.1 | 22.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_118 | 14.3 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_118 | 22.4 | 8.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_118 | 14.3 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_118 | 12.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_118 | 10.2 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_119 | 39.4 | 19.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_119 | 45.5 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_119 | 57.6 | 32.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_119 | 69.7 | 39.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_119 | 27.3 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_119 | 21.2 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_119 | 39.4 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_119 | 27.3 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_119 | 33.3 | 16.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_119 | 39.4 | 19.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_119 | 45.5 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_119 | 57.6 | 32.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_119 | 69.7 | 39.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_119 | 27.3 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_119 | 21.2 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_119 | 39.4 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_119 | 27.3 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_119 | 33.3 | 16.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_120 | 16.3 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_120 | 12.2 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_120 | 12.2 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_120 | 57.1 | 18.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_120 | 10.2 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_120 | 28.6 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_120 | 12.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_120 | 4.1 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_120 | 6.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_120 | 16.3 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_120 | 12.2 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_120 | 12.2 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_120 | 57.1 | 18.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_120 | 10.2 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_120 | 28.6 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_120 | 12.2 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_120 | 4.1 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_120 | 6.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_121 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_121 | 6.3 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_121 | 7.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_121 | 61.9 | 20.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_121 | 27.0 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_121 | 33.3 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_121 | 17.5 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_121 | 14.3 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_121 | 17.5 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_121 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_121 | 6.3 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_121 | 7.9 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_121 | 61.9 | 20.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_121 | 27.0 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_121 | 33.3 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_121 | 17.5 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_121 | 14.3 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_121 | 17.5 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_122 | 19.2 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_122 | 1.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_122 | 1.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_122 | 57.7 | 21.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_122 | 50.0 | 38.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_122 | 25.0 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_122 | 23.1 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_122 | 5.8 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_122 | 3.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_122 | 19.2 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_122 | 1.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_122 | 1.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_122 | 57.7 | 21.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_122 | 50.0 | 38.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_122 | 25.0 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_122 | 23.1 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_122 | 5.8 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_122 | 3.9 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_123 | 17.5 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_123 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_123 | 7.5 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_123 | 65.0 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_123 | 17.5 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_123 | 32.5 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_123 | 22.5 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_123 | 5.0 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_123 | 15.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_123 | 17.5 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_123 | 5.0 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_123 | 7.5 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_123 | 65.0 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_123 | 17.5 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_123 | 32.5 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_123 | 22.5 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_123 | 5.0 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_123 | 15.0 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | karalius_prof_124 | 13.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | karalius_prof_124 | 10.8 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | karalius_prof_124 | 10.8 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | karalius_prof_124 | 83.8 | 26.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | karalius_prof_124 | 21.6 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | karalius_prof_124 | 35.1 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | karalius_prof_124 | 27.0 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | karalius_prof_124 | 8.1 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | karalius_prof_124 | 13.5 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | karalius_prof_124 | 13.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | karalius_prof_124 | 10.8 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | karalius_prof_124 | 10.8 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | karalius_prof_124 | 83.8 | 26.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | karalius_prof_124 | 21.6 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | karalius_prof_124 | 35.1 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | karalius_prof_124 | 27.0 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | karalius_prof_124 | 8.1 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | karalius_prof_124 | 13.5 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | wizjo_01 | 32.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | wizjo_01 | 10.8 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | wizjo_01 | 10.8 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | wizjo_01 | 75.7 | 29.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | wizjo_01 | 56.8 | 49.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | wizjo_01 | 35.1 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | wizjo_01 | 27.0 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | wizjo_01 | 10.8 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | wizjo_01 | 18.9 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | wizjo_01 | 32.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | wizjo_01 | 10.8 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | wizjo_01 | 10.8 | 2.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | wizjo_01 | 75.7 | 29.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | wizjo_01 | 56.8 | 49.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | wizjo_01 | 35.1 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | wizjo_01 | 27.0 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | wizjo_01 | 10.8 | 3.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | wizjo_01 | 18.9 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | yt_mkkax | 7.1 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | yt_mkkax | 85.7 | 23.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | yt_mkkax | 21.4 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | yt_mkkax | 28.6 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | yt_mkkax | 7.1 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | yt_mkkax | 7.1 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | yt_mkkax | 85.7 | 23.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | yt_mkkax | 21.4 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | yt_mkkax | 28.6 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | yt_mkkax | 7.1 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | yt_mkkax | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | lietuvameme_ai | 35.7 | 13.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | lietuvameme_ai | 42.9 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | lietuvameme_ai | 35.7 | 13.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | lietuvameme_ai | 71.4 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | lietuvameme_ai | 21.4 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | lietuvameme_ai | 7.1 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | lietuvameme_ai | 35.7 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | lietuvameme_ai | 35.7 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | lietuvameme_ai | 42.9 | 19.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | lietuvameme_ai | 35.7 | 13.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | lietuvameme_ai | 42.9 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | lietuvameme_ai | 35.7 | 13.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | lietuvameme_ai | 71.4 | 16.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | lietuvameme_ai | 21.4 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | lietuvameme_ai | 7.1 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | lietuvameme_ai | 35.7 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | lietuvameme_ai | 35.7 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | lietuvameme_ai | 42.9 | 19.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | veltiepatys_01 | 19.6 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | veltiepatys_01 | 16.1 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | veltiepatys_01 | 23.2 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | veltiepatys_01 | 85.7 | 38.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | veltiepatys_01 | 12.5 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | veltiepatys_01 | 37.5 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | veltiepatys_01 | 30.4 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | veltiepatys_01 | 17.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | veltiepatys_01 | 17.9 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | veltiepatys_01 | 19.6 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | veltiepatys_01 | 16.1 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | veltiepatys_01 | 23.2 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | veltiepatys_01 | 85.7 | 38.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | veltiepatys_01 | 12.5 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | veltiepatys_01 | 37.5 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | veltiepatys_01 | 30.4 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | veltiepatys_01 | 17.9 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | veltiepatys_01 | 17.9 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | veltiepatys_02 | 33.3 | 6.7 | 17.0 | 17.5 | 100.0 | 100.0 | -21.0 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | veltiepatys_02 | 33.3 | 6.7 | 17.0 | 17.5 | 100.0 | 100.0 | -21.0 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | veltiepatys_02 | 33.3 | 6.7 | 17.0 | 17.5 | 100.0 | 100.0 | -21.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | veltiepatys_02 | 100.0 | 20.0 | 15.0 | 44.0 | 100.0 | 100.0 | -44.0 | 0.0% | N/A | N/A |
+| azuolas_acoustic | veltiepatys_02 | 33.3 | 11.1 | 17.0 | 17.5 | 100.0 | 100.0 | -21.0 | 0.0% | N/A | N/A |
+| turbo_acoustic | veltiepatys_02 | 83.3 | 26.7 | 1.0 | 10.0 | 100.0 | 100.0 | -10.0 | 0.0% | N/A | N/A |
+| svogunas_acoustic | veltiepatys_02 | 50.0 | 17.8 | 15.0 | 25.0 | 100.0 | 100.0 | -26.3 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | veltiepatys_02 | 0.0 | 0.0 | 18.0 | 14.5 | 83.3 | 83.3 | -18.3 | 0.0% | N/A | N/A |
+| upelis_acoustic | veltiepatys_02 | 50.0 | 8.9 | 31.0 | 7.0 | 66.7 | 66.7 | -7.3 | 0.0% | N/A | N/A |
+| paprika_refined | veltiepatys_02 | 33.3 | 6.7 | 17.5 | 41.5 | 75.0 | 75.0 | -38.2 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | veltiepatys_02 | 33.3 | 6.7 | 17.5 | 41.5 | 75.0 | 75.0 | -38.2 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_refined | veltiepatys_02 | 33.3 | 6.7 | 17.5 | 41.5 | 75.0 | 75.0 | -38.2 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | veltiepatys_02 | 100.0 | 20.0 | 21.0 | 44.0 | 100.0 | 100.0 | -44.0 | 0.0% | N/A | N/A |
+| azuolas_refined | veltiepatys_02 | 33.3 | 11.1 | 17.5 | 41.5 | 75.0 | 75.0 | -38.2 | 0.0% | N/A | N/A |
+| turbo_refined | veltiepatys_02 | 83.3 | 26.7 | 14.0 | 53.0 | 0.0 | 0.0 | -53.0 | 0.0% | N/A | N/A |
+| svogunas_refined | veltiepatys_02 | 50.0 | 17.8 | 21.0 | 44.0 | 66.7 | 66.7 | -45.3 | 0.0% | N/A | N/A |
+| lt_ausys_refined | veltiepatys_02 | 0.0 | 0.0 | 17.5 | 31.0 | 66.7 | 66.7 | -24.8 | 0.0% | N/A | N/A |
+| upelis_refined | veltiepatys_02 | 50.0 | 8.9 | 14.0 | 23.0 | 33.3 | 33.3 | -15.7 | 0.0% | N/A | N/A |
+| paprika_acoustic | veltiepatys_03 | 30.8 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | veltiepatys_03 | 26.9 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | veltiepatys_03 | 26.9 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | veltiepatys_03 | 65.4 | 19.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | veltiepatys_03 | 15.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | veltiepatys_03 | 50.0 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | veltiepatys_03 | 34.6 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | veltiepatys_03 | 19.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | veltiepatys_03 | 15.4 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | veltiepatys_03 | 30.8 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | veltiepatys_03 | 26.9 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | veltiepatys_03 | 26.9 | 5.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | veltiepatys_03 | 65.4 | 19.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | veltiepatys_03 | 15.4 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | veltiepatys_03 | 50.0 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | veltiepatys_03 | 34.6 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | veltiepatys_03 | 19.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | veltiepatys_03 | 15.4 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | veltiepatys_04 | 9.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | veltiepatys_04 | 7.1 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | veltiepatys_04 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | veltiepatys_04 | 61.9 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | veltiepatys_04 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | veltiepatys_04 | 26.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | veltiepatys_04 | 14.3 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | veltiepatys_04 | 4.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | veltiepatys_04 | 4.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | veltiepatys_04 | 9.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | veltiepatys_04 | 7.1 | 2.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | veltiepatys_04 | 4.8 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | veltiepatys_04 | 61.9 | 13.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | veltiepatys_04 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | veltiepatys_04 | 26.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | veltiepatys_04 | 14.3 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | veltiepatys_04 | 4.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | veltiepatys_04 | 4.8 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | klajumas_01 | 47.6 | 19.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | klajumas_01 | 40.5 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | klajumas_01 | 42.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | klajumas_01 | 71.4 | 26.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | klajumas_01 | 33.3 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | klajumas_01 | 50.0 | 17.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | klajumas_01 | 45.2 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | klajumas_01 | 50.0 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | klajumas_01 | 35.7 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | klajumas_01 | 47.6 | 19.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | klajumas_01 | 40.5 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | klajumas_01 | 42.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | klajumas_01 | 71.4 | 26.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | klajumas_01 | 33.3 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | klajumas_01 | 50.0 | 17.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | klajumas_01 | 45.2 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | klajumas_01 | 50.0 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | klajumas_01 | 35.7 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | ltu_clips_01 | 25.0 | 5.0 | 8.0 | 21.0 | 66.7 | 66.7 | -39.7 | 0.0% | N/A | N/A |
+| paprika_ct2_acoustic | ltu_clips_01 | 25.0 | 5.0 | 8.0 | 21.0 | 66.7 | 66.7 | -39.7 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | ltu_clips_01 | 0.0 | 0.0 | 8.0 | 35.0 | 75.0 | 75.0 | -42.0 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | ltu_clips_01 | 100.0 | 35.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| azuolas_acoustic | ltu_clips_01 | 0.0 | 0.0 | 8.0 | 35.0 | 75.0 | 75.0 | -42.0 | 0.0% | N/A | N/A |
+| turbo_acoustic | ltu_clips_01 | 25.0 | 5.0 | 8.0 | 28.0 | 66.7 | 66.7 | -28.0 | 0.0% | N/A | N/A |
+| svogunas_acoustic | ltu_clips_01 | 0.0 | 0.0 | 8.0 | 35.0 | 75.0 | 75.0 | -42.0 | 0.0% | N/A | N/A |
+| lt_ausys_acoustic | ltu_clips_01 | 25.0 | 5.0 | 8.0 | 21.0 | 66.7 | 66.7 | -39.7 | 0.0% | N/A | N/A |
+| upelis_acoustic | ltu_clips_01 | 0.0 | 0.0 | 8.0 | 35.0 | 75.0 | 75.0 | -42.0 | 0.0% | N/A | N/A |
+| paprika_refined | ltu_clips_01 | 25.0 | 5.0 | 10.0 | 33.0 | 66.7 | 66.7 | -51.7 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | ltu_clips_01 | 25.0 | 5.0 | 10.0 | 33.0 | 66.7 | 66.7 | -51.7 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_refined | ltu_clips_01 | 0.0 | 0.0 | 9.5 | 62.5 | 50.0 | 50.0 | -62.8 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | ltu_clips_01 | 100.0 | 35.0 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| azuolas_refined | ltu_clips_01 | 0.0 | 0.0 | 9.5 | 62.5 | 50.0 | 50.0 | -62.8 | 0.0% | N/A | N/A |
+| turbo_refined | ltu_clips_01 | 25.0 | 5.0 | 10.0 | 30.0 | 66.7 | 66.7 | -31.3 | 0.0% | N/A | N/A |
+| svogunas_refined | ltu_clips_01 | 0.0 | 0.0 | 9.5 | 62.5 | 50.0 | 50.0 | -62.8 | 0.0% | N/A | N/A |
+| lt_ausys_refined | ltu_clips_01 | 25.0 | 5.0 | 10.0 | 33.0 | 66.7 | 66.7 | -51.7 | 0.0% | N/A | N/A |
+| upelis_refined | ltu_clips_01 | 0.0 | 0.0 | 9.5 | 62.5 | 50.0 | 50.0 | -62.8 | 0.0% | N/A | N/A |
+| paprika_acoustic | yt_shorts_1ymi | 35.1 | 9.4 | 24.0 | 22.0 | 62.5 | 75.0 | -14.9 | 15.3% | N/A | N/A |
+| paprika_ct2_acoustic | yt_shorts_1ymi | 24.6 | 7.8 | 22.0 | 22.0 | 62.2 | 75.6 | -17.6 | 15.3% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | yt_shorts_1ymi | 22.8 | 7.2 | 22.5 | 22.5 | 63.0 | 76.1 | -18.0 | 15.3% | N/A | N/A |
+| whisper_small_lt_acoustic | yt_shorts_1ymi | 80.7 | 26.4 | 25.0 | 10.0 | 63.6 | 72.7 | -120.5 | 75.4% | N/A | N/A |
+| azuolas_acoustic | yt_shorts_1ymi | 94.7 | 92.2 | 14892.0 | 16170.0 | 0.0 | 0.0 | +15787.7 | 70.3% | N/A | N/A |
+| turbo_acoustic | yt_shorts_1ymi | 56.1 | 13.6 | 22.0 | 22.5 | 64.3 | 71.4 | -9.7 | 16.7% | N/A | N/A |
+| svogunas_acoustic | yt_shorts_1ymi | 42.1 | 10.8 | 25.0 | 22.5 | 58.3 | 72.2 | -1.7 | 16.2% | N/A | N/A |
+| lt_ausys_acoustic | yt_shorts_1ymi | 15.8 | 4.7 | 22.5 | 20.0 | 66.7 | 79.2 | -8.1 | 2.7% | N/A | N/A |
+| upelis_acoustic | yt_shorts_1ymi | 15.8 | 6.4 | 22.5 | 20.0 | 64.6 | 77.1 | -12.7 | 7.2% | N/A | N/A |
+| paprika_refined | yt_shorts_1ymi | 35.1 | 9.4 | 24.5 | 30.0 | 52.5 | 57.5 | -37.5 | 12.0% | N/A | N/A |
+| paprika_ct2_refined | yt_shorts_1ymi | 24.6 | 7.8 | 22.0 | 28.0 | 51.1 | 55.6 | -38.4 | 12.0% | N/A | N/A |
+| paprika_ct2_fp16_refined | yt_shorts_1ymi | 22.8 | 7.2 | 22.5 | 27.5 | 52.2 | 56.5 | -37.7 | 12.0% | N/A | N/A |
+| whisper_small_lt_refined | yt_shorts_1ymi | 80.7 | 26.4 | 22.0 | 30.0 | 54.5 | 54.5 | -146.5 | 73.7% | N/A | N/A |
+| azuolas_refined | yt_shorts_1ymi | 94.7 | 92.2 | 14919.0 | 16129.0 | 0.0 | 0.0 | +15744.0 | 70.3% | N/A | N/A |
+| turbo_refined | yt_shorts_1ymi | 56.1 | 13.6 | 22.0 | 30.0 | 57.1 | 57.1 | -33.4 | 12.9% | N/A | N/A |
+| svogunas_refined | yt_shorts_1ymi | 42.1 | 10.8 | 24.5 | 30.5 | 52.8 | 58.3 | -22.2 | 11.7% | N/A | N/A |
+| lt_ausys_refined | yt_shorts_1ymi | 15.8 | 4.7 | 24.0 | 29.0 | 56.2 | 60.4 | -30.7 | 0.4% | N/A | N/A |
+| upelis_refined | yt_shorts_1ymi | 15.8 | 6.4 | 22.5 | 30.0 | 52.1 | 56.2 | -36.7 | 4.8% | N/A | N/A |
+| paprika_acoustic | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | yt_shorts_xzgd | 68.0 | 17.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | yt_shorts_xzgd | 24.0 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | yt_shorts_xzgd | 40.0 | 15.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | yt_shorts_xzgd | 40.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | yt_shorts_xzgd | 36.0 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | yt_shorts_xzgd | 32.0 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | yt_shorts_xzgd | 36.0 | 9.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | yt_shorts_xzgd | 68.0 | 17.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | yt_shorts_xzgd | 24.0 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | yt_shorts_xzgd | 40.0 | 15.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | yt_shorts_xzgd | 40.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | yt_shorts_xzgd | 36.0 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | yt_shorts_xzgd | 32.0 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | yt_shorts_dpvn | 23.1 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | yt_shorts_dpvn | 69.2 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | yt_shorts_dpvn | 30.8 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | yt_shorts_dpvn | 28.2 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | yt_shorts_dpvn | 25.6 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | yt_shorts_dpvn | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | yt_shorts_dpvn | 23.1 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | yt_shorts_dpvn | 69.2 | 28.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | yt_shorts_dpvn | 30.8 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | yt_shorts_dpvn | 28.2 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | yt_shorts_dpvn | 25.6 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | yt_shorts_dpvn | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | yt_shorts_dpvn | 2.6 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | yt_shorts_hxh | 17.2 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | yt_shorts_hxh | 17.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | yt_shorts_hxh | 18.4 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | yt_shorts_hxh | 56.3 | 27.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | yt_shorts_hxh | 43.7 | 31.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | yt_shorts_hxh | 47.1 | 30.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | yt_shorts_hxh | 21.8 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | yt_shorts_hxh | 25.3 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | yt_shorts_hxh | 21.8 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | yt_shorts_hxh | 17.2 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | yt_shorts_hxh | 17.2 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | yt_shorts_hxh | 18.4 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | yt_shorts_hxh | 56.3 | 27.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | yt_shorts_hxh | 43.7 | 31.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | yt_shorts_hxh | 47.1 | 30.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | yt_shorts_hxh | 21.8 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | yt_shorts_hxh | 25.3 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | yt_shorts_hxh | 21.8 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | yt_shorts_wxhg | 20.6 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | yt_shorts_wxhg | 9.6 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | yt_shorts_wxhg | 6.8 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | yt_shorts_wxhg | 56.2 | 17.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | yt_shorts_wxhg | 41.1 | 35.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | yt_shorts_wxhg | 37.0 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | yt_shorts_wxhg | 28.8 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | yt_shorts_wxhg | 5.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | yt_shorts_wxhg | 13.7 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | yt_shorts_wxhg | 20.6 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | yt_shorts_wxhg | 9.6 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | yt_shorts_wxhg | 6.8 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | yt_shorts_wxhg | 56.2 | 17.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | yt_shorts_wxhg | 41.1 | 35.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | yt_shorts_wxhg | 37.0 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | yt_shorts_wxhg | 28.8 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | yt_shorts_wxhg | 5.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | yt_shorts_wxhg | 13.7 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | yt_shorts_9mkc | 50.0 | 20.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | yt_shorts_9mkc | 23.3 | 11.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | yt_shorts_9mkc | 50.0 | 23.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | yt_shorts_9mkc | 70.0 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | yt_shorts_9mkc | 36.7 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | yt_shorts_9mkc | 33.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | yt_shorts_9mkc | 36.7 | 14.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | yt_shorts_9mkc | 23.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | yt_shorts_9mkc | 23.3 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | yt_shorts_9mkc | 50.0 | 20.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | yt_shorts_9mkc | 23.3 | 11.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | yt_shorts_9mkc | 50.0 | 23.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | yt_shorts_9mkc | 70.0 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | yt_shorts_9mkc | 36.7 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | yt_shorts_9mkc | 33.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | yt_shorts_9mkc | 36.7 | 14.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | yt_shorts_9mkc | 23.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | yt_shorts_9mkc | 23.3 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | yt_zl7f | 30.0 | 8.3 | 45.0 | 34.0 | 57.1 | 85.7 | -24.9 | 0.5% | N/A | N/A |
+| paprika_ct2_acoustic | yt_zl7f | 20.0 | 4.2 | 43.5 | 39.5 | 62.5 | 87.5 | -27.4 | 0.5% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | yt_zl7f | 20.0 | 4.2 | 43.5 | 39.5 | 62.5 | 87.5 | -27.4 | 0.5% | N/A | N/A |
+| whisper_small_lt_acoustic | yt_zl7f | 100.0 | 64.6 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| azuolas_acoustic | yt_zl7f | 10.0 | 4.2 | 41.0 | 34.0 | 66.7 | 88.9 | -21.9 | 0.5% | N/A | N/A |
+| turbo_acoustic | yt_zl7f | 50.0 | 25.0 | 45.0 | 45.0 | 40.0 | 60.0 | +1912.8 | 100.0% | N/A | N/A |
+| svogunas_acoustic | yt_zl7f | 50.0 | 39.6 | 42.0 | 34.0 | 80.0 | 80.0 | +2015.0 | 86.3% | N/A | N/A |
+| lt_ausys_acoustic | yt_zl7f | 20.0 | 4.2 | 37.0 | 27.5 | 62.5 | 75.0 | +450.5 | 32.2% | N/A | N/A |
+| upelis_acoustic | yt_zl7f | 30.0 | 14.6 | 42.0 | 45.0 | 42.9 | 57.1 | +1340.1 | 100.0% | N/A | N/A |
+| paprika_refined | yt_zl7f | 30.0 | 8.3 | 66.0 | 50.0 | 14.3 | 14.3 | -54.0 | 0.0% | N/A | N/A |
+| paprika_ct2_refined | yt_zl7f | 20.0 | 4.2 | 60.5 | 64.0 | 12.5 | 12.5 | -58.7 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_refined | yt_zl7f | 20.0 | 4.2 | 60.5 | 64.0 | 12.5 | 12.5 | -58.7 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | yt_zl7f | 100.0 | 64.6 | N/A | N/A | N/A | N/A | N/A | N/A | N/A | N/A |
+| azuolas_refined | yt_zl7f | 10.0 | 4.2 | 44.0 | 50.0 | 33.3 | 33.3 | -50.4 | 0.0% | N/A | N/A |
+| turbo_refined | yt_zl7f | 50.0 | 25.0 | 44.0 | 92.0 | 20.0 | 20.0 | +1882.6 | 100.0% | N/A | N/A |
+| svogunas_refined | yt_zl7f | 50.0 | 39.6 | 44.0 | 78.0 | 20.0 | 20.0 | +1978.8 | 86.3% | N/A | N/A |
+| lt_ausys_refined | yt_zl7f | 20.0 | 4.2 | 42.0 | 64.0 | 37.5 | 37.5 | +418.3 | 32.2% | N/A | N/A |
+| upelis_refined | yt_zl7f | 30.0 | 14.6 | 44.0 | 92.0 | 14.3 | 14.3 | +1308.3 | 100.0% | N/A | N/A |
+| paprika_acoustic | radwimpslover_01 | 58.0 | 18.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | radwimpslover_01 | 29.0 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | radwimpslover_01 | 24.6 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | radwimpslover_01 | 66.7 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | radwimpslover_01 | 27.5 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | radwimpslover_01 | 60.9 | 30.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | radwimpslover_01 | 60.9 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | radwimpslover_01 | 44.9 | 19.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | radwimpslover_01 | 56.5 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | radwimpslover_01 | 58.0 | 18.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | radwimpslover_01 | 29.0 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | radwimpslover_01 | 24.6 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | radwimpslover_01 | 66.7 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | radwimpslover_01 | 27.5 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | radwimpslover_01 | 60.9 | 30.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | radwimpslover_01 | 60.9 | 20.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | radwimpslover_01 | 44.9 | 19.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | radwimpslover_01 | 56.5 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | belenkaskrc_01 | 31.0 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | belenkaskrc_01 | 20.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | belenkaskrc_01 | 20.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | belenkaskrc_01 | 75.9 | 34.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | belenkaskrc_01 | 34.5 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | belenkaskrc_01 | 41.4 | 19.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | belenkaskrc_01 | 31.0 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | belenkaskrc_01 | 34.5 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | belenkaskrc_01 | 37.9 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | belenkaskrc_01 | 31.0 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | belenkaskrc_01 | 20.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | belenkaskrc_01 | 20.7 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | belenkaskrc_01 | 75.9 | 34.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | belenkaskrc_01 | 34.5 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | belenkaskrc_01 | 41.4 | 19.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | belenkaskrc_01 | 31.0 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | belenkaskrc_01 | 34.5 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | belenkaskrc_01 | 37.9 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | joku_bas_01 | 41.7 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | joku_bas_01 | 33.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | joku_bas_01 | 33.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | joku_bas_01 | 66.7 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | joku_bas_01 | 33.3 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | joku_bas_01 | 66.7 | 18.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | joku_bas_01 | 16.7 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | joku_bas_01 | 8.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | joku_bas_01 | 8.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | joku_bas_01 | 41.7 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | joku_bas_01 | 33.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | joku_bas_01 | 33.3 | 10.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | joku_bas_01 | 66.7 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | joku_bas_01 | 33.3 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | joku_bas_01 | 66.7 | 18.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | joku_bas_01 | 16.7 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | joku_bas_01 | 8.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | joku_bas_01 | 8.3 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | dzonis_01 | 18.8 | 5.3 | 14.0 | 25.0 | 76.9 | 76.9 | -16.3 | 0.9% | N/A | N/A |
+| paprika_ct2_acoustic | dzonis_01 | 18.8 | 5.3 | 14.0 | 25.0 | 76.9 | 76.9 | -16.3 | 0.9% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | dzonis_01 | 18.8 | 5.3 | 14.0 | 25.0 | 76.9 | 76.9 | -16.3 | 0.9% | N/A | N/A |
+| whisper_small_lt_acoustic | dzonis_01 | 56.2 | 18.1 | 15.0 | 32.0 | 71.4 | 71.4 | -25.9 | 0.9% | N/A | N/A |
+| azuolas_acoustic | dzonis_01 | 0.0 | 0.0 | 12.5 | 29.5 | 75.0 | 75.0 | -22.2 | 0.9% | N/A | N/A |
+| turbo_acoustic | dzonis_01 | 18.8 | 5.3 | 14.0 | 25.0 | 76.9 | 76.9 | -16.3 | 0.9% | N/A | N/A |
+| svogunas_acoustic | dzonis_01 | 18.8 | 5.3 | 14.0 | 25.0 | 76.9 | 76.9 | -16.3 | 0.9% | N/A | N/A |
+| lt_ausys_acoustic | dzonis_01 | 6.2 | 2.1 | 13.0 | 29.0 | 80.0 | 80.0 | -18.1 | 0.9% | N/A | N/A |
+| upelis_acoustic | dzonis_01 | 0.0 | 0.0 | 12.5 | 29.5 | 75.0 | 75.0 | -22.2 | 0.9% | N/A | N/A |
+| paprika_refined | dzonis_01 | 18.8 | 5.3 | 20.0 | 31.0 | 53.8 | 61.5 | -19.4 | 0.9% | N/A | N/A |
+| paprika_ct2_refined | dzonis_01 | 18.8 | 5.3 | 20.0 | 31.0 | 53.8 | 61.5 | -19.4 | 0.9% | N/A | N/A |
+| paprika_ct2_fp16_refined | dzonis_01 | 18.8 | 5.3 | 20.0 | 31.0 | 53.8 | 61.5 | -19.4 | 0.9% | N/A | N/A |
+| whisper_small_lt_refined | dzonis_01 | 56.2 | 18.1 | 30.0 | 25.0 | 57.1 | 57.1 | -27.7 | 0.9% | N/A | N/A |
+| azuolas_refined | dzonis_01 | 0.0 | 0.0 | 12.5 | 30.5 | 56.2 | 62.5 | -24.7 | 0.9% | N/A | N/A |
+| turbo_refined | dzonis_01 | 18.8 | 5.3 | 20.0 | 31.0 | 53.8 | 61.5 | -19.4 | 0.9% | N/A | N/A |
+| svogunas_refined | dzonis_01 | 18.8 | 5.3 | 20.0 | 31.0 | 53.8 | 61.5 | -19.4 | 0.9% | N/A | N/A |
+| lt_ausys_refined | dzonis_01 | 6.2 | 2.1 | 13.0 | 30.0 | 60.0 | 66.7 | -20.7 | 0.9% | N/A | N/A |
+| upelis_refined | dzonis_01 | 0.0 | 0.0 | 12.5 | 30.5 | 56.2 | 62.5 | -24.7 | 0.9% | N/A | N/A |
+| paprika_acoustic | juokofabrikas_01 | 10.3 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | juokofabrikas_01 | 10.3 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | juokofabrikas_01 | 10.3 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | juokofabrikas_01 | 44.8 | 13.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | juokofabrikas_01 | 17.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | juokofabrikas_01 | 31.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | juokofabrikas_01 | 13.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | juokofabrikas_01 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | juokofabrikas_01 | 13.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | juokofabrikas_01 | 10.3 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | juokofabrikas_01 | 10.3 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | juokofabrikas_01 | 10.3 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | juokofabrikas_01 | 44.8 | 13.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | juokofabrikas_01 | 17.2 | 12.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | juokofabrikas_01 | 31.0 | 10.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | juokofabrikas_01 | 13.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | juokofabrikas_01 | 10.3 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | juokofabrikas_01 | 13.8 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | mandari_nass_01 | 27.0 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | mandari_nass_01 | 16.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | mandari_nass_01 | 21.6 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | mandari_nass_01 | 81.1 | 28.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | mandari_nass_01 | 37.8 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | mandari_nass_01 | 40.5 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | mandari_nass_01 | 29.7 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | mandari_nass_01 | 18.9 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | mandari_nass_01 | 27.0 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | mandari_nass_01 | 27.0 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | mandari_nass_01 | 16.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | mandari_nass_01 | 21.6 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | mandari_nass_01 | 81.1 | 28.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | mandari_nass_01 | 37.8 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | mandari_nass_01 | 40.5 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | mandari_nass_01 | 29.7 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | mandari_nass_01 | 18.9 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | mandari_nass_01 | 27.0 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | dominykas_01 | 10.5 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | dominykas_01 | 52.6 | 16.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | dominykas_01 | 10.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | dominykas_01 | 10.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | dominykas_01 | 10.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | dominykas_01 | 10.5 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | dominykas_01 | 52.6 | 16.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | dominykas_01 | 10.5 | 2.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | dominykas_01 | 10.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | dominykas_01 | 10.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | dominykas_01 | 10.5 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | lukasdaah_01 | 25.8 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | lukasdaah_01 | 19.1 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | lukasdaah_01 | 14.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | lukasdaah_01 | 79.8 | 32.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | lukasdaah_01 | 20.2 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | lukasdaah_01 | 44.9 | 22.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | lukasdaah_01 | 33.7 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | lukasdaah_01 | 14.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | lukasdaah_01 | 19.1 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | lukasdaah_01 | 25.8 | 8.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | lukasdaah_01 | 19.1 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | lukasdaah_01 | 14.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | lukasdaah_01 | 79.8 | 32.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | lukasdaah_01 | 20.2 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | lukasdaah_01 | 44.9 | 22.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | lukasdaah_01 | 33.7 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | lukasdaah_01 | 14.6 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | lukasdaah_01 | 19.1 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | lukasdaah_02 | 9.7 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | lukasdaah_02 | 74.2 | 32.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | lukasdaah_02 | 6.5 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | lukasdaah_02 | 32.3 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | lukasdaah_02 | 12.9 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | lukasdaah_02 | 9.7 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | lukasdaah_02 | 74.2 | 32.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | lukasdaah_02 | 6.5 | 6.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | lukasdaah_02 | 32.3 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | lukasdaah_02 | 12.9 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | lukasdaah_02 | 6.5 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | lukasdaah_03 | 21.7 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | lukasdaah_03 | 17.4 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | lukasdaah_03 | 15.2 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | lukasdaah_03 | 71.7 | 30.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | lukasdaah_03 | 26.1 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | lukasdaah_03 | 23.9 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | lukasdaah_03 | 21.7 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | lukasdaah_03 | 17.4 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | lukasdaah_03 | 13.0 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | lukasdaah_03 | 21.7 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | lukasdaah_03 | 17.4 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | lukasdaah_03 | 15.2 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | lukasdaah_03 | 71.7 | 30.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | lukasdaah_03 | 26.1 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | lukasdaah_03 | 23.9 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | lukasdaah_03 | 21.7 | 10.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | lukasdaah_03 | 17.4 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | lukasdaah_03 | 13.0 | 6.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | lukasdaah_04 | 21.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | lukasdaah_04 | 26.0 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | lukasdaah_04 | 23.3 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | lukasdaah_04 | 75.3 | 25.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | lukasdaah_04 | 11.0 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | lukasdaah_04 | 37.0 | 14.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | lukasdaah_04 | 21.9 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | lukasdaah_04 | 12.3 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | lukasdaah_04 | 13.7 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | lukasdaah_04 | 21.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | lukasdaah_04 | 26.0 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | lukasdaah_04 | 23.3 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | lukasdaah_04 | 75.3 | 25.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | lukasdaah_04 | 11.0 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | lukasdaah_04 | 37.0 | 14.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | lukasdaah_04 | 21.9 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | lukasdaah_04 | 12.3 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | lukasdaah_04 | 13.7 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | lukasdaah_05 | 42.1 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | lukasdaah_05 | 26.3 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | lukasdaah_05 | 28.4 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | lukasdaah_05 | 88.4 | 34.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | lukasdaah_05 | 30.5 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | lukasdaah_05 | 47.4 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | lukasdaah_05 | 43.2 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | lukasdaah_05 | 17.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | lukasdaah_05 | 15.8 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | lukasdaah_05 | 42.1 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | lukasdaah_05 | 26.3 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | lukasdaah_05 | 28.4 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | lukasdaah_05 | 88.4 | 34.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | lukasdaah_05 | 30.5 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | lukasdaah_05 | 47.4 | 17.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | lukasdaah_05 | 43.2 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | lukasdaah_05 | 17.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | lukasdaah_05 | 15.8 | 8.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | dedes_garazas_01 | 22.9 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | dedes_garazas_01 | 19.7 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | dedes_garazas_01 | 16.4 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | dedes_garazas_01 | 127.0 | 90.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | dedes_garazas_01 | 36.1 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | dedes_garazas_01 | 32.8 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | dedes_garazas_01 | 36.9 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | dedes_garazas_01 | 19.7 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | dedes_garazas_01 | 18.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | dedes_garazas_01 | 22.9 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | dedes_garazas_01 | 19.7 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | dedes_garazas_01 | 16.4 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | dedes_garazas_01 | 127.0 | 90.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | dedes_garazas_01 | 36.1 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | dedes_garazas_01 | 32.8 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | dedes_garazas_01 | 36.9 | 14.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | dedes_garazas_01 | 19.7 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | dedes_garazas_01 | 18.0 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | crypto_lietuva_01 | 51.9 | 19.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | crypto_lietuva_01 | 51.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | crypto_lietuva_01 | 48.1 | 19.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | crypto_lietuva_01 | 88.9 | 32.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | crypto_lietuva_01 | 77.8 | 74.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | crypto_lietuva_01 | 51.9 | 21.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | crypto_lietuva_01 | 51.9 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | crypto_lietuva_01 | 29.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | crypto_lietuva_01 | 29.6 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | crypto_lietuva_01 | 51.9 | 19.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | crypto_lietuva_01 | 51.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | crypto_lietuva_01 | 48.1 | 19.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | crypto_lietuva_01 | 88.9 | 32.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | crypto_lietuva_01 | 77.8 | 74.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | crypto_lietuva_01 | 51.9 | 21.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | crypto_lietuva_01 | 51.9 | 15.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | crypto_lietuva_01 | 29.6 | 10.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | crypto_lietuva_01 | 29.6 | 9.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | laimissel_01 | 44.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | laimissel_01 | 18.0 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | laimissel_01 | 20.0 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | laimissel_01 | 66.0 | 36.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | laimissel_01 | 42.0 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | laimissel_01 | 40.0 | 11.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | laimissel_01 | 56.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | laimissel_01 | 28.0 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | laimissel_01 | 42.0 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | laimissel_01 | 44.0 | 15.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | laimissel_01 | 18.0 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | laimissel_01 | 20.0 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | laimissel_01 | 66.0 | 36.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | laimissel_01 | 42.0 | 12.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | laimissel_01 | 40.0 | 11.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | laimissel_01 | 56.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | laimissel_01 | 28.0 | 10.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | laimissel_01 | 42.0 | 13.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | driveris_01 | 34.5 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | driveris_01 | 37.9 | 26.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | driveris_01 | 34.5 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | driveris_01 | 65.5 | 30.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | driveris_01 | 27.6 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | driveris_01 | 44.8 | 20.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | driveris_01 | 51.7 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | driveris_01 | 27.6 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | driveris_01 | 44.8 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | driveris_01 | 34.5 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | driveris_01 | 37.9 | 26.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | driveris_01 | 34.5 | 22.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | driveris_01 | 65.5 | 30.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | driveris_01 | 27.6 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | driveris_01 | 44.8 | 20.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | driveris_01 | 51.7 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | driveris_01 | 27.6 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | driveris_01 | 44.8 | 14.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | driveris_02 | 62.5 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | driveris_02 | 68.8 | 25.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | driveris_02 | 62.5 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | driveris_02 | 87.5 | 36.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | driveris_02 | 68.8 | 64.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | driveris_02 | 68.8 | 29.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | driveris_02 | 43.8 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | driveris_02 | 37.5 | 18.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | driveris_02 | 68.8 | 31.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | driveris_02 | 62.5 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | driveris_02 | 68.8 | 25.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | driveris_02 | 62.5 | 26.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | driveris_02 | 87.5 | 36.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | driveris_02 | 68.8 | 64.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | driveris_02 | 68.8 | 29.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | driveris_02 | 43.8 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | driveris_02 | 37.5 | 18.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | driveris_02 | 68.8 | 31.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | driveris_03 | 48.0 | 24.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | driveris_03 | 40.0 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | driveris_03 | 44.0 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | driveris_03 | 88.0 | 50.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | driveris_03 | 36.0 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | driveris_03 | 52.0 | 31.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | driveris_03 | 60.0 | 26.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | driveris_03 | 36.0 | 23.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | driveris_03 | 56.0 | 33.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | driveris_03 | 48.0 | 24.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | driveris_03 | 40.0 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | driveris_03 | 44.0 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | driveris_03 | 88.0 | 50.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | driveris_03 | 36.0 | 21.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | driveris_03 | 52.0 | 31.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | driveris_03 | 60.0 | 26.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | driveris_03 | 36.0 | 23.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | driveris_03 | 56.0 | 33.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | driveris_04 | 77.8 | 34.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | driveris_04 | 11.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | driveris_04 | 44.4 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | driveris_04 | 38.9 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | driveris_04 | 33.3 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | driveris_04 | 77.8 | 34.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | driveris_04 | 11.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | driveris_04 | 44.4 | 20.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | driveris_04 | 27.8 | 5.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | driveris_04 | 38.9 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | driveris_04 | 33.3 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | driveris_05 | 83.3 | 47.8 | 8.5 | 59.0 | 25.0 | 25.0 | -52.5 | 0.4% | N/A | N/A |
+| paprika_ct2_acoustic | driveris_05 | 75.0 | 39.1 | 7.0 | 59.0 | 33.3 | 33.3 | -50.3 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_acoustic | driveris_05 | 75.0 | 39.1 | 7.0 | 59.0 | 33.3 | 33.3 | -50.3 | 0.0% | N/A | N/A |
+| whisper_small_lt_acoustic | driveris_05 | 75.0 | 46.4 | 7.0 | 59.0 | 33.3 | 33.3 | -50.3 | 61.8% | N/A | N/A |
+| azuolas_acoustic | driveris_05 | 75.0 | 44.9 | 10.0 | 59.0 | 20.0 | 20.0 | -71.0 | 0.4% | N/A | N/A |
+| turbo_acoustic | driveris_05 | 66.7 | 37.7 | 16.5 | 64.5 | 25.0 | 25.0 | -74.0 | 61.8% | N/A | N/A |
+| svogunas_acoustic | driveris_05 | 66.7 | 37.7 | 16.5 | 64.5 | 25.0 | 25.0 | -74.0 | 0.4% | N/A | N/A |
+| lt_ausys_acoustic | driveris_05 | 58.3 | 34.8 | 10.0 | 59.0 | 20.0 | 20.0 | -71.0 | 0.0% | N/A | N/A |
+| upelis_acoustic | driveris_05 | 75.0 | 50.7 | 7.0 | 59.0 | 33.3 | 33.3 | -50.3 | 0.4% | N/A | N/A |
+| paprika_refined | driveris_05 | 83.3 | 47.8 | 10.5 | 64.5 | 25.0 | 25.0 | -71.2 | 0.4% | N/A | N/A |
+| paprika_ct2_refined | driveris_05 | 75.0 | 39.1 | 7.0 | 65.0 | 0.0 | 0.0 | -78.7 | 0.0% | N/A | N/A |
+| paprika_ct2_fp16_refined | driveris_05 | 75.0 | 39.1 | 7.0 | 65.0 | 0.0 | 0.0 | -78.7 | 0.0% | N/A | N/A |
+| whisper_small_lt_refined | driveris_05 | 75.0 | 46.4 | 7.0 | 65.0 | 0.0 | 0.0 | -78.7 | 61.8% | N/A | N/A |
+| azuolas_refined | driveris_05 | 75.0 | 44.9 | 14.0 | 65.0 | 20.0 | 20.0 | -86.2 | 0.4% | N/A | N/A |
+| turbo_refined | driveris_05 | 66.7 | 37.7 | 16.5 | 86.0 | 0.0 | 0.0 | -95.5 | 61.8% | N/A | N/A |
+| svogunas_refined | driveris_05 | 66.7 | 37.7 | 16.5 | 86.0 | 0.0 | 0.0 | -95.5 | 0.4% | N/A | N/A |
+| lt_ausys_refined | driveris_05 | 58.3 | 34.8 | 14.0 | 65.0 | 20.0 | 20.0 | -86.2 | 0.0% | N/A | N/A |
+| upelis_refined | driveris_05 | 75.0 | 50.7 | 7.0 | 65.0 | 0.0 | 0.0 | -78.7 | 0.4% | N/A | N/A |
+| paprika_acoustic | driveris_06 | 33.3 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | driveris_06 | 40.7 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | driveris_06 | 48.1 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | driveris_06 | 63.0 | 23.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | driveris_06 | 22.2 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | driveris_06 | 37.0 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | driveris_06 | 29.6 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | driveris_06 | 33.3 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | driveris_06 | 29.6 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | driveris_06 | 33.3 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | driveris_06 | 40.7 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | driveris_06 | 48.1 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | driveris_06 | 63.0 | 23.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | driveris_06 | 22.2 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | driveris_06 | 37.0 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | driveris_06 | 29.6 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | driveris_06 | 33.3 | 6.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | driveris_06 | 29.6 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | ragnaras_01 | 21.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_acoustic | ragnaras_01 | 18.3 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_acoustic | ragnaras_01 | 17.2 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_acoustic | ragnaras_01 | 74.2 | 20.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_acoustic | ragnaras_01 | 14.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_acoustic | ragnaras_01 | 31.2 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_acoustic | ragnaras_01 | 17.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_acoustic | ragnaras_01 | 11.8 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_acoustic | ragnaras_01 | 11.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_refined | ragnaras_01 | 21.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_refined | ragnaras_01 | 18.3 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_ct2_fp16_refined | ragnaras_01 | 17.2 | 4.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| whisper_small_lt_refined | ragnaras_01 | 74.2 | 20.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| azuolas_refined | ragnaras_01 | 14.0 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| turbo_refined | ragnaras_01 | 31.2 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| svogunas_refined | ragnaras_01 | 17.2 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| lt_ausys_refined | ragnaras_01 | 11.8 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| upelis_refined | ragnaras_01 | 11.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | N/A | N/A |
+| paprika_acoustic | etasofija_01 | 23.1 | 6.6 | 19.0 | 37.0 | 72.7 | 72.7 | -20.5 | 0.6% | 0.180 | 2.83s |
+| paprika_ct2_acoustic | etasofija_01 | 15.4 | 4.4 | 16.0 | 36.5 | 75.0 | 75.0 | -21.4 | 0.6% | 0.020 | 0.32s |
+| paprika_ct2_fp16_acoustic | etasofija_01 | 15.4 | 4.4 | 16.0 | 36.5 | 75.0 | 75.0 | -21.4 | 0.6% | 0.031 | 0.49s |
+| whisper_small_lt_acoustic | etasofija_01 | 61.5 | 24.2 | 20.0 | 37.0 | 80.0 | 80.0 | -18.2 | 11.6% | 0.106 | 1.67s |
+| azuolas_acoustic | etasofija_01 | 30.8 | 11.0 | 10.5 | 36.5 | 80.0 | 80.0 | -16.3 | 11.3% | 0.313 | 4.93s |
+| turbo_acoustic | etasofija_01 | 53.9 | 14.3 | 19.5 | 36.5 | 75.0 | 75.0 | -26.6 | 0.6% | 0.187 | 2.94s |
+| svogunas_acoustic | etasofija_01 | 15.4 | 3.3 | 19.0 | 37.0 | 72.7 | 72.7 | -20.5 | 0.6% | 0.176 | 2.78s |
+| lt_ausys_acoustic | etasofija_01 | 23.1 | 16.5 | 16.0 | 36.5 | 80.0 | 80.0 | -20.7 | 0.2% | 0.047 | 0.74s |
+| upelis_acoustic | etasofija_01 | 23.1 | 5.5 | 16.0 | 36.5 | 80.0 | 80.0 | -16.3 | 0.6% | 1.666 | 26.25s |
+| paprika_refined | etasofija_01 | 23.1 | 6.6 | 20.0 | 38.0 | 63.6 | 63.6 | -31.6 | 0.1% | 0.179 | 2.83s |
+| paprika_ct2_refined | etasofija_01 | 15.4 | 4.4 | 16.5 | 37.5 | 66.7 | 66.7 | -29.1 | 0.1% | 0.020 | 0.32s |
+| paprika_ct2_fp16_refined | etasofija_01 | 15.4 | 4.4 | 16.5 | 37.5 | 66.7 | 66.7 | -29.1 | 0.1% | 0.031 | 0.49s |
+| whisper_small_lt_refined | etasofija_01 | 61.5 | 24.2 | 20.0 | 38.0 | 80.0 | 80.0 | -31.8 | 11.3% | 0.106 | 1.67s |
+| azuolas_refined | etasofija_01 | 30.8 | 11.0 | 14.0 | 37.5 | 70.0 | 70.0 | -28.5 | 11.3% | 0.313 | 4.93s |
+| turbo_refined | etasofija_01 | 53.9 | 14.3 | 20.0 | 41.5 | 62.5 | 62.5 | -41.9 | 0.1% | 0.187 | 2.94s |
+| svogunas_refined | etasofija_01 | 15.4 | 3.3 | 20.0 | 38.0 | 63.6 | 63.6 | -31.6 | 0.1% | 0.176 | 2.78s |
+| lt_ausys_refined | etasofija_01 | 23.1 | 16.5 | 16.5 | 37.5 | 70.0 | 70.0 | -29.9 | 0.0% | 0.047 | 0.73s |
+| upelis_refined | etasofija_01 | 23.1 | 5.5 | 14.0 | 37.5 | 70.0 | 70.0 | -28.5 | 0.1% | 1.666 | 26.25s |
+| paprika_acoustic | etasofija_04 | 48.1 | 22.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.156 | 3.37s |
+| paprika_ct2_acoustic | etasofija_04 | 55.6 | 26.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.43s |
+| paprika_ct2_fp16_acoustic | etasofija_04 | 51.9 | 25.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.47s |
+| whisper_small_lt_acoustic | etasofija_04 | 81.5 | 36.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.135 | 2.90s |
+| azuolas_acoustic | etasofija_04 | 25.9 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.328 | 7.07s |
+| turbo_acoustic | etasofija_04 | 63.0 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.166 | 3.58s |
+| svogunas_acoustic | etasofija_04 | 51.9 | 25.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.150 | 3.24s |
+| lt_ausys_acoustic | etasofija_04 | 40.7 | 19.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.042 | 0.90s |
+| upelis_acoustic | etasofija_04 | 44.4 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.063 | 1.37s |
+| paprika_refined | etasofija_04 | 48.1 | 22.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.156 | 3.37s |
+| paprika_ct2_refined | etasofija_04 | 55.6 | 26.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.43s |
+| paprika_ct2_fp16_refined | etasofija_04 | 51.9 | 25.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.46s |
+| whisper_small_lt_refined | etasofija_04 | 81.5 | 36.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.135 | 2.90s |
+| azuolas_refined | etasofija_04 | 25.9 | 10.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.328 | 7.07s |
+| turbo_refined | etasofija_04 | 63.0 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.166 | 3.58s |
+| svogunas_refined | etasofija_04 | 51.9 | 25.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.150 | 3.24s |
+| lt_ausys_refined | etasofija_04 | 40.7 | 19.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.042 | 0.89s |
+| upelis_refined | etasofija_04 | 44.4 | 20.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.063 | 1.36s |
+| paprika_acoustic | etasofija_05 | 20.4 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.169 | 4.12s |
+| paprika_ct2_acoustic | etasofija_05 | 16.7 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.54s |
+| paprika_ct2_fp16_acoustic | etasofija_05 | 16.7 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.60s |
+| whisper_small_lt_acoustic | etasofija_05 | 81.5 | 36.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.19s |
+| azuolas_acoustic | etasofija_05 | 5.6 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.440 | 10.69s |
+| turbo_acoustic | etasofija_05 | 31.5 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.176 | 4.29s |
+| svogunas_acoustic | etasofija_05 | 14.8 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 4.17s |
+| lt_ausys_acoustic | etasofija_05 | 13.0 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.06s |
+| upelis_acoustic | etasofija_05 | 9.3 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.036 | 0.87s |
+| paprika_refined | etasofija_05 | 20.4 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.169 | 4.11s |
+| paprika_ct2_refined | etasofija_05 | 16.7 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.54s |
+| paprika_ct2_fp16_refined | etasofija_05 | 16.7 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.60s |
+| whisper_small_lt_refined | etasofija_05 | 81.5 | 36.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.19s |
+| azuolas_refined | etasofija_05 | 5.6 | 4.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.439 | 10.69s |
+| turbo_refined | etasofija_05 | 31.5 | 14.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.176 | 4.28s |
+| svogunas_refined | etasofija_05 | 14.8 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 4.16s |
+| lt_ausys_refined | etasofija_05 | 13.0 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.06s |
+| upelis_refined | etasofija_05 | 9.3 | 4.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.036 | 0.87s |
+| paprika_acoustic | etasofija_06 | 31.8 | 8.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.177 | 4.48s |
+| paprika_ct2_acoustic | etasofija_06 | 22.2 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.61s |
+| paprika_ct2_fp16_acoustic | etasofija_06 | 22.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.67s |
+| whisper_small_lt_acoustic | etasofija_06 | 82.5 | 29.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 4.99s |
+| azuolas_acoustic | etasofija_06 | 23.8 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.499 | 12.60s |
+| turbo_acoustic | etasofija_06 | 49.2 | 17.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 4.54s |
+| svogunas_acoustic | etasofija_06 | 36.5 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.35s |
+| lt_ausys_acoustic | etasofija_06 | 23.8 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.10s |
+| upelis_acoustic | etasofija_06 | 22.2 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.035 | 0.88s |
+| paprika_refined | etasofija_06 | 31.8 | 8.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.177 | 4.47s |
+| paprika_ct2_refined | etasofija_06 | 22.2 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.60s |
+| paprika_ct2_fp16_refined | etasofija_06 | 22.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.66s |
+| whisper_small_lt_refined | etasofija_06 | 82.5 | 29.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 4.99s |
+| azuolas_refined | etasofija_06 | 23.8 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.499 | 12.59s |
+| turbo_refined | etasofija_06 | 49.2 | 17.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 4.53s |
+| svogunas_refined | etasofija_06 | 36.5 | 18.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.35s |
+| lt_ausys_refined | etasofija_06 | 23.8 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.10s |
+| upelis_refined | etasofija_06 | 22.2 | 8.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.035 | 0.88s |
+| paprika_acoustic | etasofija_08 | 60.0 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 2.87s |
+| paprika_ct2_acoustic | etasofija_08 | 40.0 | 16.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.32s |
+| paprika_ct2_fp16_acoustic | etasofija_08 | 73.3 | 46.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.37s |
+| whisper_small_lt_acoustic | etasofija_08 | 60.0 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.107 | 1.71s |
+| azuolas_acoustic | etasofija_08 | 46.7 | 17.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.312 | 4.98s |
+| turbo_acoustic | etasofija_08 | 53.3 | 16.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.189 | 3.01s |
+| svogunas_acoustic | etasofija_08 | 60.0 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 2.76s |
+| lt_ausys_acoustic | etasofija_08 | 60.0 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.042 | 0.67s |
+| upelis_acoustic | etasofija_08 | 60.0 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.037 | 0.59s |
+| paprika_refined | etasofija_08 | 60.0 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 2.87s |
+| paprika_ct2_refined | etasofija_08 | 40.0 | 16.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.31s |
+| paprika_ct2_fp16_refined | etasofija_08 | 73.3 | 46.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.37s |
+| whisper_small_lt_refined | etasofija_08 | 60.0 | 22.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.107 | 1.71s |
+| azuolas_refined | etasofija_08 | 46.7 | 17.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.312 | 4.98s |
+| turbo_refined | etasofija_08 | 53.3 | 16.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.189 | 3.01s |
+| svogunas_refined | etasofija_08 | 60.0 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 2.75s |
+| lt_ausys_refined | etasofija_08 | 60.0 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.042 | 0.66s |
+| upelis_refined | etasofija_08 | 60.0 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.037 | 0.59s |
+| paprika_acoustic | etasofija_09 | 17.2 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.161 | 4.26s |
+| paprika_ct2_acoustic | etasofija_09 | 12.1 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.59s |
+| paprika_ct2_fp16_acoustic | etasofija_09 | 13.8 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.65s |
+| whisper_small_lt_acoustic | etasofija_09 | 70.7 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.182 | 4.82s |
+| azuolas_acoustic | etasofija_09 | 10.3 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.444 | 11.78s |
+| turbo_acoustic | etasofija_09 | 37.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.175 | 4.64s |
+| svogunas_acoustic | etasofija_09 | 25.9 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.159 | 4.22s |
+| lt_ausys_acoustic | etasofija_09 | 6.9 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.048 | 1.28s |
+| upelis_acoustic | etasofija_09 | 5.2 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.88s |
+| paprika_refined | etasofija_09 | 17.2 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.160 | 4.26s |
+| paprika_ct2_refined | etasofija_09 | 12.1 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.59s |
+| paprika_ct2_fp16_refined | etasofija_09 | 13.8 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.65s |
+| whisper_small_lt_refined | etasofija_09 | 70.7 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 4.82s |
+| azuolas_refined | etasofija_09 | 10.3 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.444 | 11.78s |
+| turbo_refined | etasofija_09 | 37.9 | 16.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.174 | 4.63s |
+| svogunas_refined | etasofija_09 | 25.9 | 9.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.159 | 4.22s |
+| lt_ausys_refined | etasofija_09 | 6.9 | 4.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.048 | 1.27s |
+| upelis_refined | etasofija_09 | 5.2 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.88s |
+| paprika_acoustic | etasofija_10 | 50.0 | 25.0 | 10.0 | 20.5 | 75.0 | 75.0 | -22.5 | 0.2% | 0.292 | 4.05s |
+| paprika_ct2_acoustic | etasofija_10 | 25.0 | 12.5 | 11.5 | 20.5 | 66.7 | 66.7 | -36.2 | 0.2% | 0.128 | 1.77s |
+| paprika_ct2_fp16_acoustic | etasofija_10 | 37.5 | 22.5 | 18.0 | 28.0 | 60.0 | 60.0 | -43.2 | 0.2% | 0.150 | 2.07s |
+| whisper_small_lt_acoustic | etasofija_10 | 62.5 | 25.0 | 18.0 | 95.0 | 33.3 | 33.3 | -81.7 | 0.2% | 0.083 | 1.15s |
+| azuolas_acoustic | etasofija_10 | 12.5 | 7.5 | 5.0 | 13.0 | 85.7 | 85.7 | -25.6 | 0.2% | 0.247 | 3.42s |
+| turbo_acoustic | etasofija_10 | 37.5 | 22.5 | 10.5 | 26.0 | 66.7 | 66.7 | -48.5 | 0.2% | 0.190 | 2.63s |
+| svogunas_acoustic | etasofija_10 | 25.0 | 12.5 | 11.5 | 20.5 | 83.3 | 83.3 | -32.8 | 0.2% | 0.178 | 2.46s |
+| lt_ausys_acoustic | etasofija_10 | 25.0 | 7.5 | 1.5 | 12.0 | 100.0 | 100.0 | +1.0 | 97.6% | 0.055 | 0.76s |
+| upelis_acoustic | etasofija_10 | 25.0 | 7.5 | 1.5 | 12.0 | 100.0 | 100.0 | +1.0 | 97.6% | 0.039 | 0.54s |
+| paprika_refined | etasofija_10 | 50.0 | 25.0 | 7.0 | 26.5 | 100.0 | 100.0 | -27.5 | 0.0% | 0.292 | 4.04s |
+| paprika_ct2_refined | etasofija_10 | 25.0 | 12.5 | 7.0 | 37.0 | 83.3 | 83.3 | -46.8 | 0.0% | 0.128 | 1.77s |
+| paprika_ct2_fp16_refined | etasofija_10 | 37.5 | 22.5 | 9.0 | 34.0 | 80.0 | 80.0 | -47.2 | 0.0% | 0.149 | 2.07s |
+| whisper_small_lt_refined | etasofija_10 | 62.5 | 25.0 | 9.0 | 85.0 | 33.3 | 33.3 | -75.0 | 0.0% | 0.083 | 1.15s |
+| azuolas_refined | etasofija_10 | 12.5 | 7.5 | 5.0 | 40.0 | 85.7 | 85.7 | -43.7 | 0.0% | 0.246 | 3.42s |
+| turbo_refined | etasofija_10 | 37.5 | 22.5 | 7.0 | 29.5 | 66.7 | 66.7 | -50.2 | 0.0% | 0.189 | 2.62s |
+| svogunas_refined | etasofija_10 | 25.0 | 12.5 | 7.0 | 29.5 | 83.3 | 83.3 | -43.5 | 0.0% | 0.177 | 2.46s |
+| lt_ausys_refined | etasofija_10 | 25.0 | 7.5 | 3.0 | 32.0 | 83.3 | 100.0 | -13.2 | 97.5% | 0.055 | 0.76s |
+| upelis_refined | etasofija_10 | 25.0 | 7.5 | 3.0 | 32.0 | 83.3 | 100.0 | -13.2 | 97.5% | 0.038 | 0.53s |
+| paprika_acoustic | matulis_gtav_01 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.160 | 4.12s |
+| paprika_ct2_acoustic | matulis_gtav_01 | 25.5 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.57s |
+| paprika_ct2_fp16_acoustic | matulis_gtav_01 | 17.0 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.61s |
+| whisper_small_lt_acoustic | matulis_gtav_01 | 74.5 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.138 | 3.56s |
+| azuolas_acoustic | matulis_gtav_01 | 17.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.378 | 9.75s |
+| turbo_acoustic | matulis_gtav_01 | 38.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.157 | 4.06s |
+| svogunas_acoustic | matulis_gtav_01 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.148 | 3.81s |
+| lt_ausys_acoustic | matulis_gtav_01 | 21.3 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.054 | 1.40s |
+| upelis_acoustic | matulis_gtav_01 | 19.1 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.84s |
+| paprika_refined | matulis_gtav_01 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.159 | 4.11s |
+| paprika_ct2_refined | matulis_gtav_01 | 25.5 | 11.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.57s |
+| paprika_ct2_fp16_refined | matulis_gtav_01 | 17.0 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.60s |
+| whisper_small_lt_refined | matulis_gtav_01 | 74.5 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.138 | 3.55s |
+| azuolas_refined | matulis_gtav_01 | 17.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.378 | 9.75s |
+| turbo_refined | matulis_gtav_01 | 38.3 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.157 | 4.05s |
+| svogunas_refined | matulis_gtav_01 | 19.1 | 6.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.148 | 3.81s |
+| lt_ausys_refined | matulis_gtav_01 | 21.3 | 9.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.054 | 1.40s |
+| upelis_refined | matulis_gtav_01 | 19.1 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.83s |
+| paprika_acoustic | matulis_gtav_02 | 39.1 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 4.74s |
+| paprika_ct2_acoustic | matulis_gtav_02 | 39.1 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.65s |
+| paprika_ct2_fp16_acoustic | matulis_gtav_02 | 42.0 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.72s |
+| whisper_small_lt_acoustic | matulis_gtav_02 | 73.9 | 27.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.215 | 5.66s |
+| azuolas_acoustic | matulis_gtav_02 | 30.4 | 12.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.501 | 13.16s |
+| turbo_acoustic | matulis_gtav_02 | 52.2 | 18.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.193 | 5.06s |
+| svogunas_acoustic | matulis_gtav_02 | 34.8 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.52s |
+| lt_ausys_acoustic | matulis_gtav_02 | 37.7 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.17s |
+| upelis_acoustic | matulis_gtav_02 | 33.3 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.036 | 0.94s |
+| paprika_refined | matulis_gtav_02 | 39.1 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.180 | 4.74s |
+| paprika_ct2_refined | matulis_gtav_02 | 39.1 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.65s |
+| paprika_ct2_fp16_refined | matulis_gtav_02 | 42.0 | 15.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.72s |
+| whisper_small_lt_refined | matulis_gtav_02 | 73.9 | 27.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.215 | 5.65s |
+| azuolas_refined | matulis_gtav_02 | 30.4 | 12.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.501 | 13.15s |
+| turbo_refined | matulis_gtav_02 | 52.2 | 18.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.193 | 5.06s |
+| svogunas_refined | matulis_gtav_02 | 34.8 | 12.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 4.52s |
+| lt_ausys_refined | matulis_gtav_02 | 37.7 | 11.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.17s |
+| upelis_refined | matulis_gtav_02 | 33.3 | 11.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.036 | 0.94s |
+| paprika_acoustic | matulis_gtav_03 | 64.7 | 53.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 3.98s |
+| paprika_ct2_acoustic | matulis_gtav_03 | 50.0 | 49.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.52s |
+| paprika_ct2_fp16_acoustic | matulis_gtav_03 | 55.9 | 50.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.55s |
+| whisper_small_lt_acoustic | matulis_gtav_03 | 100.0 | 73.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.089 | 2.19s |
+| azuolas_acoustic | matulis_gtav_03 | 85.3 | 72.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.414 | 10.20s |
+| turbo_acoustic | matulis_gtav_03 | 82.3 | 43.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.155 | 3.81s |
+| svogunas_acoustic | matulis_gtav_03 | 82.3 | 60.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.167 | 4.10s |
+| lt_ausys_acoustic | matulis_gtav_03 | 82.3 | 71.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.08s |
+| upelis_acoustic | matulis_gtav_03 | 55.9 | 52.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.034 | 0.83s |
+| paprika_refined | matulis_gtav_03 | 64.7 | 53.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 3.97s |
+| paprika_ct2_refined | matulis_gtav_03 | 50.0 | 49.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.51s |
+| paprika_ct2_fp16_refined | matulis_gtav_03 | 55.9 | 50.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.55s |
+| whisper_small_lt_refined | matulis_gtav_03 | 100.0 | 73.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.089 | 2.19s |
+| azuolas_refined | matulis_gtav_03 | 85.3 | 72.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.414 | 10.19s |
+| turbo_refined | matulis_gtav_03 | 82.3 | 43.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.155 | 3.81s |
+| svogunas_refined | matulis_gtav_03 | 82.3 | 60.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.167 | 4.10s |
+| lt_ausys_refined | matulis_gtav_03 | 82.3 | 71.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.08s |
+| upelis_refined | matulis_gtav_03 | 55.9 | 52.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.034 | 0.83s |
+| paprika_acoustic | matulis_gtav_04 | 32.4 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.226 | 3.52s |
+| paprika_ct2_acoustic | matulis_gtav_04 | 17.6 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.41s |
+| paprika_ct2_fp16_acoustic | matulis_gtav_04 | 20.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.029 | 0.45s |
+| whisper_small_lt_acoustic | matulis_gtav_04 | 76.5 | 23.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 3.08s |
+| azuolas_acoustic | matulis_gtav_04 | 35.3 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.552 | 8.58s |
+| turbo_acoustic | matulis_gtav_04 | 47.1 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.234 | 3.64s |
+| svogunas_acoustic | matulis_gtav_04 | 32.4 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.222 | 3.46s |
+| lt_ausys_acoustic | matulis_gtav_04 | 23.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 0.70s |
+| upelis_acoustic | matulis_gtav_04 | 20.6 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 0.68s |
+| paprika_refined | matulis_gtav_04 | 32.4 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.226 | 3.51s |
+| paprika_ct2_refined | matulis_gtav_04 | 17.6 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.41s |
+| paprika_ct2_fp16_refined | matulis_gtav_04 | 20.6 | 5.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.029 | 0.45s |
+| whisper_small_lt_refined | matulis_gtav_04 | 76.5 | 23.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 3.08s |
+| azuolas_refined | matulis_gtav_04 | 35.3 | 10.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.552 | 8.58s |
+| turbo_refined | matulis_gtav_04 | 47.1 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.234 | 3.64s |
+| svogunas_refined | matulis_gtav_04 | 32.4 | 10.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.222 | 3.46s |
+| lt_ausys_refined | matulis_gtav_04 | 23.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 0.69s |
+| upelis_refined | matulis_gtav_04 | 20.6 | 9.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 0.68s |
+| paprika_acoustic | matulis_gtav_05 | 51.5 | 30.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 6.15s |
+| paprika_ct2_acoustic | matulis_gtav_05 | 66.7 | 45.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.066 | 2.34s |
+| paprika_ct2_fp16_acoustic | matulis_gtav_05 | 142.4 | 106.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.101 | 3.59s |
+| whisper_small_lt_acoustic | matulis_gtav_05 | 69.7 | 27.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.108 | 3.84s |
+| azuolas_acoustic | matulis_gtav_05 | 118.2 | 101.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.491 | 17.44s |
+| turbo_acoustic | matulis_gtav_05 | 48.5 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 6.08s |
+| svogunas_acoustic | matulis_gtav_05 | 24.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.163 | 5.80s |
+| lt_ausys_acoustic | matulis_gtav_05 | 24.2 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.53s |
+| upelis_acoustic | matulis_gtav_05 | 24.2 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.97s |
+| paprika_refined | matulis_gtav_05 | 51.5 | 30.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 6.14s |
+| paprika_ct2_refined | matulis_gtav_05 | 66.7 | 45.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.066 | 2.34s |
+| paprika_ct2_fp16_refined | matulis_gtav_05 | 142.4 | 106.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.101 | 3.59s |
+| whisper_small_lt_refined | matulis_gtav_05 | 69.7 | 27.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.108 | 3.84s |
+| azuolas_refined | matulis_gtav_05 | 118.2 | 101.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.491 | 17.43s |
+| turbo_refined | matulis_gtav_05 | 48.5 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 6.08s |
+| svogunas_refined | matulis_gtav_05 | 24.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.163 | 5.80s |
+| lt_ausys_refined | matulis_gtav_05 | 24.2 | 9.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.52s |
+| upelis_refined | matulis_gtav_05 | 24.2 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.97s |
+| paprika_acoustic | osrs_twitch_01 | 29.8 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.150 | 4.34s |
+| paprika_ct2_acoustic | osrs_twitch_01 | 28.1 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.61s |
+| paprika_ct2_fp16_acoustic | osrs_twitch_01 | 28.1 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.66s |
+| whisper_small_lt_acoustic | osrs_twitch_01 | 71.9 | 28.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 5.80s |
+| azuolas_acoustic | osrs_twitch_01 | 28.1 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.392 | 11.36s |
+| turbo_acoustic | osrs_twitch_01 | 33.3 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.166 | 4.81s |
+| svogunas_acoustic | osrs_twitch_01 | 33.3 | 18.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.145 | 4.20s |
+| lt_ausys_acoustic | osrs_twitch_01 | 29.8 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.24s |
+| upelis_acoustic | osrs_twitch_01 | 29.8 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.93s |
+| paprika_refined | osrs_twitch_01 | 29.8 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.149 | 4.33s |
+| paprika_ct2_refined | osrs_twitch_01 | 28.1 | 13.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.61s |
+| paprika_ct2_fp16_refined | osrs_twitch_01 | 28.1 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.66s |
+| whisper_small_lt_refined | osrs_twitch_01 | 71.9 | 28.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 5.80s |
+| azuolas_refined | osrs_twitch_01 | 28.1 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.392 | 11.35s |
+| turbo_refined | osrs_twitch_01 | 33.3 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.166 | 4.81s |
+| svogunas_refined | osrs_twitch_01 | 33.3 | 18.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.144 | 4.19s |
+| lt_ausys_refined | osrs_twitch_01 | 29.8 | 13.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.24s |
+| upelis_refined | osrs_twitch_01 | 29.8 | 14.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.93s |
+| paprika_acoustic | osrs_twitch_02 | 18.9 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.182 | 7.12s |
+| paprika_ct2_acoustic | osrs_twitch_02 | 10.8 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.91s |
+| paprika_ct2_fp16_acoustic | osrs_twitch_02 | 9.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.98s |
+| whisper_small_lt_acoustic | osrs_twitch_02 | 71.6 | 21.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 6.34s |
+| azuolas_acoustic | osrs_twitch_02 | 18.9 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.427 | 16.73s |
+| turbo_acoustic | osrs_twitch_02 | 32.4 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.186 | 7.28s |
+| svogunas_acoustic | osrs_twitch_02 | 20.3 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 7.11s |
+| lt_ausys_acoustic | osrs_twitch_02 | 14.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.82s |
+| upelis_acoustic | osrs_twitch_02 | 14.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.78s |
+| paprika_refined | osrs_twitch_02 | 18.9 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 7.11s |
+| paprika_ct2_refined | osrs_twitch_02 | 10.8 | 2.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.90s |
+| paprika_ct2_fp16_refined | osrs_twitch_02 | 9.5 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.97s |
+| whisper_small_lt_refined | osrs_twitch_02 | 71.6 | 21.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 6.33s |
+| azuolas_refined | osrs_twitch_02 | 18.9 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.427 | 16.73s |
+| turbo_refined | osrs_twitch_02 | 32.4 | 11.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.185 | 7.27s |
+| svogunas_refined | osrs_twitch_02 | 20.3 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 7.10s |
+| lt_ausys_refined | osrs_twitch_02 | 14.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.81s |
+| upelis_refined | osrs_twitch_02 | 14.9 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.78s |
+| paprika_acoustic | osrs_twitch_03 | 18.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.142 | 3.41s |
+| paprika_ct2_acoustic | osrs_twitch_03 | 21.9 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.019 | 0.46s |
+| paprika_ct2_fp16_acoustic | osrs_twitch_03 | 15.6 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.49s |
+| whisper_small_lt_acoustic | osrs_twitch_03 | 53.1 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.139 | 3.32s |
+| azuolas_acoustic | osrs_twitch_03 | 15.6 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.322 | 7.72s |
+| turbo_acoustic | osrs_twitch_03 | 37.5 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.153 | 3.68s |
+| svogunas_acoustic | osrs_twitch_03 | 18.8 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.143 | 3.43s |
+| lt_ausys_acoustic | osrs_twitch_03 | 18.8 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.041 | 0.99s |
+| upelis_acoustic | osrs_twitch_03 | 15.6 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.79s |
+| paprika_refined | osrs_twitch_03 | 18.8 | 5.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.142 | 3.41s |
+| paprika_ct2_refined | osrs_twitch_03 | 21.9 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.019 | 0.45s |
+| paprika_ct2_fp16_refined | osrs_twitch_03 | 15.6 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.48s |
+| whisper_small_lt_refined | osrs_twitch_03 | 53.1 | 15.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.138 | 3.32s |
+| azuolas_refined | osrs_twitch_03 | 15.6 | 5.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.322 | 7.72s |
+| turbo_refined | osrs_twitch_03 | 37.5 | 9.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.153 | 3.68s |
+| svogunas_refined | osrs_twitch_03 | 18.8 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.143 | 3.42s |
+| lt_ausys_refined | osrs_twitch_03 | 18.8 | 8.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.041 | 0.99s |
+| upelis_refined | osrs_twitch_03 | 15.6 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.79s |
+| paprika_acoustic | osrs_twitch_05 | 21.7 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.202 | 7.18s |
+| paprika_ct2_acoustic | osrs_twitch_05 | 17.4 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.90s |
+| paprika_ct2_fp16_acoustic | osrs_twitch_05 | 17.4 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.97s |
+| whisper_small_lt_acoustic | osrs_twitch_05 | 65.2 | 28.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 6.08s |
+| azuolas_acoustic | osrs_twitch_05 | 68.1 | 64.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.268 | 9.55s |
+| turbo_acoustic | osrs_twitch_05 | 42.0 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.211 | 7.50s |
+| svogunas_acoustic | osrs_twitch_05 | 23.2 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.203 | 7.20s |
+| lt_ausys_acoustic | osrs_twitch_05 | 8.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.050 | 1.77s |
+| upelis_acoustic | osrs_twitch_05 | 8.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.09s |
+| paprika_refined | osrs_twitch_05 | 21.7 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.202 | 7.17s |
+| paprika_ct2_refined | osrs_twitch_05 | 17.4 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.90s |
+| paprika_ct2_fp16_refined | osrs_twitch_05 | 17.4 | 7.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.97s |
+| whisper_small_lt_refined | osrs_twitch_05 | 65.2 | 28.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.171 | 6.07s |
+| azuolas_refined | osrs_twitch_05 | 68.1 | 64.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.268 | 9.54s |
+| turbo_refined | osrs_twitch_05 | 42.0 | 16.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.211 | 7.49s |
+| svogunas_refined | osrs_twitch_05 | 23.2 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.202 | 7.20s |
+| lt_ausys_refined | osrs_twitch_05 | 8.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.050 | 1.77s |
+| upelis_refined | osrs_twitch_05 | 8.7 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.08s |
+| paprika_acoustic | osrs_twitch_06 | 29.0 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 4.42s |
+| paprika_ct2_acoustic | osrs_twitch_06 | 21.7 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.61s |
+| paprika_ct2_fp16_acoustic | osrs_twitch_06 | 18.8 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.68s |
+| whisper_small_lt_acoustic | osrs_twitch_06 | 71.0 | 29.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 5.20s |
+| azuolas_acoustic | osrs_twitch_06 | 60.9 | 60.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.442 | 12.09s |
+| turbo_acoustic | osrs_twitch_06 | 42.0 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 4.43s |
+| svogunas_acoustic | osrs_twitch_06 | 36.2 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.163 | 4.46s |
+| lt_ausys_acoustic | osrs_twitch_06 | 15.9 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.053 | 1.46s |
+| upelis_acoustic | osrs_twitch_06 | 15.9 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.034 | 0.92s |
+| paprika_refined | osrs_twitch_06 | 29.0 | 11.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.161 | 4.42s |
+| paprika_ct2_refined | osrs_twitch_06 | 21.7 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.61s |
+| paprika_ct2_fp16_refined | osrs_twitch_06 | 18.8 | 7.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.67s |
+| whisper_small_lt_refined | osrs_twitch_06 | 71.0 | 29.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 5.19s |
+| azuolas_refined | osrs_twitch_06 | 60.9 | 60.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.442 | 12.09s |
+| turbo_refined | osrs_twitch_06 | 42.0 | 17.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.162 | 4.43s |
+| svogunas_refined | osrs_twitch_06 | 36.2 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.163 | 4.46s |
+| lt_ausys_refined | osrs_twitch_06 | 15.9 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.053 | 1.45s |
+| upelis_refined | osrs_twitch_06 | 15.9 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.034 | 0.92s |
+| paprika_acoustic | osrs_twitch_07 | 23.6 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.215 | 7.49s |
+| paprika_ct2_acoustic | osrs_twitch_07 | 14.6 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.96s |
+| paprika_ct2_fp16_acoustic | osrs_twitch_07 | 13.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.04s |
+| whisper_small_lt_acoustic | osrs_twitch_07 | 59.5 | 23.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.207 | 7.21s |
+| azuolas_acoustic | osrs_twitch_07 | 20.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.563 | 19.63s |
+| turbo_acoustic | osrs_twitch_07 | 24.7 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.218 | 7.62s |
+| svogunas_acoustic | osrs_twitch_07 | 21.4 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.212 | 7.39s |
+| lt_ausys_acoustic | osrs_twitch_07 | 9.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.63s |
+| upelis_acoustic | osrs_twitch_07 | 7.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 1.13s |
+| paprika_refined | osrs_twitch_07 | 23.6 | 6.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.214 | 7.48s |
+| paprika_ct2_refined | osrs_twitch_07 | 14.6 | 5.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.96s |
+| paprika_ct2_fp16_refined | osrs_twitch_07 | 13.5 | 5.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.04s |
+| whisper_small_lt_refined | osrs_twitch_07 | 59.5 | 23.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.206 | 7.20s |
+| azuolas_refined | osrs_twitch_07 | 20.2 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.562 | 19.63s |
+| turbo_refined | osrs_twitch_07 | 24.7 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.218 | 7.62s |
+| svogunas_refined | osrs_twitch_07 | 21.4 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.212 | 7.38s |
+| lt_ausys_refined | osrs_twitch_07 | 9.0 | 4.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.63s |
+| upelis_refined | osrs_twitch_07 | 7.9 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.13s |
+| paprika_acoustic | osrs_twitch_09 | 23.2 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 8.18s |
+| paprika_ct2_acoustic | osrs_twitch_09 | 21.9 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 1.03s |
+| paprika_ct2_fp16_acoustic | osrs_twitch_09 | 20.7 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 1.15s |
+| whisper_small_lt_acoustic | osrs_twitch_09 | 69.5 | 26.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.196 | 7.17s |
+| azuolas_acoustic | osrs_twitch_09 | 51.2 | 42.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.341 | 12.47s |
+| turbo_acoustic | osrs_twitch_09 | 37.8 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 7.31s |
+| svogunas_acoustic | osrs_twitch_09 | 29.3 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.197 | 7.21s |
+| lt_ausys_acoustic | osrs_twitch_09 | 19.5 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.68s |
+| upelis_acoustic | osrs_twitch_09 | 18.3 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.17s |
+| paprika_refined | osrs_twitch_09 | 23.2 | 9.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 8.18s |
+| paprika_ct2_refined | osrs_twitch_09 | 21.9 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 1.03s |
+| paprika_ct2_fp16_refined | osrs_twitch_09 | 20.7 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 1.14s |
+| whisper_small_lt_refined | osrs_twitch_09 | 69.5 | 26.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.196 | 7.17s |
+| azuolas_refined | osrs_twitch_09 | 51.2 | 42.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.341 | 12.46s |
+| turbo_refined | osrs_twitch_09 | 37.8 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 7.30s |
+| svogunas_refined | osrs_twitch_09 | 29.3 | 12.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.197 | 7.20s |
+| lt_ausys_refined | osrs_twitch_09 | 19.5 | 7.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.68s |
+| upelis_refined | osrs_twitch_09 | 18.3 | 7.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.17s |
+| paprika_acoustic | osrs_twitch_10 | 39.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.212 | 3.51s |
+| paprika_ct2_acoustic | osrs_twitch_10 | 36.6 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.43s |
+| paprika_ct2_fp16_acoustic | osrs_twitch_10 | 39.0 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.46s |
+| whisper_small_lt_acoustic | osrs_twitch_10 | 75.6 | 34.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.206 | 3.41s |
+| azuolas_acoustic | osrs_twitch_10 | 31.7 | 14.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.512 | 8.50s |
+| turbo_acoustic | osrs_twitch_10 | 61.0 | 29.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.216 | 3.59s |
+| svogunas_acoustic | osrs_twitch_10 | 39.0 | 18.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.216 | 3.59s |
+| lt_ausys_acoustic | osrs_twitch_10 | 29.3 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 0.72s |
+| upelis_acoustic | osrs_twitch_10 | 29.3 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.079 | 1.31s |
+| paprika_refined | osrs_twitch_10 | 39.0 | 16.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.212 | 3.51s |
+| paprika_ct2_refined | osrs_twitch_10 | 36.6 | 15.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.42s |
+| paprika_ct2_fp16_refined | osrs_twitch_10 | 39.0 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.46s |
+| whisper_small_lt_refined | osrs_twitch_10 | 75.6 | 34.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.206 | 3.41s |
+| azuolas_refined | osrs_twitch_10 | 31.7 | 14.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.512 | 8.49s |
+| turbo_refined | osrs_twitch_10 | 61.0 | 29.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.216 | 3.58s |
+| svogunas_refined | osrs_twitch_10 | 39.0 | 18.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.216 | 3.59s |
+| lt_ausys_refined | osrs_twitch_10 | 29.3 | 12.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 0.72s |
+| upelis_refined | osrs_twitch_10 | 29.3 | 15.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.079 | 1.30s |
+| paprika_acoustic | pvs_stonkus_01 | 7.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.241 | 7.36s |
+| paprika_ct2_acoustic | pvs_stonkus_01 | 1.5 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.86s |
+| paprika_ct2_fp16_acoustic | pvs_stonkus_01 | 1.5 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 0.94s |
+| whisper_small_lt_acoustic | pvs_stonkus_01 | 159.1 | 80.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.439 | 13.39s |
+| azuolas_acoustic | pvs_stonkus_01 | 74.2 | 71.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.277 | 8.45s |
+| turbo_acoustic | pvs_stonkus_01 | 22.7 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.246 | 7.50s |
+| svogunas_acoustic | pvs_stonkus_01 | 16.7 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.253 | 7.71s |
+| lt_ausys_acoustic | pvs_stonkus_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.40s |
+| upelis_acoustic | pvs_stonkus_01 | 1.5 | 0.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 1.02s |
+| paprika_refined | pvs_stonkus_01 | 7.6 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.241 | 7.36s |
+| paprika_ct2_refined | pvs_stonkus_01 | 1.5 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.86s |
+| paprika_ct2_fp16_refined | pvs_stonkus_01 | 1.5 | 1.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 0.94s |
+| whisper_small_lt_refined | pvs_stonkus_01 | 159.1 | 80.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.439 | 13.38s |
+| azuolas_refined | pvs_stonkus_01 | 74.2 | 71.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.277 | 8.45s |
+| turbo_refined | pvs_stonkus_01 | 22.7 | 5.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.246 | 7.50s |
+| svogunas_refined | pvs_stonkus_01 | 16.7 | 19.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.253 | 7.70s |
+| lt_ausys_refined | pvs_stonkus_01 | 0.0 | 0.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.39s |
+| upelis_refined | pvs_stonkus_01 | 1.5 | 0.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 1.01s |
+| paprika_acoustic | pvs_stonkus_02 | 14.9 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.164 | 4.85s |
+| paprika_ct2_acoustic | pvs_stonkus_02 | 11.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.68s |
+| paprika_ct2_fp16_acoustic | pvs_stonkus_02 | 11.9 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.75s |
+| whisper_small_lt_acoustic | pvs_stonkus_02 | 65.7 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.177 | 5.25s |
+| azuolas_acoustic | pvs_stonkus_02 | 6.0 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.482 | 14.27s |
+| turbo_acoustic | pvs_stonkus_02 | 25.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 5.11s |
+| svogunas_acoustic | pvs_stonkus_02 | 17.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.158 | 4.68s |
+| lt_ausys_acoustic | pvs_stonkus_02 | 1.5 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.34s |
+| upelis_acoustic | pvs_stonkus_02 | 3.0 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.035 | 1.03s |
+| paprika_refined | pvs_stonkus_02 | 14.9 | 5.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.164 | 4.85s |
+| paprika_ct2_refined | pvs_stonkus_02 | 11.9 | 3.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.68s |
+| paprika_ct2_fp16_refined | pvs_stonkus_02 | 11.9 | 4.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.75s |
+| whisper_small_lt_refined | pvs_stonkus_02 | 65.7 | 21.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.177 | 5.24s |
+| azuolas_refined | pvs_stonkus_02 | 6.0 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.482 | 14.27s |
+| turbo_refined | pvs_stonkus_02 | 25.4 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.172 | 5.10s |
+| svogunas_refined | pvs_stonkus_02 | 17.9 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.158 | 4.68s |
+| lt_ausys_refined | pvs_stonkus_02 | 1.5 | 0.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.34s |
+| upelis_refined | pvs_stonkus_02 | 3.0 | 1.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.035 | 1.03s |
+| paprika_acoustic | pvs_stonkus_03 | 45.2 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.143 | 4.10s |
+| paprika_ct2_acoustic | pvs_stonkus_03 | 38.1 | 16.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.019 | 0.56s |
+| paprika_ct2_fp16_acoustic | pvs_stonkus_03 | 40.5 | 17.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.62s |
+| whisper_small_lt_acoustic | pvs_stonkus_03 | 64.3 | 24.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.134 | 3.83s |
+| azuolas_acoustic | pvs_stonkus_03 | 35.7 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.343 | 9.84s |
+| turbo_acoustic | pvs_stonkus_03 | 40.5 | 17.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.148 | 4.24s |
+| svogunas_acoustic | pvs_stonkus_03 | 52.4 | 22.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.137 | 3.94s |
+| lt_ausys_acoustic | pvs_stonkus_03 | 52.4 | 22.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.24s |
+| upelis_acoustic | pvs_stonkus_03 | 50.0 | 20.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.91s |
+| paprika_refined | pvs_stonkus_03 | 45.2 | 18.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.143 | 4.10s |
+| paprika_ct2_refined | pvs_stonkus_03 | 38.1 | 16.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.019 | 0.56s |
+| paprika_ct2_fp16_refined | pvs_stonkus_03 | 40.5 | 17.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.021 | 0.62s |
+| whisper_small_lt_refined | pvs_stonkus_03 | 64.3 | 24.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.133 | 3.83s |
+| azuolas_refined | pvs_stonkus_03 | 35.7 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.343 | 9.84s |
+| turbo_refined | pvs_stonkus_03 | 40.5 | 17.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.148 | 4.24s |
+| svogunas_refined | pvs_stonkus_03 | 52.4 | 22.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.137 | 3.94s |
+| lt_ausys_refined | pvs_stonkus_03 | 52.4 | 22.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.23s |
+| upelis_refined | pvs_stonkus_03 | 50.0 | 20.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 0.90s |
+| paprika_acoustic | pvs_stonkus_04 | 28.8 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 7.82s |
+| paprika_ct2_acoustic | pvs_stonkus_04 | 21.2 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.93s |
+| paprika_ct2_fp16_acoustic | pvs_stonkus_04 | 15.0 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.06s |
+| whisper_small_lt_acoustic | pvs_stonkus_04 | 62.5 | 17.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.263 | 9.19s |
+| azuolas_acoustic | pvs_stonkus_04 | 21.2 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.558 | 19.47s |
+| turbo_acoustic | pvs_stonkus_04 | 35.0 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.227 | 7.91s |
+| svogunas_acoustic | pvs_stonkus_04 | 25.0 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.220 | 7.67s |
+| lt_ausys_acoustic | pvs_stonkus_04 | 6.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.65s |
+| upelis_acoustic | pvs_stonkus_04 | 6.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 1.15s |
+| paprika_refined | pvs_stonkus_04 | 28.8 | 8.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 7.81s |
+| paprika_ct2_refined | pvs_stonkus_04 | 21.2 | 13.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.92s |
+| paprika_ct2_fp16_refined | pvs_stonkus_04 | 15.0 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 1.06s |
+| whisper_small_lt_refined | pvs_stonkus_04 | 62.5 | 17.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.263 | 9.18s |
+| azuolas_refined | pvs_stonkus_04 | 21.2 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.557 | 19.47s |
+| turbo_refined | pvs_stonkus_04 | 35.0 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.226 | 7.91s |
+| svogunas_refined | pvs_stonkus_04 | 25.0 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.220 | 7.67s |
+| lt_ausys_refined | pvs_stonkus_04 | 6.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.64s |
+| upelis_refined | pvs_stonkus_04 | 6.2 | 3.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 1.15s |
+| paprika_acoustic | pvs_stonkus_05 | 12.5 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.191 | 6.96s |
+| paprika_ct2_acoustic | pvs_stonkus_05 | 10.9 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.87s |
+| paprika_ct2_fp16_acoustic | pvs_stonkus_05 | 10.9 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.95s |
+| whisper_small_lt_acoustic | pvs_stonkus_05 | 67.2 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.202 | 7.34s |
+| azuolas_acoustic | pvs_stonkus_05 | 15.6 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.407 | 14.80s |
+| turbo_acoustic | pvs_stonkus_05 | 31.2 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.197 | 7.18s |
+| svogunas_acoustic | pvs_stonkus_05 | 15.6 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 6.90s |
+| lt_ausys_acoustic | pvs_stonkus_05 | 12.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.051 | 1.84s |
+| upelis_acoustic | pvs_stonkus_05 | 12.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 1.13s |
+| paprika_refined | pvs_stonkus_05 | 12.5 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.191 | 6.96s |
+| paprika_ct2_refined | pvs_stonkus_05 | 10.9 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.87s |
+| paprika_ct2_fp16_refined | pvs_stonkus_05 | 10.9 | 2.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.94s |
+| whisper_small_lt_refined | pvs_stonkus_05 | 67.2 | 16.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.202 | 7.34s |
+| azuolas_refined | pvs_stonkus_05 | 15.6 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.406 | 14.79s |
+| turbo_refined | pvs_stonkus_05 | 31.2 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.197 | 7.17s |
+| svogunas_refined | pvs_stonkus_05 | 15.6 | 2.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 6.90s |
+| lt_ausys_refined | pvs_stonkus_05 | 12.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.051 | 1.84s |
+| upelis_refined | pvs_stonkus_05 | 12.5 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.031 | 1.13s |
+| paprika_acoustic | pvs_stonkus_06 | 10.1 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.194 | 7.34s |
+| paprika_ct2_acoustic | pvs_stonkus_06 | 7.2 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.94s |
+| paprika_ct2_fp16_acoustic | pvs_stonkus_06 | 10.1 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 1.03s |
+| whisper_small_lt_acoustic | pvs_stonkus_06 | 58.0 | 14.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.195 | 7.37s |
+| azuolas_acoustic | pvs_stonkus_06 | 7.2 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.466 | 17.62s |
+| turbo_acoustic | pvs_stonkus_06 | 21.7 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 7.57s |
+| svogunas_acoustic | pvs_stonkus_06 | 11.6 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.195 | 7.39s |
+| lt_ausys_acoustic | pvs_stonkus_06 | 8.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.050 | 1.89s |
+| upelis_acoustic | pvs_stonkus_06 | 10.1 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.048 | 1.81s |
+| paprika_refined | pvs_stonkus_06 | 10.1 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.194 | 7.34s |
+| paprika_ct2_refined | pvs_stonkus_06 | 7.2 | 1.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.94s |
+| paprika_ct2_fp16_refined | pvs_stonkus_06 | 10.1 | 2.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 1.02s |
+| whisper_small_lt_refined | pvs_stonkus_06 | 58.0 | 14.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.195 | 7.36s |
+| azuolas_refined | pvs_stonkus_06 | 7.2 | 1.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.465 | 17.61s |
+| turbo_refined | pvs_stonkus_06 | 21.7 | 7.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.200 | 7.57s |
+| svogunas_refined | pvs_stonkus_06 | 11.6 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.195 | 7.38s |
+| lt_ausys_refined | pvs_stonkus_06 | 8.7 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.050 | 1.89s |
+| upelis_refined | pvs_stonkus_06 | 10.1 | 7.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.048 | 1.81s |
+| paprika_acoustic | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.145 | 4.16s |
+| paprika_ct2_acoustic | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.58s |
+| paprika_ct2_fp16_acoustic | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.63s |
+| whisper_small_lt_acoustic | pvs_stonkus_07 | 26.9 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.157 | 4.49s |
+| azuolas_acoustic | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.381 | 10.88s |
+| turbo_acoustic | pvs_stonkus_07 | 9.6 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.154 | 4.39s |
+| svogunas_acoustic | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.144 | 4.12s |
+| lt_ausys_acoustic | pvs_stonkus_07 | 1.9 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.24s |
+| upelis_acoustic | pvs_stonkus_07 | 1.9 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.93s |
+| paprika_refined | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.145 | 4.16s |
+| paprika_ct2_refined | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.020 | 0.58s |
+| paprika_ct2_fp16_refined | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.63s |
+| whisper_small_lt_refined | pvs_stonkus_07 | 26.9 | 5.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.157 | 4.48s |
+| azuolas_refined | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.380 | 10.88s |
+| turbo_refined | pvs_stonkus_07 | 9.6 | 2.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.153 | 4.39s |
+| svogunas_refined | pvs_stonkus_07 | 3.9 | 0.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.144 | 4.11s |
+| lt_ausys_refined | pvs_stonkus_07 | 1.9 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 1.23s |
+| upelis_refined | pvs_stonkus_07 | 1.9 | 0.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 0.93s |
+| paprika_acoustic | pvs_stonkus_08 | 15.8 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.183 | 7.49s |
+| paprika_ct2_acoustic | pvs_stonkus_08 | 7.3 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.98s |
+| paprika_ct2_fp16_acoustic | pvs_stonkus_08 | 6.1 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 1.05s |
+| whisper_small_lt_acoustic | pvs_stonkus_08 | 64.6 | 19.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.246 | 10.06s |
+| azuolas_acoustic | pvs_stonkus_08 | 14.6 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.438 | 17.92s |
+| turbo_acoustic | pvs_stonkus_08 | 28.1 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.191 | 7.80s |
+| svogunas_acoustic | pvs_stonkus_08 | 19.5 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 7.43s |
+| lt_ausys_acoustic | pvs_stonkus_08 | 13.4 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.94s |
+| upelis_acoustic | pvs_stonkus_08 | 14.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.118 | 4.82s |
+| paprika_refined | pvs_stonkus_08 | 15.8 | 3.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.183 | 7.48s |
+| paprika_ct2_refined | pvs_stonkus_08 | 7.3 | 1.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.97s |
+| paprika_ct2_fp16_refined | pvs_stonkus_08 | 6.1 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 1.05s |
+| whisper_small_lt_refined | pvs_stonkus_08 | 64.6 | 19.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.246 | 10.06s |
+| azuolas_refined | pvs_stonkus_08 | 14.6 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.438 | 17.91s |
+| turbo_refined | pvs_stonkus_08 | 28.1 | 9.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.190 | 7.79s |
+| svogunas_refined | pvs_stonkus_08 | 19.5 | 3.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.181 | 7.42s |
+| lt_ausys_refined | pvs_stonkus_08 | 13.4 | 6.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.047 | 1.93s |
+| upelis_refined | pvs_stonkus_08 | 14.6 | 7.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.118 | 4.82s |
+| paprika_acoustic | vitaziba_01 | 7.7 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.159 | 4.42s |
+| paprika_ct2_acoustic | vitaziba_01 | 3.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.61s |
+| paprika_ct2_fp16_acoustic | vitaziba_01 | 3.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.66s |
+| whisper_small_lt_acoustic | vitaziba_01 | 76.9 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.455 | 12.61s |
+| azuolas_acoustic | vitaziba_01 | 9.2 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.445 | 12.36s |
+| turbo_acoustic | vitaziba_01 | 23.1 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 4.80s |
+| svogunas_acoustic | vitaziba_01 | 9.2 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.156 | 4.33s |
+| lt_ausys_acoustic | vitaziba_01 | 10.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.21s |
+| upelis_acoustic | vitaziba_01 | 10.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.92s |
+| paprika_refined | vitaziba_01 | 7.7 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.159 | 4.42s |
+| paprika_ct2_refined | vitaziba_01 | 3.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.022 | 0.61s |
+| paprika_ct2_fp16_refined | vitaziba_01 | 3.1 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.66s |
+| whisper_small_lt_refined | vitaziba_01 | 76.9 | 27.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.454 | 12.61s |
+| azuolas_refined | vitaziba_01 | 9.2 | 4.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.445 | 12.35s |
+| turbo_refined | vitaziba_01 | 23.1 | 8.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.173 | 4.80s |
+| svogunas_refined | vitaziba_01 | 9.2 | 3.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.156 | 4.32s |
+| lt_ausys_refined | vitaziba_01 | 10.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.044 | 1.21s |
+| upelis_refined | vitaziba_01 | 10.8 | 4.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.033 | 0.92s |
+| paprika_acoustic | vitaziba_02 | 22.0 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.203 | 4.30s |
+| paprika_ct2_acoustic | vitaziba_02 | 8.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.58s |
+| paprika_ct2_fp16_acoustic | vitaziba_02 | 8.5 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 0.63s |
+| whisper_small_lt_acoustic | vitaziba_02 | 72.9 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.217 | 4.59s |
+| azuolas_acoustic | vitaziba_02 | 22.0 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.580 | 12.28s |
+| turbo_acoustic | vitaziba_02 | 45.8 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.203 | 4.30s |
+| svogunas_acoustic | vitaziba_02 | 30.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.207 | 4.39s |
+| lt_ausys_acoustic | vitaziba_02 | 10.2 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 0.96s |
+| upelis_acoustic | vitaziba_02 | 3.4 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.040 | 0.85s |
+| paprika_refined | vitaziba_02 | 22.0 | 6.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.203 | 4.30s |
+| paprika_ct2_refined | vitaziba_02 | 8.5 | 3.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.57s |
+| paprika_ct2_fp16_refined | vitaziba_02 | 8.5 | 3.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.030 | 0.63s |
+| whisper_small_lt_refined | vitaziba_02 | 72.9 | 28.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.217 | 4.59s |
+| azuolas_refined | vitaziba_02 | 22.0 | 7.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.580 | 12.28s |
+| turbo_refined | vitaziba_02 | 45.8 | 25.8 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.203 | 4.30s |
+| svogunas_refined | vitaziba_02 | 30.5 | 8.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.207 | 4.39s |
+| lt_ausys_refined | vitaziba_02 | 10.2 | 4.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 0.96s |
+| upelis_refined | vitaziba_02 | 3.4 | 2.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.040 | 0.85s |
+| paprika_acoustic | vitaziba_03 | 27.5 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.178 | 3.93s |
+| paprika_ct2_acoustic | vitaziba_03 | 17.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.024 | 0.52s |
+| paprika_ct2_fp16_acoustic | vitaziba_03 | 17.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.56s |
+| whisper_small_lt_acoustic | vitaziba_03 | 82.5 | 26.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.186 | 4.11s |
+| azuolas_acoustic | vitaziba_03 | 27.5 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.444 | 9.82s |
+| turbo_acoustic | vitaziba_03 | 57.5 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.185 | 4.08s |
+| svogunas_acoustic | vitaziba_03 | 37.5 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.176 | 3.90s |
+| lt_ausys_acoustic | vitaziba_03 | 25.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 0.95s |
+| upelis_acoustic | vitaziba_03 | 25.0 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.037 | 0.81s |
+| paprika_refined | vitaziba_03 | 27.5 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.178 | 3.93s |
+| paprika_ct2_refined | vitaziba_03 | 17.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.023 | 0.52s |
+| paprika_ct2_fp16_refined | vitaziba_03 | 17.5 | 3.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.025 | 0.56s |
+| whisper_small_lt_refined | vitaziba_03 | 82.5 | 26.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.186 | 4.11s |
+| azuolas_refined | vitaziba_03 | 27.5 | 7.1 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.444 | 9.82s |
+| turbo_refined | vitaziba_03 | 57.5 | 16.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.184 | 4.08s |
+| svogunas_refined | vitaziba_03 | 37.5 | 8.6 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.176 | 3.89s |
+| lt_ausys_refined | vitaziba_03 | 25.0 | 6.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.043 | 0.95s |
+| upelis_refined | vitaziba_03 | 25.0 | 7.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.036 | 0.81s |
+| paprika_acoustic | vitaziba_05 | 12.9 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.209 | 6.80s |
+| paprika_ct2_acoustic | vitaziba_05 | 7.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.85s |
+| paprika_ct2_fp16_acoustic | vitaziba_05 | 5.7 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.90s |
+| whisper_small_lt_acoustic | vitaziba_05 | 62.9 | 21.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 6.44s |
+| azuolas_acoustic | vitaziba_05 | 64.3 | 59.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.380 | 12.36s |
+| turbo_acoustic | vitaziba_05 | 31.4 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 7.29s |
+| svogunas_acoustic | vitaziba_05 | 20.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.210 | 6.83s |
+| lt_ausys_acoustic | vitaziba_05 | 7.1 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.47s |
+| upelis_acoustic | vitaziba_05 | 5.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.04s |
+| paprika_refined | vitaziba_05 | 12.9 | 4.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.209 | 6.79s |
+| paprika_ct2_refined | vitaziba_05 | 7.1 | 1.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.026 | 0.84s |
+| paprika_ct2_fp16_refined | vitaziba_05 | 5.7 | 1.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.90s |
+| whisper_small_lt_refined | vitaziba_05 | 62.9 | 21.3 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.198 | 6.43s |
+| azuolas_refined | vitaziba_05 | 64.3 | 59.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.379 | 12.36s |
+| turbo_refined | vitaziba_05 | 31.4 | 10.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.224 | 7.28s |
+| svogunas_refined | vitaziba_05 | 20.0 | 6.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.210 | 6.83s |
+| lt_ausys_refined | vitaziba_05 | 7.1 | 2.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.045 | 1.46s |
+| upelis_refined | vitaziba_05 | 5.7 | 1.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.04s |
+| paprika_acoustic | vitaziba_07 | 34.2 | 12.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.228 | 7.34s |
+| paprika_ct2_acoustic | vitaziba_07 | 27.4 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.028 | 0.89s |
+| paprika_ct2_fp16_acoustic | vitaziba_07 | 28.8 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.029 | 0.93s |
+| whisper_small_lt_acoustic | vitaziba_07 | 90.4 | 43.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.386 | 12.44s |
+| azuolas_acoustic | vitaziba_07 | 30.1 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.523 | 16.87s |
+| turbo_acoustic | vitaziba_07 | 45.2 | 24.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.218 | 7.02s |
+| svogunas_acoustic | vitaziba_07 | 45.2 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.218 | 7.02s |
+| lt_ausys_acoustic | vitaziba_07 | 23.3 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.48s |
+| upelis_acoustic | vitaziba_07 | 21.9 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.04s |
+| paprika_refined | vitaziba_07 | 34.2 | 12.9 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.227 | 7.34s |
+| paprika_ct2_refined | vitaziba_07 | 27.4 | 12.0 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.027 | 0.88s |
+| paprika_ct2_fp16_refined | vitaziba_07 | 28.8 | 12.2 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.029 | 0.93s |
+| whisper_small_lt_refined | vitaziba_07 | 90.4 | 43.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.386 | 12.44s |
+| azuolas_refined | vitaziba_07 | 30.1 | 13.4 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.523 | 16.86s |
+| turbo_refined | vitaziba_07 | 45.2 | 24.5 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.218 | 7.02s |
+| svogunas_refined | vitaziba_07 | 45.2 | 24.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.217 | 7.01s |
+| lt_ausys_refined | vitaziba_07 | 23.3 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.046 | 1.48s |
+| upelis_refined | vitaziba_07 | 21.9 | 15.7 | N/A* | N/A* | N/A* | N/A* | N/A* | N/A* | 0.032 | 1.03s |

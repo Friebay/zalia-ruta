@@ -214,3 +214,23 @@ def test_vocal_fillers_and_contextual_letter_a():
     assert res_missing_a.wer == 50.0
 
 
+def test_tiktok_asymmetric_timing_metric():
+    ref_cues = [
+        Cue(index=1, start=1.00, end=1.40, text="vienas"),  # -80ms start, +120ms end -> TikTok PASS, strict <=50ms FAIL
+        Cue(index=2, start=2.00, end=2.40, text="du"),      # -200ms start (early pop) -> TikTok FAIL
+        Cue(index=3, start=3.00, end=3.40, text="trys"),    # -80ms end (early vanish) -> TikTok FAIL
+        Cue(index=4, start=4.00, end=4.40, text="keturi"),  # exact -> PASS both
+    ]
+    hyp_words = [
+        WordTimestamp(word="vienas", start=0.92, end=1.52),
+        WordTimestamp(word="du", start=1.80, end=2.40),
+        WordTimestamp(word="trys", start=3.00, end=3.32),
+        WordTimestamp(word="keturi", start=4.00, end=4.40),
+    ]
+    res = score_system("test_sys", "c_tiktok", ref_cues, hyp_words)
+    assert res.timing is not None
+    assert res.timing.within_50ms_pct == 25.0
+    assert res.timing.tiktok_pct == 50.0
+
+
+

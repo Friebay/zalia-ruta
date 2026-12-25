@@ -14,14 +14,14 @@ def test_word_timestamp_creation():
 
 
 def test_clean_for_mms():
-    # Lithuanian diacritics mapping
-    assert clean_for_mms("ąčęėįšųūž") == "aceeisuuz"
-    assert clean_for_mms("ĄČĘĖĮŠŲŪŽ") == "aceeisuuz"
+    # Lithuanian uroman-style mapping (č->ch, š->sh, ž->zh)
+    assert clean_for_mms("ąčęėįšųūž") == "acheeishuuzh"
+    assert clean_for_mms("ĄČĘĖĮŠŲŪŽ") == "acheeishuuzh"
     assert clean_for_mms("Lietuvos") == "lietuvos"
 
     # Punctuation stripping
     assert clean_for_mms("labas,") == "labas"
-    assert clean_for_mms("„žodis“!") == "zodis"
+    assert clean_for_mms("„žodis“!") == "zhodis"
     assert clean_for_mms("-kaip-") == "kaip"
     assert clean_for_mms("gal-but") == "gal-but"
 

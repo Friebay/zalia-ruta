@@ -316,6 +316,7 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
             if r.timing and clip_timing_audited.get(r.clip_id, True)
         ]
         within_50 = sum(t.within_50ms_pct for t in timing_list) / len(timing_list) if timing_list else 0.0
+        tiktok_avg = sum(t.tiktok_pct for t in timing_list) / len(timing_list) if timing_list else 0.0
         bleed = sum(t.pause_bleed_pct for t in timing_list) / len(timing_list) if timing_list else 0.0
         system_aggregates[sys_id] = {
             "clips": len(sys_res),
@@ -323,6 +324,7 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
             "wer": mean_wer,
             "cer": mean_cer,
             "within_50": within_50,
+            "tiktok": tiktok_avg,
             "bleed": bleed,
         }
 
@@ -345,16 +347,16 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
 
     # Print Executive Summary table
     click.echo("\n============================== Benchmark Executive Summary ==============================")
-    sum_headers = ["System", "Clips", "Macro WER%", "Macro CER%", "≤50ms Precision*", "Pause Bleed%*", "RTF", "Speed", "Peak VRAM"]
-    click.echo("{:<26} {:>6} {:>12} {:>12} {:>18} {:>15} {:>8} {:>8} {:>11}".format(*sum_headers))
-    click.echo("-" * 122)
+    sum_headers = ["System", "Clips", "Macro WER%", "Macro CER%", "≤50ms Precision*", "TikTok%*", "Pause Bleed%*", "RTF", "Speed", "Peak VRAM"]
+    click.echo("{:<26} {:>6} {:>12} {:>12} {:>18} {:>10} {:>15} {:>8} {:>8} {:>11}".format(*sum_headers))
+    click.echo("-" * 133)
     for sys_id, agg in system_aggregates.items():
-        click.echo("{:<26} {:>6} {:>11.2f}% {:>11.2f}% {:>17.1f}% {:>14.1f}% {:>8} {:>8} {:>11}".format(
-            sys_id, agg["clips"], agg["wer"], agg["cer"], agg["within_50"], agg["bleed"],
+        click.echo("{:<26} {:>6} {:>11.2f}% {:>11.2f}% {:>17.1f}% {:>9.1f}% {:>14.1f}% {:>8} {:>8} {:>11}".format(
+            sys_id, agg["clips"], agg["wer"], agg["cer"], agg["within_50"], agg["tiktok"], agg["bleed"],
             agg["rtf"], agg["speed"], agg["vram"]
         ))
-    click.echo("-" * 122)
-    click.echo("*Timing metrics computed strictly across human-audited clips (excluding timing_audited=False).")
+    click.echo("-" * 133)
+    click.echo("*Timing metrics computed strictly across human-audited clips (excluding timing_audited=False). TikTok%: start in [-100, +60]ms and end in [-50, +150]ms.")
 
     # Profanity Censorship Leaderboard (Swear Word Catch Rate)
     prof_headers = ["System", "Caught / Total", "Missed", "False Alarm", "Recall% (Catch Rate)", "Precision%", "F1%"]
@@ -379,9 +381,9 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
 
     # Print Detailed Per-Clip Table
     click.echo("\nDetailed Per-Clip Results:")
-    headers = ["System", "Clip", "WER%", "CER%", "Start Med (ms)", "End Med (ms)", "≤50ms%", "End Bias (ms)", "Pause Bleed%", "RTF", "Latency (s)"]
-    click.echo("{:<26} {:<20} {:>6} {:>6} {:>15} {:>13} {:>8} {:>14} {:>13} {:>8} {:>12}".format(*headers))
-    click.echo("-" * 150)
+    headers = ["System", "Clip", "WER%", "CER%", "Start Med (ms)", "End Med (ms)", "≤50ms%", "TikTok%", "End Bias (ms)", "Pause Bleed%", "RTF", "Latency (s)"]
+    click.echo("{:<26} {:<20} {:>6} {:>6} {:>15} {:>13} {:>8} {:>8} {:>14} {:>13} {:>8} {:>12}".format(*headers))
+    click.echo("-" * 159)
 
     report_lines = [
         "# Lithuanian ASR & Word-Boundary Benchmark Results\n",
@@ -391,9 +393,9 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
     ]
     for sys_id, agg in system_aggregates.items():
         report_lines.append(
-            f"| {sys_id} | {agg['clips']} | {agg['wer']:.2f}% | {agg['cer']:.2f}% | {agg['within_50']:.1f}% | {agg['bleed']:.1f}% | {agg['rtf']} | {agg['speed']} | {agg['vram']} |"
+            f"| {sys_id} | {agg['clips']} | {agg['wer']:.2f}% | {agg['cer']:.2f}% | {agg['within_50']:.1f}% | {agg['tiktok']:.1f}% | {agg['bleed']:.1f}% | {agg['rtf']} | {agg['speed']} | {agg['vram']} |"
         )
-    report_lines.append("\n> \\*Timing precision and pause bleed metrics are evaluated exclusively on human-audited clips (`timing_audited: true`). Clips marked `timing_audited: false` are evaluated for WER%/CER% only to prevent circular ground-truth bias.\n")
+    report_lines.append("\n> \\*Timing precision, TikTok%, and pause bleed metrics are evaluated exclusively on human-audited clips (`timing_audited: true`). `TikTok%` measures words with start error in `[-100, +60] ms` and end error in `[-50, +150] ms` (tolerates slight early starts and longer holds; penalizes early pops and early vanishes). Clips marked `timing_audited: false` are evaluated for WER%/CER% only to prevent circular ground-truth bias.\n")
 
     report_lines.append("## Profanity Censorship Leaderboard (Swear Word Catch Rate)\n")
     report_lines.append(f"| {' | '.join(prof_headers)} |")
@@ -424,6 +426,7 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
                 f"{t.start_med_ms:.1f}",
                 f"{t.end_med_ms:.1f}" if r.system_id != "youtube_auto" else "N/A",
                 f"{t.within_50ms_pct:.1f}",
+                f"{t.tiktok_pct:.1f}",
                 f"{t.end_bias_ms:+.1f}" if r.system_id != "youtube_auto" else "N/A",
                 f"{t.pause_bleed_pct:.1f}%" if r.system_id != "youtube_auto" else "N/A",
                 rtf_col,
@@ -431,9 +434,9 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
             ]
         else:
             timing_note = "N/A*" if not is_timing_audited else "N/A"
-            row = [r.system_id, r.clip_id, f"{r.wer:.1f}", f"{r.cer:.1f}", timing_note, timing_note, timing_note, timing_note, timing_note, rtf_col, lat_col]
+            row = [r.system_id, r.clip_id, f"{r.wer:.1f}", f"{r.cer:.1f}", timing_note, timing_note, timing_note, timing_note, timing_note, timing_note, rtf_col, lat_col]
 
-        click.echo("{:<26} {:<20} {:>6} {:>6} {:>15} {:>13} {:>8} {:>14} {:>13} {:>8} {:>12}".format(*row))
+        click.echo("{:<26} {:<20} {:>6} {:>6} {:>15} {:>13} {:>8} {:>8} {:>14} {:>13} {:>8} {:>12}".format(*row))
         report_lines.append(f"| {' | '.join(row)} |")
 
     report_file = reports_dir / "results.md"

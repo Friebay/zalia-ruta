@@ -48,7 +48,7 @@ class WordTimestamp:
         return f"WordTimestamp('{self.word}', {self.start:.2f}s - {self.end:.2f}s)"
 
 
-# Lithuanian diacritics mapping for MMS CTC dictionary
+# Lithuanian diacritics mapping (single-character ASCII; used by bench/score.py for diacritic-free WER)
 _LT_DIACRITICS = str.maketrans({
     "ą": "a", "Ą": "a",
     "č": "c", "Č": "c",
@@ -61,15 +61,28 @@ _LT_DIACRITICS = str.maketrans({
     "ž": "z", "Ž": "z",
 })
 
+# Uroman-style Lithuanian mapping for MMS_FA preserving affricates/sibilants (č->ch, š->sh, ž->zh)
+_MMS_UROMAN_MAP = str.maketrans({
+    "ą": "a", "Ą": "a",
+    "č": "ch", "Č": "ch",
+    "ę": "e", "Ę": "e",
+    "ė": "e", "Ė": "e",
+    "į": "i", "Į": "i",
+    "š": "sh", "Š": "sh",
+    "ų": "u", "Ų": "u",
+    "ū": "u", "Ū": "u",
+    "ž": "zh", "Ž": "zh",
+})
+
 _VALID_CHARS_RE = re.compile(r"[^a-z'\-]")
 
 
 def clean_for_mms(word: str) -> str:
     """
     Normalizes a Lithuanian word into characters supported by the MMS CTC dictionary.
-    Maps Lithuanian diacritics to basic Latin letters and strips punctuation.
+    Uses uroman-style mapping (č->ch, š->sh, ž->zh) and strips punctuation.
     """
-    text = word.translate(_LT_DIACRITICS).lower()
+    text = word.translate(_MMS_UROMAN_MAP).lower()
     return _VALID_CHARS_RE.sub("", text).strip("-'")
 
 
@@ -314,13 +327,35 @@ class LithuanianASR:
         time_offset: float = 0.0,
     ) -> List[WordTimestamp]:
         """
-        Aligns words using MMS Forced Alignment.
+        Aligns words using MMS Forced Alignment followed by acoustic boundary refinement.
         """
         if not words:
             return words
         if self._aligner is None:
             self._aligner = MMSWordAligner(device=self.device)
-        return self._aligner.align(audio, words, sr=sr, time_offset=time_offset)
+        # Align in chunk-local coordinates [0, len(audio)/sr], refine acoustically, then add time_offset
+        local_words = [
+            WordTimestamp(
+                word=w.word,
+                start=max(0.0, w.start - time_offset),
+                end=max(0.0, w.end - time_offset),
+                score=w.score,
+            )
+            for w in words
+        ]
+        aligned_local = self._aligner.align(audio, local_words, sr=sr, time_offset=0.0)
+        from zalia_ruta.acoustic_refiner import refine_word_boundaries
+
+        refined_local = refine_word_boundaries(audio, aligned_local, sr=sr)
+        return [
+            WordTimestamp(
+                word=w.word,
+                start=round(w.start + time_offset, 3),
+                end=round(w.end + time_offset, 3),
+                score=w.score,
+            )
+            for w in refined_local
+        ]
 
     def transcribe_chunk(
         self,

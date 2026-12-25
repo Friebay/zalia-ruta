@@ -63,6 +63,7 @@ class TimingMetrics:
     start_bias_ms: float
     end_bias_ms: float
     pause_bleed_pct: float
+    tiktok_pct: float = 0.0
 
 
 @dataclass
@@ -317,6 +318,9 @@ def score_system(
         both_25 = np.mean((start_abs <= 25) & (end_abs <= 25)) * 100.0
         both_50 = np.mean((start_abs <= 50) & (end_abs <= 50)) * 100.0
         both_100 = np.mean((start_abs <= 100) & (end_abs <= 100)) * 100.0
+        tiktok_pass = np.mean(
+            (start_diffs >= -100) & (start_diffs <= 60) & (end_diffs >= -50) & (end_diffs <= 150)
+        ) * 100.0
         pause_bleed = calculate_pause_bleed(clean_refs, clean_hyps)
         end_med = float(np.median(end_abs))
         end_mean = float(np.mean(end_abs))
@@ -326,6 +330,7 @@ def score_system(
         both_25 = np.mean(start_abs <= 25) * 100.0
         both_50 = np.mean(start_abs <= 50) * 100.0
         both_100 = np.mean(start_abs <= 100) * 100.0
+        tiktok_pass = np.mean((start_diffs >= -100) & (start_diffs <= 60)) * 100.0
         pause_bleed = 0.0
         end_med = 0.0
         end_mean = 0.0
@@ -346,6 +351,7 @@ def score_system(
         start_bias_ms=round(float(np.mean(start_diffs)), 1),
         end_bias_ms=round(end_bias, 1),
         pause_bleed_pct=pause_bleed,
+        tiktok_pct=round(float(tiktok_pass), 1),
     )
 
     return ScoreResult(

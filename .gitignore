@@ -191,6 +191,7 @@ benchmark/drafts/
 benchmark/hyp/
 benchmark/youtube/
 benchmark/comparison_videos/
+benchmark/reports/align_experiments/
 benchmark/audio/*.webm
 benchmark/audio/B7Mygu8uiYM.*
 benchmark/audio/UBisblxMd5w.*
