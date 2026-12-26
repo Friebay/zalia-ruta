@@ -128,7 +128,7 @@ uv run zalia-ruta -i "video.mp4" --custom-words "custom_words.txt"
 
 Saugykloje yra empirinis šnekos atpažinimo etalonas, vertinantis lietuvių kalbos ASR tikslumą ir akustinių žodžių ribų tikslumą prieš žmogaus patikrintus etaloninius įrašus: nuo žinių laidų ir politinių debatų iki „YouTube“ / „TikTok“ vaizdo įrašų bei gausios šnekamosios ir necenzūrinės leksikos.
 
-> **Naujausi 203 įrašų vietinio etalono rezultatai (GTX 1650):** `paprika_ct2` (INT8_FP16) yra geriausias vietinis ASR modelis (**15.72% Macro WER / 14.25% Micro WER**, **37x** realaus laiko greitis), o `paprika_ct2_fp16` pirmauja keiksmažodžių atpažinime (**92.83% F1**).
+> **Naujausi 203 įrašų vietinio etalono rezultatai (GTX 1650):** `paprika_ct2` (INT8_FP16) yra geriausias vietinis ASR modelis (**15.72% Macro WER / 14.25% Micro WER**, **37x** realaus laiko greitis, **75.4% Micro ≤50ms** / **81.9% Micro TikTok%**), o `paprika_ct2_fp16` pirmauja keiksmažodžių atpažinime (**92.34% F1**, **99.76%** tikslumas, 410/477).
 
 Duomenų rinkinys viešai pasiekiamas „Hugging Face“ platformoje: [**Frararo/zalia-ruta-bench-lt**](https://huggingface.co/datasets/Frararo/zalia-ruta-bench-lt).
 

@@ -1,5 +1,7 @@
 # PART_A_SPEC.md — `zalia-ruta` Engine Upgrades for `clip_creation` Integration
 
+> **Status:** Completed, GPU-validated on GTX 1650 (94 unit tests passing), and merged into `main`.
+
 This specification defines the self-contained engineering tasks to complete in `zalia-ruta` so it can serve as the local Lithuanian ASR + forced-alignment engine for the sibling `clip_creation` pipeline (replacing Colab WhisperX + `DeividasM/wav2vec2`).
 
 **Environment constraint:** This spec is designed to run cleanly in a CPU-only cloud Remote Agent container. Do **not** download multi-GB HuggingFace models or run live CUDA/Gemini API calls in tests. All new logic must be covered by fast, deterministic unit tests using mocks/synthetic audio (`uv run pytest` must exit 0).

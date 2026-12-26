@@ -38,7 +38,7 @@ uv run zalia-ruta -i "<input_path>" --backend faster-whisper
 ```
 - Runs `faster-whisper` CTranslate2 INT8_FP16 (`models/paprika-whisper-lt-v3-ct2-int8_float16` or `RobertasTa/paprika-whisper-lt-v3-ct2-int8`).
 - Uses only ~1.4 GB to 2.1 GB VRAM, completely avoiding Windows RAM paging on 4 GB GPUs.
-- **203-clip Benchmark Ground Truth:** `paprika_ct2` (INT8_FP16) is the best local ASR overall at **15.72% Macro WER / 14.25% Micro WER** and **37x real-time** on GTX 1650 (outperforming HF `transformers` PyTorch FP16 in both speed and accuracy). For maximum profanity catch rate, `paprika_ct2_fp16` leads at **92.83% F1**.
+- **203-clip Benchmark Ground Truth:** `paprika_ct2` (INT8_FP16) is the best local ASR overall at **15.72% Macro WER / 14.25% Micro WER** and **37x real-time** on GTX 1650 (outperforming HF `transformers` PyTorch FP16 in both speed and accuracy). For maximum profanity catch rate, `paprika_ct2_fp16` leads at **92.34% F1** (99.76% precision, 410/477 caught).
 
 ### Pipeline & Long-VOD Integration Flags (`clip_creation` Bridge)
 ```powershell
