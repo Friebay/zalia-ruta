@@ -105,6 +105,36 @@ def test_compute_profanity_metrics(tmp_path):
     assert pm.f1_pct == 50.0
 
 
+def test_compute_profanity_metrics_skips_unscored_clips(tmp_path):
+    from unittest.mock import MagicMock
+    from zalia_ruta.bench.score import compute_profanity_metrics_for_system
+    from zalia_ruta.bench.srt_io import write_srt
+
+    refs_dir = tmp_path / "references"
+    refs_dir.mkdir(parents=True)
+    write_srt([Cue(index=1, start=1.0, end=1.5, text="blet")], refs_dir / "scored_hit.srt")
+    write_srt([Cue(index=1, start=1.0, end=1.5, text="kurva")], refs_dir / "scored_empty.srt")
+    write_srt([Cue(index=1, start=1.0, end=1.5, text="nachui")], refs_dir / "unscored_clip.srt")
+
+    cached = {
+        "scored_hit": [WordTimestamp(word="blet", start=1.0, end=1.5)],
+        "scored_empty": [],
+        "unscored_clip": None,
+    }
+    mock_runner = MagicMock()
+    mock_runner.load_cached.side_effect = lambda _sys, cid: cached[cid]
+
+    manifest_clips = [{"id": "scored_hit"}, {"id": "scored_empty"}, {"id": "unscored_clip"}]
+    pm = compute_profanity_metrics_for_system(manifest_clips, tmp_path, mock_runner, "test_sys")
+    # unscored_clip (None) is excluded; scored_empty ([]) still counts as a miss
+    assert pm.total_gt == 2
+    assert pm.caught == 1
+    assert pm.missed == 1
+    assert pm.false_alarms == 0
+    assert pm.recall_pct == 50.0
+    assert pm.precision_pct == 100.0
+
+
 def test_score_and_profanity_postprocess_replay(tmp_path):
     from unittest.mock import MagicMock
     from zalia_ruta.bench.score import compute_profanity_metrics_for_system

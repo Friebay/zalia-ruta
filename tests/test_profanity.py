@@ -183,6 +183,13 @@ def test_profanity_pis_tightening_and_sud_diacritics():
         "atsipisk",
         "išpisk",
         "užpiso",
+        "prapisam",
+        "prapisa",
+        "prapiso",
+        "prapista",
+        "prapisau",
+        "apipisa",
+        "nedapistas",
         "pyzda",
         "chuj",
     ]:

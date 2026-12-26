@@ -51,7 +51,7 @@ DEFAULT_PROFANITY_PATTERNS = [
 # Patterns evaluated on diacritic-preserved lowercase tokens to prevent Lithuanian homograph collisions
 DEFAULT_DIACRITIC_PROFANITY_PATTERNS = [
     # pist, pyst, nupiso, supistas, atsipisk, išpisk, užpisk (avoids mid-word palapiškį, episkopas, spiskas, įspįsk)
-    r"^(ne(?:be)?|tebe)?(nu|su|at|atsi|ap|apsi|pa|pasi|pri|prisi|už|uz|iš|is|per|į|i|užsi|uzsi|išsi|issi|nusi|susi|parsi|prasi)?(pis[tk]|pisa|piso|pys[tk]).*$",
+    r"^(ne(?:be)?|tebe)?(nu|su|at|atsi|ap|api|apsi|pa|pasi|par|parsi|pra|prasi|pri|prisi|da|už|uz|iš|is|per|į|i|užsi|uzsi|išsi|issi|nusi|susi)?(pis[tk]|pisa|piso|pys[tk]).*$",
     # šūdas, šūdų, šūdus, šūde, šūdo, šūdinas, apšūdytas (strictly requires šū- so clean sud-* words never match)
     r"^(ap|apsi|pa|pasi|pri|prisi|su|susi|už|užsi|iš|išsi|ne)?šūd(as|ai|ą|o|u|ų|us|e|ui|am|ams|ais|in.*|yt.*|yč.*|ij.*|el.*|uk.*|mali.*|žmog.*|niek.*)?$",
 ]

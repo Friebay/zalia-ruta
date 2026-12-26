@@ -502,6 +502,10 @@ def compute_profanity_metrics_for_system(
         if not ref_file.exists():
             continue
 
+        hyp_words = runner.load_cached(system_id, cid)
+        if hyp_words is None:
+            continue
+
         cues = parse_srt(ref_file.read_text(encoding="utf-8"))
         eval_cues, _ = filter_cues_and_regions(cues)
         gt_profanities = [
@@ -510,7 +514,6 @@ def compute_profanity_metrics_for_system(
         ]
         total_gt += len(gt_profanities)
 
-        hyp_words = runner.load_cached(system_id, cid) or []
         hyp_words = _apply_postprocess(
             hyp_words,
             postprocess=postprocess,

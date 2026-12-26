@@ -2,55 +2,55 @@
 
 ## Executive Summary
 
-| System | Clips | Macro WER% | Macro CER% | ≤50ms Precision* | TikTok%* | Pause Bleed%* | RTF | Speed | Peak VRAM |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| paprika_acoustic | 203 | 21.20% | 7.84% | 73.1% | 78.7% | 5.9% | 0.186 | 5.4x | 6587 MB |
-| paprika_ct2_acoustic | 203 | 15.72% | 6.12% | 72.6% | 78.1% | 4.8% | 0.027 | 37.0x | 2243 MB |
-| paprika_ct2_prompt_acoustic | 41 | 16.49% | 8.20% | 75.9% | 81.8% | 6.8% | 0.602 | 1.7x | 2116 MB |
-| paprika_ct2_fp16_acoustic | 203 | 16.38% | 6.67% | 73.3% | 78.4% | 5.1% | 0.031 | 32.3x | 2243 MB |
-| whisper_small_lt_acoustic | 203 | 65.20% | 25.01% | 69.1% | 73.7% | 12.7% | 0.202 | 4.9x | 5310 MB |
-| azuolas_acoustic | 203 | 25.90% | 15.92% | 70.9% | 76.2% | 9.9% | 0.425 | 2.4x | 12331 MB |
-| turbo_acoustic | 203 | 37.29% | 14.36% | 73.2% | 79.5% | 6.4% | 0.189 | 5.3x | 6541 MB |
-| svogunas_acoustic | 203 | 33.81% | 20.74% | 75.3% | 80.3% | 7.8% | 0.182 | 5.5x | 6504 MB |
-| lt_ausys_acoustic | 203 | 21.63% | 10.12% | 74.7% | 79.8% | 7.1% | 0.046 | 21.7x | 2243 MB |
-| upelis_acoustic | 203 | 17.01% | 7.61% | 71.9% | 76.9% | 12.1% | 0.068 | 14.7x | 6380 MB |
-| paprika_refined | 203 | 21.20% | 7.84% | 63.5% | 68.9% | 5.2% | 0.186 | 5.4x | 6587 MB |
-| paprika_ct2_refined | 203 | 15.72% | 6.12% | 62.4% | 67.6% | 4.1% | 0.027 | 37.1x | 2243 MB |
-| paprika_ct2_prompt_refined | 41 | 16.49% | 8.20% | 65.6% | 72.6% | 5.7% | 0.601 | 1.7x | 2116 MB |
-| paprika_ct2_fp16_refined | 203 | 16.38% | 6.67% | 62.5% | 67.4% | 4.4% | 0.031 | 32.4x | 2243 MB |
-| whisper_small_lt_refined | 203 | 65.20% | 25.01% | 59.1% | 63.9% | 12.1% | 0.202 | 5.0x | 5310 MB |
-| azuolas_refined | 203 | 25.90% | 15.92% | 60.9% | 66.1% | 9.3% | 0.424 | 2.4x | 12331 MB |
-| turbo_refined | 203 | 37.29% | 14.36% | 61.0% | 67.4% | 5.7% | 0.189 | 5.3x | 6541 MB |
-| svogunas_refined | 203 | 33.81% | 20.74% | 63.2% | 68.7% | 6.9% | 0.181 | 5.5x | 6504 MB |
-| lt_ausys_refined | 203 | 21.63% | 10.12% | 66.0% | 71.2% | 6.4% | 0.046 | 21.8x | 2243 MB |
-| upelis_refined | 203 | 17.01% | 7.61% | 61.1% | 66.3% | 11.5% | 0.068 | 14.8x | 6380 MB |
+| System | Clips | Macro WER% | Macro CER% | Macro ≤50ms* | Micro ≤50ms* | Macro TikTok%* | Micro TikTok%* | Pause Bleed%* | RTF | Speed | Peak VRAM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| paprika_acoustic | 203 | 21.20% | 7.84% | 73.1% | 75.7% | 78.7% | 81.8% | 5.9% | 0.186 | 5.4x | 6587 MB |
+| paprika_ct2_acoustic | 203 | 15.72% | 6.12% | 72.6% | 75.4% | 78.1% | 81.9% | 4.8% | 0.027 | 37.0x | 2243 MB |
+| paprika_ct2_prompt_acoustic | 41 | 16.49% | 8.20% | 75.9% | 75.6% | 81.8% | 82.0% | 6.8% | 0.602 | 1.7x | 2116 MB |
+| paprika_ct2_fp16_acoustic | 203 | 16.38% | 6.67% | 73.3% | 75.8% | 78.4% | 82.1% | 5.1% | 0.031 | 32.3x | 2243 MB |
+| whisper_small_lt_acoustic | 203 | 65.20% | 25.01% | 69.1% | 71.3% | 73.7% | 77.4% | 12.7% | 0.202 | 4.9x | 5310 MB |
+| azuolas_acoustic | 203 | 25.90% | 15.92% | 70.9% | 73.5% | 76.2% | 79.6% | 9.9% | 0.425 | 2.4x | 12331 MB |
+| turbo_acoustic | 203 | 37.29% | 14.36% | 73.2% | 74.6% | 79.5% | 80.9% | 6.4% | 0.189 | 5.3x | 6541 MB |
+| svogunas_acoustic | 203 | 33.81% | 20.74% | 75.3% | 76.5% | 80.3% | 82.3% | 7.8% | 0.182 | 5.5x | 6504 MB |
+| lt_ausys_acoustic | 203 | 21.63% | 10.12% | 74.7% | 76.0% | 79.8% | 82.3% | 7.1% | 0.046 | 21.7x | 2243 MB |
+| upelis_acoustic | 203 | 17.01% | 7.61% | 71.9% | 74.6% | 76.9% | 81.3% | 12.1% | 0.068 | 14.7x | 6380 MB |
+| paprika_refined | 203 | 21.20% | 7.84% | 63.5% | 66.8% | 68.9% | 71.9% | 5.2% | 0.186 | 5.4x | 6587 MB |
+| paprika_ct2_refined | 203 | 15.72% | 6.12% | 62.4% | 66.3% | 67.6% | 71.4% | 4.1% | 0.027 | 37.1x | 2243 MB |
+| paprika_ct2_prompt_refined | 41 | 16.49% | 8.20% | 65.6% | 66.3% | 72.6% | 72.4% | 5.7% | 0.601 | 1.7x | 2116 MB |
+| paprika_ct2_fp16_refined | 203 | 16.38% | 6.67% | 62.5% | 66.4% | 67.4% | 71.4% | 4.4% | 0.031 | 32.4x | 2243 MB |
+| whisper_small_lt_refined | 203 | 65.20% | 25.01% | 59.1% | 60.6% | 63.9% | 65.7% | 12.1% | 0.202 | 5.0x | 5310 MB |
+| azuolas_refined | 203 | 25.90% | 15.92% | 60.9% | 65.1% | 66.1% | 70.1% | 9.3% | 0.424 | 2.4x | 12331 MB |
+| turbo_refined | 203 | 37.29% | 14.36% | 61.0% | 65.3% | 67.4% | 70.7% | 5.7% | 0.189 | 5.3x | 6541 MB |
+| svogunas_refined | 203 | 33.81% | 20.74% | 63.2% | 67.2% | 68.7% | 72.2% | 6.9% | 0.181 | 5.5x | 6504 MB |
+| lt_ausys_refined | 203 | 21.63% | 10.12% | 66.0% | 67.5% | 71.2% | 72.5% | 6.4% | 0.046 | 21.8x | 2243 MB |
+| upelis_refined | 203 | 17.01% | 7.61% | 61.1% | 66.3% | 66.3% | 71.5% | 11.5% | 0.068 | 14.8x | 6380 MB |
 
-> \*Timing precision, TikTok%, and pause bleed metrics are evaluated exclusively on human-audited clips (`timing_audited: true`). `TikTok%` measures words with start error in `[-100, +60] ms` and end error in `[-50, +150] ms` (tolerates slight early starts and longer holds; penalizes early pops and early vanishes). Clips marked `timing_audited: false` are evaluated for WER%/CER% only to prevent circular ground-truth bias.
+> \*Timing precision, TikTok%, and pause bleed metrics are evaluated exclusively on human-audited clips (`timing_audited: true`). `Micro ≤50ms*` and `Micro TikTok%*` are word-weighted across all matched words in timing-audited clips; `Macro` averages equally per clip. `TikTok%` measures words with start error in `[-100, +60] ms` and end error in `[-50, +150] ms` (tolerates slight early starts and longer holds; penalizes early pops and early vanishes). Clips marked `timing_audited: false` are evaluated for WER%/CER% only to prevent circular ground-truth bias.
 
 ## Profanity Censorship Leaderboard (Swear Word Catch Rate)
 
 | System | Caught / Total | Missed | False Alarm | Recall% (Catch Rate) | Precision% | F1% |
 | --- | --- | --- | --- | --- | --- | --- |
-| paprika_acoustic | 383/476 | 93 | 2 | 80.46% | 99.48% | 88.97% |
-| paprika_ct2_acoustic | 405/476 | 71 | 0 | 85.08% | 100.00% | 91.94% |
-| paprika_ct2_prompt_acoustic | 24/476 | 452 | 1 | 5.04% | 96.00% | 9.58% |
-| paprika_ct2_fp16_acoustic | 414/476 | 62 | 2 | 86.97% | 99.52% | 92.83% |
-| whisper_small_lt_acoustic | 274/476 | 202 | 7 | 57.56% | 97.51% | 72.39% |
-| azuolas_acoustic | 362/476 | 114 | 3 | 76.05% | 99.18% | 86.09% |
-| turbo_acoustic | 337/476 | 139 | 5 | 70.80% | 98.54% | 82.40% |
-| svogunas_acoustic | 359/476 | 117 | 3 | 75.42% | 99.17% | 85.68% |
-| lt_ausys_acoustic | 338/476 | 138 | 2 | 71.01% | 99.41% | 82.84% |
-| upelis_acoustic | 337/476 | 139 | 0 | 70.80% | 100.00% | 82.90% |
-| paprika_refined | 383/476 | 93 | 2 | 80.46% | 99.48% | 88.97% |
-| paprika_ct2_refined | 405/476 | 71 | 0 | 85.08% | 100.00% | 91.94% |
-| paprika_ct2_prompt_refined | 24/476 | 452 | 1 | 5.04% | 96.00% | 9.58% |
-| paprika_ct2_fp16_refined | 412/476 | 64 | 2 | 86.55% | 99.52% | 92.58% |
-| whisper_small_lt_refined | 274/476 | 202 | 7 | 57.56% | 97.51% | 72.39% |
-| azuolas_refined | 361/476 | 115 | 3 | 75.84% | 99.18% | 85.95% |
-| turbo_refined | 337/476 | 139 | 5 | 70.80% | 98.54% | 82.40% |
-| svogunas_refined | 357/476 | 119 | 3 | 75.00% | 99.17% | 85.41% |
-| lt_ausys_refined | 337/476 | 139 | 2 | 70.80% | 99.41% | 82.70% |
-| upelis_refined | 336/476 | 140 | 0 | 70.59% | 100.00% | 82.76% |
+| paprika_acoustic | 379/477 | 98 | 1 | 79.45% | 99.74% | 88.45% |
+| paprika_ct2_acoustic | 401/477 | 76 | 0 | 84.07% | 100.00% | 91.34% |
+| paprika_ct2_prompt_acoustic | 24/34 | 10 | 1 | 70.59% | 96.00% | 81.36% |
+| paprika_ct2_fp16_acoustic | 410/477 | 67 | 1 | 85.95% | 99.76% | 92.34% |
+| whisper_small_lt_acoustic | 266/477 | 211 | 6 | 55.77% | 97.79% | 71.03% |
+| azuolas_acoustic | 363/477 | 114 | 3 | 76.10% | 99.18% | 86.12% |
+| turbo_acoustic | 335/477 | 142 | 4 | 70.23% | 98.82% | 82.11% |
+| svogunas_acoustic | 353/477 | 124 | 2 | 74.00% | 99.44% | 84.86% |
+| lt_ausys_acoustic | 338/477 | 139 | 2 | 70.86% | 99.41% | 82.74% |
+| upelis_acoustic | 338/477 | 139 | 0 | 70.86% | 100.00% | 82.94% |
+| paprika_refined | 379/477 | 98 | 1 | 79.45% | 99.74% | 88.45% |
+| paprika_ct2_refined | 401/477 | 76 | 0 | 84.07% | 100.00% | 91.34% |
+| paprika_ct2_prompt_refined | 24/34 | 10 | 1 | 70.59% | 96.00% | 81.36% |
+| paprika_ct2_fp16_refined | 408/477 | 69 | 1 | 85.53% | 99.76% | 92.10% |
+| whisper_small_lt_refined | 266/477 | 211 | 6 | 55.77% | 97.79% | 71.03% |
+| azuolas_refined | 362/477 | 115 | 3 | 75.89% | 99.18% | 85.99% |
+| turbo_refined | 335/477 | 142 | 4 | 70.23% | 98.82% | 82.11% |
+| svogunas_refined | 351/477 | 126 | 2 | 73.58% | 99.43% | 84.58% |
+| lt_ausys_refined | 337/477 | 140 | 2 | 70.65% | 99.41% | 82.60% |
+| upelis_refined | 337/477 | 140 | 0 | 70.65% | 100.00% | 82.80% |
 
 > Evaluates how reliably each ASR model catches swear words across human-audited ground-truth profanities. Essential for automated censorship and bleeping pipelines.
 
