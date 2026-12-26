@@ -1532,6 +1532,280 @@
       "category": "profanity",
       "timing_audited": false,
       "notes": "VITA ZIBA STAND-UP : PIKTA TETA (2025); bucket A; 1923.3s-1955.6s; source: https://www.youtube.com/watch?v=Wj76geqgd-M; 32.2s, 4 profanity tokens"
+    },
+    {
+      "id": "np_ieva_tech",
+      "file": "original_videos/np_ieva_tech_t2OR_P0RuMo.mp4",
+      "youtube_id": "t2OR_P0RuMo",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[ASR audited, timing pending] NaujienuPortalas female host Ieva, rare tech/morphology (technologijomis, nestandartiniu, konkurencingi)"
+    },
+    {
+      "id": "np_psichologes",
+      "file": "original_videos/np_psichologes_BAvyZXmeeiE.mp4",
+      "youtube_id": "BAvyZXmeeiE",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[ASR audited, timing pending] NaujienuPortalas female psychologists, rare abstract nouns (neismylejima, susirupinimas, nevertingumas, nelaimingumas)"
+    },
+    {
+      "id": "np_skaiva",
+      "file": "original_videos/np_skaiva_CxI2xg90QXI.mp4",
+      "youtube_id": "CxI2xg90QXI",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] NaujienuPortalas female speaker Skaiva, rare verb forms (neskaiciuodavau, neciupinedavau, pasispaudziant)"
+    },
+    {
+      "id": "np_patycios_tech",
+      "file": "original_videos/np_patycios_tech_rd78Tt8EMso.mp4",
+      "youtube_id": "rd78Tt8EMso",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] NaujienuPortalas bullying/tech (programelemis, ismaniaisiais, diskutuotumem, sviesmeciais)"
+    },
+    {
+      "id": "pod_m5vk_01",
+      "file": "original_videos/pod_m5vk_01.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 55w)",
+      "youtube_id": "_m5VKfbmBdI"
+    },
+    {
+      "id": "pod_m5vk_02",
+      "file": "original_videos/pod_m5vk_02.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 63w)",
+      "youtube_id": "_m5VKfbmBdI"
+    },
+    {
+      "id": "pod_m5vk_03",
+      "file": "original_videos/pod_m5vk_03.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 52w)",
+      "youtube_id": "_m5VKfbmBdI"
+    },
+    {
+      "id": "pod_m5vk_04",
+      "file": "original_videos/pod_m5vk_04.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 63w)",
+      "youtube_id": "_m5VKfbmBdI"
+    },
+    {
+      "id": "tt_aimazing97_01",
+      "file": "original_videos/tt_aimazing97_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (18.3s, 34w)"
+    },
+    {
+      "id": "tt_automobsupirkimas_01",
+      "file": "original_videos/tt_automobsupirkimas_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (44.0s, 95w)"
+    },
+    {
+      "id": "tt_brahamas_01",
+      "file": "original_videos/tt_brahamas_01.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (27.0s, 58w)"
+    },
+    {
+      "id": "tt_brahamas_02",
+      "file": "original_videos/tt_brahamas_02.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (63.0s, 135w)"
+    },
+    {
+      "id": "tt_brahamas_03",
+      "file": "original_videos/tt_brahamas_03.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (37.9s, 89w)"
+    },
+    {
+      "id": "tt_brahamas_04",
+      "file": "original_videos/tt_brahamas_04.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (10.6s, 24w)"
+    },
+    {
+      "id": "tt_danas_stasiunas_01",
+      "file": "original_videos/tt_danas_stasiunas_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (12.6s, 23w)"
+    },
+    {
+      "id": "tt_forumcinemas_01",
+      "file": "original_videos/tt_forumcinemas_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (20.6s, 50w)"
+    },
+    {
+      "id": "tt_ginas_01",
+      "file": "original_videos/tt_ginas_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (15.1s, 26w)"
+    },
+    {
+      "id": "tt_ginas_02",
+      "file": "original_videos/tt_ginas_02.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (15.3s, 33w)"
+    },
+    {
+      "id": "tt_lietuvalt_01",
+      "file": "original_videos/tt_lietuvalt_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (5.2s, 9w)"
+    },
+    {
+      "id": "tt_lietuvoslegendos_01",
+      "file": "original_videos/tt_lietuvoslegendos_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (19.1s, 18w)"
+    },
+    {
+      "id": "tt_lietuvoslegendos_02",
+      "file": "original_videos/tt_lietuvoslegendos_02.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (25.7s, 57w)"
+    },
+    {
+      "id": "tt_mindaugaslaskovas_01",
+      "file": "original_videos/tt_mindaugaslaskovas_01.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (60.0s, 115w)"
+    },
+    {
+      "id": "tt_murzius_01",
+      "file": "original_videos/tt_murzius_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (13.0s, 23w)"
+    },
+    {
+      "id": "tt_namukurejas_01",
+      "file": "original_videos/tt_namukurejas_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (27.4s, 77w)"
+    },
+    {
+      "id": "tt_perliukai_01",
+      "file": "original_videos/tt_perliukai_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (36.8s, 59w)"
+    },
+    {
+      "id": "tt_radijasbegalvos_01",
+      "file": "original_videos/tt_radijasbegalvos_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (5.0s, 8w)"
+    },
+    {
+      "id": "tt_songokuno_01",
+      "file": "original_videos/tt_songokuno_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (13.7s, 25w)"
+    },
+    {
+      "id": "tt_spinta_spintele_01",
+      "file": "original_videos/tt_spinta_spintele_01.mp4",
+      "category": "profanity",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (17.8s, 52w)"
+    },
+    {
+      "id": "tt_the138_01",
+      "file": "original_videos/tt_the138_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (12.1s, 6w)"
+    },
+    {
+      "id": "tt_vilniauspaukstynas_01",
+      "file": "original_videos/tt_vilniauspaukstynas_01.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] tiktok clip (41.2s, 101w)"
+    },
+    {
+      "id": "yt_short_2bWRBFKDov4",
+      "file": "original_videos/yt_short_2bWRBFKDov4.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] yt_short clip (30.1s, 74w)",
+      "youtube_id": "2bWRBFKDov4"
+    },
+    {
+      "id": "yt_short_9L613rjWUCk",
+      "file": "original_videos/yt_short_9L613rjWUCk.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] yt_short clip (41.3s, 93w)",
+      "youtube_id": "9L613rjWUCk"
+    },
+    {
+      "id": "yt_short_FKfnsxY9wgk",
+      "file": "original_videos/yt_short_FKfnsxY9wgk.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] yt_short clip (30.8s, 54w)",
+      "youtube_id": "FKfnsxY9wgk"
+    },
+    {
+      "id": "yt_short_nGT_mTQYVM0",
+      "file": "original_videos/yt_short_nGT_mTQYVM0.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] yt_short clip (32.0s, 90w)",
+      "youtube_id": "nGT_mTQYVM0"
+    },
+    {
+      "id": "yt_short_O3r_wHzHG4c",
+      "file": "original_videos/yt_short_O3r_wHzHG4c.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] yt_short clip (18.4s, 25w)",
+      "youtube_id": "O3r_wHzHG4c"
+    },
+    {
+      "id": "yt_short_oI3jJs5qqg",
+      "file": "original_videos/yt_short_oI3jJs5qqg.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] yt_short clip (42.7s, 88w)",
+      "youtube_id": "oI3jJs5qqg"
+    },
+    {
+      "id": "yt_short_PdOTKbmY4xE",
+      "file": "original_videos/yt_short_PdOTKbmY4xE.mp4",
+      "category": "speech",
+      "timing_audited": false,
+      "notes": "[DRAFT - needs human review] yt_short clip (53.1s, 90w)",
+      "youtube_id": "PdOTKbmY4xE"
     }
   ]
 }

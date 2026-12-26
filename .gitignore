@@ -201,5 +201,10 @@ hf_export/
 models/
 .trim_backups/
 incoming_clips/
+incoming_podcasts/
 trim_plan.json
-
+test_video.mp4
+phase2_transcripts/
+phase2_transcripts.zip
+benchmark/reports/gemini_bench/
+

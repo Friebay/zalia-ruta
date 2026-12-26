@@ -145,6 +145,13 @@ from zalia_ruta.subtitles import generate_srt
     default=False,
     help="Disable Whisper initial prompt conditioning completely.",
 )
+@click.option(
+    "--transcript",
+    "transcript_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Path to an external UTF-8 plain-text transcript (e.g. from Google AI Studio). Skips Whisper ASR and aligns directly with MMS_FA + Acoustic Refiner v2.",
+)
 def main(
     input_path: Path,
     output_path: Optional[Path],
@@ -163,6 +170,7 @@ def main(
     highlight_clips: Optional[int] = None,
     initial_prompt: Optional[str] = None,
     no_prompt: bool = False,
+    transcript_path: Optional[Path] = None,
 ) -> None:
     """
     Zalia-Ruta: Automated Lithuanian Video & Audio Profanity Bleeper.
@@ -232,45 +240,68 @@ def main(
             click.echo(f"\n[2/{total_steps}] Extracting 16kHz ASR audio...")
         extract_audio_for_asr(input_path, asr_wav)
 
-        # Step 2: Pause-Aligned Audio Chunking
-        click.echo(f"\n[3/{total_steps}] Slicing audio into pause-aligned speech chunks...")
-        chunks, sr = chunk_audio_file(asr_wav)
-        click.echo(f"  Created {len(chunks)} speech chunk(s) (20s-29s pause boundaries).")
+        # Step 2 & 3: Either align external transcript directly OR chunk + transcribe with Whisper
+        if transcript_path is not None:
+            click.echo(f"\n[3/{total_steps}] Loading external transcript from {transcript_path}...")
+            raw_text = transcript_path.read_text(encoding="utf-8").strip()
+            transcript_words = raw_text.split()
+            if not transcript_words:
+                click.secho("Error: Provided transcript file is empty.", fg="red", err=True)
+                sys.exit(1)
+            click.echo(f"  Loaded {len(transcript_words)} words (skipping Whisper ASR).")
 
-        # Step 3: Transcription & MMS Forced Alignment
-        align_desc = "with MMS forced alignment" if mms_align else "(raw Whisper timestamps)"
-        backend_desc = f" [{backend}]" if backend != "auto" else ""
-        click.echo(f"\n[4/{total_steps}] Transcribing Lithuanian speech {align_desc} on {device or 'auto'}{backend_desc}...")
+            click.echo(f"\n[4/{total_steps}] Aligning external transcript with MMS_FA + Acoustic Refiner v2 on {device or 'auto'}...")
+            import soundfile as sf
+            from zalia_ruta.acoustic_refiner import refine_word_boundaries
+            from zalia_ruta.asr import MMSWordAligner
 
-        if model_id is None:
-            if backend == "faster-whisper":
-                local_ct2 = Path("models/paprika-whisper-lt-v3-ct2-int8_float16")
-                resolved_model = str(local_ct2) if local_ct2.exists() else "RobertasTa/paprika-whisper-lt-v3-ct2-int8"
-            else:
-                resolved_model = "kristijonas/paprika-whisper-lt-v3"
+            audio_16k, sr = sf.read(str(asr_wav), dtype="float32")
+            if audio_16k.ndim > 1:
+                audio_16k = audio_16k.mean(axis=1)
+            aligner = MMSWordAligner(device=device)
+            aligned_words = aligner.align(audio_16k, transcript_words, sr=sr, time_offset=0.0)
+            words = refine_word_boundaries(audio_16k, aligned_words, sr=sr)
+            click.echo(f"  Aligned {len(words)} words total.")
         else:
-            resolved_model = model_id
+            # Step 2: Pause-Aligned Audio Chunking
+            click.echo(f"\n[3/{total_steps}] Slicing audio into pause-aligned speech chunks...")
+            chunks, sr = chunk_audio_file(asr_wav)
+            click.echo(f"  Created {len(chunks)} speech chunk(s) (20s-29s pause boundaries).")
 
-        if device != "cpu" and backend == "transformers":
-            try:
-                import torch
-                if torch.cuda.is_available() and torch.cuda.get_device_properties(0).total_memory <= 4.5 * (1024 ** 3):
-                    click.secho("  Tip: Detected <=4GB VRAM GPU. If transcription feels slow, use '--backend faster-whisper' for 5x speed.", fg="cyan")
-            except Exception:
-                pass
+            # Step 3: Transcription & MMS Forced Alignment
+            align_desc = "with MMS forced alignment" if mms_align else "(raw Whisper timestamps)"
+            backend_desc = f" [{backend}]" if backend != "auto" else ""
+            click.echo(f"\n[4/{total_steps}] Transcribing Lithuanian speech {align_desc} on {device or 'auto'}{backend_desc}...")
 
-        from zalia_ruta.asr import DEFAULT_INITIAL_PROMPT
-        asr_prompt = "" if no_prompt else (initial_prompt if initial_prompt is not None else DEFAULT_INITIAL_PROMPT)
+            if model_id is None:
+                if backend == "faster-whisper":
+                    local_ct2 = Path("models/paprika-whisper-lt-v3-ct2-int8_float16")
+                    resolved_model = str(local_ct2) if local_ct2.exists() else "RobertasTa/paprika-whisper-lt-v3-ct2-int8"
+                else:
+                    resolved_model = "kristijonas/paprika-whisper-lt-v3"
+            else:
+                resolved_model = model_id
 
-        asr = LithuanianASR(
-            model_id=resolved_model,
-            device=device,
-            use_mms_align=mms_align,
-            backend=backend,
-            initial_prompt=asr_prompt,
-        )
-        words = asr.transcribe_chunks(chunks, sr=sr)
-        click.echo(f"  Transcribed {len(words)} words total.")
+            if device != "cpu" and backend == "transformers":
+                try:
+                    import torch
+                    if torch.cuda.is_available() and torch.cuda.get_device_properties(0).total_memory <= 4.5 * (1024 ** 3):
+                        click.secho("  Tip: Detected <=4GB VRAM GPU. If transcription feels slow, use '--backend faster-whisper' for 5x speed.", fg="cyan")
+                except Exception:
+                    pass
+
+            from zalia_ruta.asr import DEFAULT_INITIAL_PROMPT
+            asr_prompt = "" if no_prompt else (initial_prompt if initial_prompt is not None else DEFAULT_INITIAL_PROMPT)
+
+            asr = LithuanianASR(
+                model_id=resolved_model,
+                device=device,
+                use_mms_align=mms_align,
+                backend=backend,
+                initial_prompt=asr_prompt,
+            )
+            words = asr.transcribe_chunks(chunks, sr=sr)
+            click.echo(f"  Transcribed {len(words)} words total.")
 
         detector = ProfanityDetector(
             custom_words_file=custom_words,

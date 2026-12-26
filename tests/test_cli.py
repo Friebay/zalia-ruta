@@ -76,3 +76,55 @@ def test_cli_transcribe_only(tmp_path, monkeypatch):
     mock_lossless.assert_not_called()
     mock_remux.assert_not_called()
 
+
+def test_cli_external_transcript_alignment(tmp_path, monkeypatch):
+    from unittest.mock import MagicMock
+    import numpy as np
+    import soundfile as sf
+    from zalia_ruta.asr import WordTimestamp
+
+    input_video = tmp_path / "clip.mp4"
+    input_video.write_bytes(b"dummy")
+    transcript_file = tmp_path / "clip.txt"
+    transcript_file.write_text("Ši Vyriausybė projektuoja.", encoding="utf-8")
+    out_srt = tmp_path / "clip.srt"
+
+    monkeypatch.setattr(
+        "zalia_ruta.cli.probe_media",
+        lambda p: {"streams": [{"codec_type": "audio"}, {"codec_type": "video"}]},
+    )
+
+    def _fake_extract(inp, out):
+        sf.write(str(out), np.zeros(16000, dtype=np.float32), 16000)
+
+    monkeypatch.setattr("zalia_ruta.cli.extract_audio_for_asr", _fake_extract)
+
+    mock_asr = MagicMock()
+    monkeypatch.setattr("zalia_ruta.cli.LithuanianASR", mock_asr)
+
+    class _FakeAligner:
+        def __init__(self, device=None):
+            pass
+
+        def align(self, audio, words, sr=16000, time_offset=0.0):
+            return [
+                WordTimestamp(word=w, start=round(0.1 + i * 0.25, 3), end=round(0.3 + i * 0.25, 3))
+                for i, w in enumerate(words)
+            ]
+
+    monkeypatch.setattr("zalia_ruta.asr.MMSWordAligner", _FakeAligner)
+    monkeypatch.setattr("zalia_ruta.acoustic_refiner.refine_word_boundaries", lambda audio, words, sr=16000: words)
+
+    runner = CliRunner()
+    result = runner.invoke(
+        main,
+        ["-i", str(input_video), "--transcript", str(transcript_file), "-o", str(out_srt), "--transcribe-only"],
+    )
+    assert result.exit_code == 0, result.output
+    mock_asr.assert_not_called()
+    content = out_srt.read_text(encoding="utf-8")
+    assert "Ši" in content
+    assert "Vyriausybė" in content
+    assert "projektuoja." in content
+
+
