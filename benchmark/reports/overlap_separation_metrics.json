@@ -1,0 +1,1063 @@
+{
+  "mix": {
+    "separator": "clearvoice:MossFormer2_SS_16K",
+    "n_pairs": 28,
+    "n_cross": 10,
+    "n_same": 18,
+    "cpwer": {
+      "all": {
+        "baseline": {
+          "micro_pct": 73.19,
+          "macro_pct": 74.54,
+          "errors": 1242,
+          "length": 1697
+        },
+        "sep_raw": {
+          "micro_pct": 74.01,
+          "macro_pct": 81.5,
+          "errors": 1256,
+          "length": 1697
+        },
+        "sep_dedup": {
+          "micro_pct": 72.78,
+          "macro_pct": 80.1,
+          "errors": 1235,
+          "length": 1697
+        }
+      },
+      "cross_gender": {
+        "baseline": {
+          "micro_pct": 61.57,
+          "macro_pct": 65.44,
+          "errors": 330,
+          "length": 536
+        },
+        "sep_raw": {
+          "micro_pct": 79.48,
+          "macro_pct": 86.41,
+          "errors": 426,
+          "length": 536
+        },
+        "sep_dedup": {
+          "micro_pct": 77.61,
+          "macro_pct": 84.42,
+          "errors": 416,
+          "length": 536
+        }
+      },
+      "same_gender": {
+        "baseline": {
+          "micro_pct": 78.55,
+          "macro_pct": 79.6,
+          "errors": 912,
+          "length": 1161
+        },
+        "sep_raw": {
+          "micro_pct": 71.49,
+          "macro_pct": 78.77,
+          "errors": 830,
+          "length": 1161
+        },
+        "sep_dedup": {
+          "micro_pct": 70.54,
+          "macro_pct": 77.7,
+          "errors": 819,
+          "length": 1161
+        }
+      },
+      "hard_sir_le2db": {
+        "baseline": {
+          "micro_pct": 82.38,
+          "macro_pct": 86.68,
+          "errors": 416,
+          "length": 505
+        },
+        "sep_raw": {
+          "micro_pct": 71.29,
+          "macro_pct": 85.09,
+          "errors": 360,
+          "length": 505
+        },
+        "sep_dedup": {
+          "micro_pct": 70.89,
+          "macro_pct": 84.37,
+          "errors": 358,
+          "length": 505
+        }
+      },
+      "easy_sir_gt2db": {
+        "baseline": {
+          "micro_pct": 69.3,
+          "macro_pct": 69.68,
+          "errors": 826,
+          "length": 1192
+        },
+        "sep_raw": {
+          "micro_pct": 75.17,
+          "macro_pct": 80.06,
+          "errors": 896,
+          "length": 1192
+        },
+        "sep_dedup": {
+          "micro_pct": 73.57,
+          "macro_pct": 78.39,
+          "errors": 877,
+          "length": 1192
+        }
+      }
+    },
+    "profanity_overlap": {
+      "baseline": {
+        "total_gt": 59,
+        "tp": 27,
+        "fn": 32,
+        "fp": 0,
+        "recall_pct": 45.76,
+        "precision_pct": 100.0,
+        "f1_pct": 62.79
+      },
+      "sep_raw": {
+        "total_gt": 59,
+        "tp": 37,
+        "fn": 22,
+        "fp": 0,
+        "recall_pct": 62.71,
+        "precision_pct": 100.0,
+        "f1_pct": 77.08
+      },
+      "sep_dedup": {
+        "total_gt": 59,
+        "tp": 37,
+        "fn": 22,
+        "fp": 0,
+        "recall_pct": 62.71,
+        "precision_pct": 100.0,
+        "f1_pct": 77.08
+      }
+    },
+    "profanity_all_mix": {
+      "baseline": {
+        "total_gt": 127,
+        "tp": 78,
+        "fn": 49,
+        "fp": 1,
+        "recall_pct": 61.42,
+        "precision_pct": 98.73,
+        "f1_pct": 75.73
+      },
+      "sep_raw": {
+        "total_gt": 127,
+        "tp": 90,
+        "fn": 37,
+        "fp": 1,
+        "recall_pct": 70.87,
+        "precision_pct": 98.9,
+        "f1_pct": 82.57
+      },
+      "sep_dedup": {
+        "total_gt": 127,
+        "tp": 90,
+        "fn": 37,
+        "fp": 1,
+        "recall_pct": 70.87,
+        "precision_pct": 98.9,
+        "f1_pct": 82.57
+      }
+    },
+    "si_sdri_db": {
+      "full_mean": -4.35,
+      "full_cross_mean": -5.76,
+      "full_same_mean": -3.57,
+      "overlap_mean": 5.24,
+      "overlap_cross_mean": 10.42,
+      "overlap_same_mean": 2.36
+    },
+    "leakage": {
+      "total_leaked_words": 42,
+      "total_raw_words": 2077,
+      "leakage_pct": 2.02,
+      "gated_pairs": 0
+    },
+    "compute": {
+      "baseline_mean_rtf": 0.1226,
+      "baseline_peak_vram_mb": 0.0,
+      "sep_mean_rtf": 0.6861,
+      "sep_peak_vram_mb": 470.3,
+      "sep_cpu_fallbacks": 0,
+      "dual_asr_mean_rtf": 0.3465,
+      "dual_asr_peak_vram_mb": 0.0,
+      "sys2_total_mean_rtf": 1.0326
+    },
+    "per_pair": [
+      {
+        "pair_id": "mix_001",
+        "s1": "karalius_prof_04",
+        "s2": "vitaziba_03",
+        "gender": "cross",
+        "sir_db": -2.18,
+        "overlap_ratio": 0.37,
+        "duration_s": 24.709,
+        "cpwer": {
+          "baseline": 75.0,
+          "sep_raw": 73.21,
+          "sep_dedup": 73.21
+        },
+        "si_sdri_full_db": -8.9,
+        "si_sdri_ov_db": 18.79,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_002",
+        "s1": "karalius_broken_08",
+        "s2": "etasofija_05",
+        "gender": "cross",
+        "sir_db": 3.85,
+        "overlap_ratio": 0.687,
+        "duration_s": 25.999,
+        "cpwer": {
+          "baseline": 37.5,
+          "sep_raw": 67.19,
+          "sep_dedup": 62.5
+        },
+        "si_sdri_full_db": -3.82,
+        "si_sdri_ov_db": 4.93,
+        "raw_leakage_pct": 7.5,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_003",
+        "s1": "etasofija_06",
+        "s2": "karalius_broken_07",
+        "gender": "cross",
+        "sir_db": 2.6,
+        "overlap_ratio": 0.565,
+        "duration_s": 27.285,
+        "cpwer": {
+          "baseline": 50.0,
+          "sep_raw": 57.69,
+          "sep_dedup": 56.41
+        },
+        "si_sdri_full_db": -11.58,
+        "si_sdri_ov_db": 15.54,
+        "raw_leakage_pct": 1.19,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_004",
+        "s1": "etasofija_04",
+        "s2": "karalius_prof_02",
+        "gender": "cross",
+        "sir_db": 3.7,
+        "overlap_ratio": 0.72,
+        "duration_s": 23.04,
+        "cpwer": {
+          "baseline": 104.76,
+          "sep_raw": 109.52,
+          "sep_dedup": 109.52
+        },
+        "si_sdri_full_db": -7.33,
+        "si_sdri_ov_db": 13.4,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_005",
+        "s1": "etasofija_10",
+        "s2": "belenkaskrc_01",
+        "gender": "cross",
+        "sir_db": -2.38,
+        "overlap_ratio": 0.637,
+        "duration_s": 18.319,
+        "cpwer": {
+          "baseline": 56.76,
+          "sep_raw": 64.86,
+          "sep_dedup": 59.46
+        },
+        "si_sdri_full_db": -5.66,
+        "si_sdri_ov_db": 1.53,
+        "raw_leakage_pct": 4.26,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_006",
+        "s1": "etasofija_01",
+        "s2": "karalius_prof_70",
+        "gender": "cross",
+        "sir_db": -3.45,
+        "overlap_ratio": 0.528,
+        "duration_s": 26.883,
+        "cpwer": {
+          "baseline": 49.15,
+          "sep_raw": 57.63,
+          "sep_dedup": 54.24
+        },
+        "si_sdri_full_db": -4.66,
+        "si_sdri_ov_db": 13.5,
+        "raw_leakage_pct": 4.82,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_007",
+        "s1": "karalius_prof_03",
+        "s2": "vitaziba_02",
+        "gender": "cross",
+        "sir_db": 1.05,
+        "overlap_ratio": 0.385,
+        "duration_s": 24.645,
+        "cpwer": {
+          "baseline": 46.67,
+          "sep_raw": 44.0,
+          "sep_dedup": 44.0
+        },
+        "si_sdri_full_db": -4.05,
+        "si_sdri_ov_db": 18.04,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_008",
+        "s1": "etasofija_08",
+        "s2": "crypto_lietuva_01",
+        "gender": "cross",
+        "sir_db": 2.57,
+        "overlap_ratio": 0.562,
+        "duration_s": 21.158,
+        "cpwer": {
+          "baseline": 97.62,
+          "sep_raw": 111.9,
+          "sep_dedup": 107.14
+        },
+        "si_sdri_full_db": 3.16,
+        "si_sdri_ov_db": -2.02,
+        "raw_leakage_pct": 3.64,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_009",
+        "s1": "etasofija_08",
+        "s2": "karalius_prof_08",
+        "gender": "cross",
+        "sir_db": 1.18,
+        "overlap_ratio": 0.557,
+        "duration_s": 19.067,
+        "cpwer": {
+          "baseline": 94.74,
+          "sep_raw": 173.68,
+          "sep_dedup": 171.05
+        },
+        "si_sdri_full_db": -7.96,
+        "si_sdri_ov_db": 21.69,
+        "raw_leakage_pct": 1.22,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_010",
+        "s1": "mandari_nass_01",
+        "s2": "etasofija_10",
+        "gender": "cross",
+        "sir_db": 3.28,
+        "overlap_ratio": 0.396,
+        "duration_s": 22.56,
+        "cpwer": {
+          "baseline": 42.22,
+          "sep_raw": 104.44,
+          "sep_dedup": 106.67
+        },
+        "si_sdri_full_db": -6.84,
+        "si_sdri_ov_db": -1.19,
+        "raw_leakage_pct": 4.76,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_011",
+        "s1": "driveris_03",
+        "s2": "yt_zl7f",
+        "gender": "same",
+        "sir_db": -4.53,
+        "overlap_ratio": 0.528,
+        "duration_s": 22.905,
+        "cpwer": {
+          "baseline": 82.86,
+          "sep_raw": 85.71,
+          "sep_dedup": 85.71
+        },
+        "si_sdri_full_db": -14.18,
+        "si_sdri_ov_db": -14.96,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_012",
+        "s1": "yt_shorts_xzgd",
+        "s2": "driveris_05",
+        "gender": "same",
+        "sir_db": -2.3,
+        "overlap_ratio": 0.43,
+        "duration_s": 19.356,
+        "cpwer": {
+          "baseline": 67.57,
+          "sep_raw": 110.81,
+          "sep_dedup": 108.11
+        },
+        "si_sdri_full_db": -10.76,
+        "si_sdri_ov_db": -0.27,
+        "raw_leakage_pct": 3.57,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_013",
+        "s1": "orlauskas_prof_03",
+        "s2": "osrs_twitch_03",
+        "gender": "same",
+        "sir_db": -1.16,
+        "overlap_ratio": 0.348,
+        "duration_s": 27.24,
+        "cpwer": {
+          "baseline": 80.85,
+          "sep_raw": 97.87,
+          "sep_dedup": 97.87
+        },
+        "si_sdri_full_db": -8.82,
+        "si_sdri_ov_db": 14.41,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_014",
+        "s1": "osrs_twitch_10",
+        "s2": "juokofabrikas_01",
+        "gender": "same",
+        "sir_db": 4.34,
+        "overlap_ratio": 0.743,
+        "duration_s": 19.586,
+        "cpwer": {
+          "baseline": 80.0,
+          "sep_raw": 61.43,
+          "sep_dedup": 62.86
+        },
+        "si_sdri_full_db": 3.65,
+        "si_sdri_ov_db": 5.91,
+        "raw_leakage_pct": 1.33,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_015",
+        "s1": "driveris_02",
+        "s2": "lukasdaah_02",
+        "gender": "same",
+        "sir_db": 2.94,
+        "overlap_ratio": 0.301,
+        "duration_s": 22.987,
+        "cpwer": {
+          "baseline": 78.72,
+          "sep_raw": 180.85,
+          "sep_dedup": 180.85
+        },
+        "si_sdri_full_db": -11.66,
+        "si_sdri_ov_db": -15.23,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_016",
+        "s1": "driveris_01",
+        "s2": "karalius_broken_05",
+        "gender": "same",
+        "sir_db": -0.91,
+        "overlap_ratio": 0.737,
+        "duration_s": 20.73,
+        "cpwer": {
+          "baseline": 83.72,
+          "sep_raw": 109.3,
+          "sep_dedup": 109.3
+        },
+        "si_sdri_full_db": -8.0,
+        "si_sdri_ov_db": -0.37,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_017",
+        "s1": "driveris_06",
+        "s2": "karalius_prof_56",
+        "gender": "same",
+        "sir_db": 4.66,
+        "overlap_ratio": 0.75,
+        "duration_s": 21.893,
+        "cpwer": {
+          "baseline": 69.86,
+          "sep_raw": 58.9,
+          "sep_dedup": 57.53
+        },
+        "si_sdri_full_db": -7.47,
+        "si_sdri_ov_db": -4.01,
+        "raw_leakage_pct": 1.37,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_018",
+        "s1": "driveris_04",
+        "s2": "karalius_prof_100",
+        "gender": "same",
+        "sir_db": 4.77,
+        "overlap_ratio": 0.478,
+        "duration_s": 27.384,
+        "cpwer": {
+          "baseline": 59.32,
+          "sep_raw": 67.8,
+          "sep_dedup": 67.8
+        },
+        "si_sdri_full_db": -7.22,
+        "si_sdri_ov_db": -1.81,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_019",
+        "s1": "karalius_prof_106",
+        "s2": "lukasdaah_03",
+        "gender": "same",
+        "sir_db": 3.0,
+        "overlap_ratio": 0.567,
+        "duration_s": 26.96,
+        "cpwer": {
+          "baseline": 95.0,
+          "sep_raw": 77.5,
+          "sep_dedup": 72.5
+        },
+        "si_sdri_full_db": 1.73,
+        "si_sdri_ov_db": 9.03,
+        "raw_leakage_pct": 4.12,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_020",
+        "s1": "karalius_prof_112",
+        "s2": "yt_mkkax",
+        "gender": "same",
+        "sir_db": 4.11,
+        "overlap_ratio": 0.665,
+        "duration_s": 27.601,
+        "cpwer": {
+          "baseline": 33.33,
+          "sep_raw": 20.29,
+          "sep_dedup": 18.84
+        },
+        "si_sdri_full_db": 5.22,
+        "si_sdri_ov_db": 5.78,
+        "raw_leakage_pct": 1.43,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_021",
+        "s1": "karalius_prof_123",
+        "s2": "sinica",
+        "gender": "same",
+        "sir_db": -3.94,
+        "overlap_ratio": 0.714,
+        "duration_s": 25.007,
+        "cpwer": {
+          "baseline": 61.54,
+          "sep_raw": 34.07,
+          "sep_dedup": 35.16
+        },
+        "si_sdri_full_db": 3.93,
+        "si_sdri_ov_db": 12.86,
+        "raw_leakage_pct": 1.09,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_022",
+        "s1": "karalius_prof_15",
+        "s2": "klajumas_01",
+        "gender": "same",
+        "sir_db": 3.48,
+        "overlap_ratio": 0.581,
+        "duration_s": 27.854,
+        "cpwer": {
+          "baseline": 97.85,
+          "sep_raw": 95.7,
+          "sep_dedup": 93.55
+        },
+        "si_sdri_full_db": -2.41,
+        "si_sdri_ov_db": 4.98,
+        "raw_leakage_pct": 2.61,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_023",
+        "s1": "karalius_prof_48",
+        "s2": "kaimo_reikalai",
+        "gender": "same",
+        "sir_db": 1.0,
+        "overlap_ratio": 0.701,
+        "duration_s": 27.677,
+        "cpwer": {
+          "baseline": 74.51,
+          "sep_raw": 31.37,
+          "sep_dedup": 33.33
+        },
+        "si_sdri_full_db": 5.67,
+        "si_sdri_ov_db": 18.79,
+        "raw_leakage_pct": 1.89,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_024",
+        "s1": "karalius_prof_75",
+        "s2": "dominykas_01",
+        "gender": "same",
+        "sir_db": -4.13,
+        "overlap_ratio": 0.738,
+        "duration_s": 24.277,
+        "cpwer": {
+          "baseline": 70.31,
+          "sep_raw": 65.62,
+          "sep_dedup": 65.62
+        },
+        "si_sdri_full_db": -5.12,
+        "si_sdri_ov_db": -4.66,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_025",
+        "s1": "tubelis_komentaras",
+        "s2": "yt_shorts_9mkc",
+        "gender": "same",
+        "sir_db": -2.15,
+        "overlap_ratio": 0.74,
+        "duration_s": 25.052,
+        "cpwer": {
+          "baseline": 84.31,
+          "sep_raw": 96.08,
+          "sep_dedup": 90.2
+        },
+        "si_sdri_full_db": -3.9,
+        "si_sdri_ov_db": 0.04,
+        "raw_leakage_pct": 6.49,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_026",
+        "s1": "stubbas",
+        "s2": "tubelis_taiklumas",
+        "gender": "same",
+        "sir_db": 0.5,
+        "overlap_ratio": 0.622,
+        "duration_s": 23.58,
+        "cpwer": {
+          "baseline": 129.55,
+          "sep_raw": 106.82,
+          "sep_dedup": 106.82
+        },
+        "si_sdri_full_db": -2.06,
+        "si_sdri_ov_db": 0.71,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_027",
+        "s1": "paramedikas",
+        "s2": "jav_kariai",
+        "gender": "same",
+        "sir_db": -1.85,
+        "overlap_ratio": 0.357,
+        "duration_s": 22.675,
+        "cpwer": {
+          "baseline": 105.08,
+          "sep_raw": 66.1,
+          "sep_dedup": 61.02
+        },
+        "si_sdri_full_db": 0.53,
+        "si_sdri_ov_db": 15.22,
+        "raw_leakage_pct": 4.69,
+        "gated_stem": null
+      },
+      {
+        "pair_id": "mix_028",
+        "s1": "matulis_gtav_04",
+        "s2": "karalius_prof_121",
+        "gender": "same",
+        "sir_db": 0.01,
+        "overlap_ratio": 0.739,
+        "duration_s": 24.389,
+        "cpwer": {
+          "baseline": 78.35,
+          "sep_raw": 51.55,
+          "sep_dedup": 51.55
+        },
+        "si_sdri_full_db": -3.31,
+        "si_sdri_ov_db": -3.9,
+        "raw_leakage_pct": 0.0,
+        "gated_stem": null
+      }
+    ]
+  },
+  "solo": {
+    "n_clips": 18,
+    "wer": {
+      "baseline": {
+        "micro_pct": 13.88,
+        "macro_pct": 15.7,
+        "errors": 74,
+        "length": 533
+      },
+      "sep_raw": {
+        "micro_pct": 68.67,
+        "macro_pct": 88.77,
+        "errors": 366,
+        "length": 533
+      },
+      "sep_dedup": {
+        "micro_pct": 69.04,
+        "macro_pct": 88.86,
+        "errors": 368,
+        "length": 533
+      }
+    },
+    "wer_delta_raw_pp": 54.79,
+    "wer_delta_dedup_pp": 55.16,
+    "profanity": {
+      "baseline": {
+        "total_gt": 33,
+        "tp": 28,
+        "fn": 5,
+        "fp": 0,
+        "recall_pct": 84.85,
+        "precision_pct": 100.0,
+        "f1_pct": 91.8
+      },
+      "sep_raw": {
+        "total_gt": 33,
+        "tp": 25,
+        "fn": 8,
+        "fp": 0,
+        "recall_pct": 75.76,
+        "precision_pct": 100.0,
+        "f1_pct": 86.21
+      },
+      "sep_dedup": {
+        "total_gt": 33,
+        "tp": 25,
+        "fn": 8,
+        "fp": 0,
+        "recall_pct": 75.76,
+        "precision_pct": 100.0,
+        "f1_pct": 86.21
+      }
+    },
+    "gated_clips": 0,
+    "leakage_pct": 1.0,
+    "sep_mean_rtf": 0.7761,
+    "per_clip": [
+      {
+        "clip_id": "paramedikas",
+        "wer": {
+          "baseline": 2.94,
+          "sep_raw": 14.71,
+          "sep_dedup": 23.53
+        },
+        "dbfs": [
+          -30.54,
+          -30.54
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 8.11,
+        "base_text": "įtarimai yra pareikšti šiame ikiteisme tyrime nužudymo būtent manto sadauskio ikiteisme tyrime o ar ar ar tos veikos egidijui gaigalui kurios pareikštos ar tai susiję tai paaiškės tyrimai eigoje šiai dienai negaliu to pasakyt",
+        "est1_raw_text": "įtarimai yra pareikšti šiame ikiteisme tyrime nužudymo būtent manto sadauskio ikiteisme tyrime o ar ar ar tos sveikos egidijui gaigalui kurios pareikštos ar tai susiję tai paaiškės tyrimo eigoje šiai dienai negaliu to pasakyti",
+        "est2_raw_text": "įtarimai yra pareikšti"
+      },
+      {
+        "clip_id": "jav_kariai",
+        "wer": {
+          "baseline": 8.0,
+          "sep_raw": 8.0,
+          "sep_dedup": 8.0
+        },
+        "dbfs": [
+          -30.32,
+          -30.32
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "pentagonai netikėtai sustabdžius keturių tūkstančių karių siuntimą į lenkiją kyla klausimas dėl amerikiečių karių rotacijos čia lietuvoje svarbiajoje valandoje apie tai pokalbis su gynybos apžvalgininku",
+        "est1_raw_text": "pentagonai netikėtai sustabdžius keturių tūkstančių karių siuntimą į lenkiją kyla klausimas dėl amerikiečių karių rotacijos čia lietuvoje svarbioje valandoje apie tai pokalbis su gynybos apžvalgininku",
+        "est2_raw_text": "žinai"
+      },
+      {
+        "clip_id": "kaimo_reikalai",
+        "wer": {
+          "baseline": 2.56,
+          "sep_raw": 48.72,
+          "sep_dedup": 48.72
+        },
+        "dbfs": [
+          -31.39,
+          -31.39
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "kaimo reikalų komitetas svarstė programą ir atkreipė dėmesį į kvailystės ten parašytas kad pavyzdžiui įsipareigojimas yra šimtui metų vyriausybė įsipareigoja tai balsavo komitete trys už du susilaikė ir vienas prieš kitaip sakant pirmininko balsu programai buvo deja bet pritarta",
+        "est1_raw_text": "kaimo reikalų komitetas svarstė programą ir atkreipė dėmesį į kvailystės ten parašytas kad pavyzdžiui įsipareigojimas yra šimtui metų vyriausybė įsipareigoja tai balsavo komitete trys už du susilaikė ir vienas prieš kitaip sakant pirmininko balsu programai buvo deja bet pritarta",
+        "est2_raw_text": "koks čia tarpas jau nėra privaizdavosi darbuotojus jau gal ištuoniasdešimt buvo vaizdavosi komunikacijos darbant mūsų komunikacijos dabar ramiai"
+      },
+      {
+        "clip_id": "stubbas",
+        "wer": {
+          "baseline": 0.0,
+          "sep_raw": 4.35,
+          "sep_dedup": 4.35
+        },
+        "dbfs": [
+          -31.04,
+          -31.04
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "lietuvoje vieši suomijos prezidentas aleksanderis stubas apie rusiją ir jos keliamą grėsmę apie ukrainietiškus dronus ir apie euroviziją pokalbį su prezidentu dienos temoje",
+        "est1_raw_text": "lietuvoje vieši suomijos prezidentas aleksanderis stubas apie rusiją ir jos keliamą grėsmę apie ukrainietiškus dronus ir apie euroviziją pokalbis su prezidentu dienos temoje",
+        "est2_raw_text": ""
+      },
+      {
+        "clip_id": "sinica",
+        "wer": {
+          "baseline": 0.0,
+          "sep_raw": 11.76,
+          "sep_dedup": 11.76
+        },
+        "dbfs": [
+          -29.59,
+          -29.59
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "jūsų nuomone jum jūs norėtumėt kad tie žmonės būtų nubausti jūs kaip fizinis asmuo pilietis lietuvos respublikos norėtumėt prieinam prie esmės aš nenorėčiau kad jie būtų nubausti nes aš manau kad gerai kad įvyko visa šita situacija ir kad sprogo tas pūlinys jeigu taip galima pavadinti bet aš nepritariu tom formom",
+        "est1_raw_text": "jūsų nuomone jum jūs norėtumėt kad tie žmonės būtų nubausti jūs kaip fizinis asmuo pil pilietis lietuvos respublikos norėtumėt ar ne prie esmės aš nenorėčiau kad jie būtų nubausti nes aš manau kad gerai kad įvyko visa šita situacija ir kad sprogo tas pūlinys jeigu taip galima pavadinti bet aš nepritariu tom formom",
+        "est2_raw_text": "forma va prieinam"
+      },
+      {
+        "clip_id": "tubelis_taiklumas",
+        "wer": {
+          "baseline": 28.57,
+          "sep_raw": 85.71,
+          "sep_dedup": 85.71
+        },
+        "dbfs": [
+          -30.12,
+          -30.12
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "nu pravažiavai oi tu pareina tai man reik nu kažką daryt negaliu taip paprastai pralaimėt gerai gerai šitai tik tokai dėsim žinok aš ne",
+        "est1_raw_text": "nu pravažiavai oi tu pareina tai man reik nu kažką daryt negaliu taip paprastai pralaimėt gerai gerai šitai tik tokai dė",
+        "est2_raw_text": "susiokiai susiokiai aaaahaaahau ir daliai tokių širdį atlikti važiuos nėrėtų esmė žinokit"
+      },
+      {
+        "clip_id": "vitaziba_02",
+        "wer": {
+          "baseline": 8.47,
+          "sep_raw": 76.27,
+          "sep_dedup": 76.27
+        },
+        "dbfs": [
+          -30.47,
+          -30.47
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "išnašė smegenis ir labai noriu noriu būt ta gera teta žinot kad žinočiau kuo daugiau nes tipo aš nenoriu kad tas vaikus prie manęs mirtų tipo reikia kuo daugiau informacijų žinot galvoju reikia paskaityt mokslinės informacijos apie vaikus tai prisijungiu prie feisbuko grupės mano vaikas paauglys man atrodo ten vienintelė mokslinė informa kas esat šitoj grupėj mano vaikas paauglys paplokit",
+        "est1_raw_text": "išnašė smegenis ir labai noriu noriu būt ta gera teta žinot kad žinočiau kuo daugiau nes tipo aš nenoriu kad tas laiks prie manęs mirtų tipo reikia kuo daugiau informacijų žinot galvoju reikia paskaityt mokslinės informacijos apie vaikus tai prisijungiu prie feisbuko grupės mano vaikas paauglys a man atro ten vienintelė mokslinė informa esat šitoj grupėj mano vaikas paauglys paplokit",
+        "est2_raw_text": "siūlyg kilp skydžio skaidmatąją ordinatį tas šumiai laikas arba visasdešimų seniūrotis čia gi turimti porinį štai tai tuomet čia to žinot šojęs išvyko jų buvo ir manau buvo vaikščiau arba į visą charakterį kas eilėtų šešetai šito grungimo"
+      },
+      {
+        "clip_id": "karalius_prof_09",
+        "wer": {
+          "baseline": 0.0,
+          "sep_raw": 10.0,
+          "sep_dedup": 15.0
+        },
+        "dbfs": [
+          -28.85,
+          -28.85
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 4.55,
+        "base_text": "žodžiu faking hel ten aš nežinau tiek daug yra va tokių blokų kad kur nu juos ir ekspres po truputį",
+        "est1_raw_text": "žodžiu faking hel ten aš nežinau tiek daug yra va tokių blokų kad kur nu juos ir ekspres po truputį",
+        "est2_raw_text": "puošk truputį"
+      },
+      {
+        "clip_id": "dominykas_01",
+        "wer": {
+          "baseline": 10.53,
+          "sep_raw": 31.58,
+          "sep_dedup": 31.58
+        },
+        "dbfs": [
+          -29.28,
+          -29.28
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "gerai važiuojam kauno žalgirio fanas esu aš iš laisvės alėjos vadovauja man krabas dabar bet aš toks bibidė",
+        "est1_raw_text": "gerai važiuojam kalb algirio fanas esu aš iš laisvės alėjos vadovauja man krabas dabar bet aš toks bibidėjas labai",
+        "est2_raw_text": "kauno ža"
+      },
+      {
+        "clip_id": "karalius_prof_50",
+        "wer": {
+          "baseline": 27.27,
+          "sep_raw": 72.73,
+          "sep_dedup": 72.73
+        },
+        "dbfs": [
+          -29.9,
+          -29.9
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "dabar mes galim skolintis ir ir vab ši epochai nu tai galim ir leidžiam valionachui apie ateitį galvoti pats piskit nachai apie ateitį galvot blet išrinko trim metam kiek čia du metai beliko galvosimės apie ateitį durnelį jūs ar ką matyt va ir viskas",
+        "est1_raw_text": "dabar mes galim skolintis ir ir vab ši epochai nu tai galim ir leidžiam valionachui apie ateitį galvoti piskit nachai apie ateitį galvot blet išrinko trim metam kiek čia du metai beliko galvosimės apie ateitį durnelį jūs ar ką va taip ir viskas",
+        "est2_raw_text": "tai tikiu kad na sakyti galvoju aš tai yra iš tikrųjų tai yra iš tikrųjų iš tikrųjų iš tikrųjų iš tikrųjų"
+      },
+      {
+        "clip_id": "driveris_04",
+        "wer": {
+          "baseline": 27.78,
+          "sep_raw": 372.22,
+          "sep_dedup": 372.22
+        },
+        "dbfs": [
+          -29.6,
+          -29.6
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "kurva bleit ką tu čia darai nachui kurva pideras murzius jabanas nachui bleit kurva išmok vairuot asilę bleit",
+        "est1_raw_text": "kurva bleit ką tu čia darai nachui kurva pideras muržus jabanas nachui bleit kurva šmok vairuotą asilę bleitį",
+        "est2_raw_text": "vykuočiai ašiūtinis kai galvoju ir jų buvo ir jukisai nebūtų šeitų tų trukdų keturių ir jukisai aštuoni ir jau aštuoni ar kitą prieš kai nors iškartosios visos čia nuo jūsų anksčiau bet galvojau nebūtų kai nors tų tų tų tų vaikų apie vatikas žmonės minės išgvių įvėžtą su vatikų diena išgvių išgvių lėčių ir tų minės tokių galvoje galiuose"
+      },
+      {
+        "clip_id": "juokofabrikas_01",
+        "wer": {
+          "baseline": 10.34,
+          "sep_raw": 13.79,
+          "sep_dedup": 13.79
+        },
+        "dbfs": [
+          -31.25,
+          -31.25
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "žodžiu moteriai tiesiog tereikia kad tu pasakytum gerai atrodai tada jinai sakys ne aš bleck kaip kurva atrodo ar dar kažkas tada antrąkart pakartoji kad gerai atrodai na gerai",
+        "est1_raw_text": "žiūrėjai moteriai tiesiog tereikia kad tu pasakytum gerai atrodai tada jinai sakys ne aš blet kaip kurva atrodau ar dar kažkas tada antrąkart pakartoji kad gerai atrodai na gerai",
+        "est2_raw_text": "iš jūsų"
+      },
+      {
+        "clip_id": "etasofija_08",
+        "wer": {
+          "baseline": 40.0,
+          "sep_raw": 273.33,
+          "sep_dedup": 266.67
+        },
+        "dbfs": [
+          -33.66,
+          -33.66
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 2.04,
+        "base_text": "einu dar viena mamos pyzda keliaus kažkam pyzda kaip įdomu kad tau mamos pyzda hola ėm",
+        "est1_raw_text": "einu dar vieną mamos pyzdą keliaus kažkam pyzda kaip įdomu ką tau mamos pyzda na mekrocė hola ėm",
+        "est2_raw_text": "tokių kalbinių atliekų turi atsitiko įdomių atidaryti kad jisai atsitiko įdomių atstovyno aš aš jungtumės įdomių ir galima nes jojei pakeliuose nuosegojo išdėjo ilgai nesuoju gynytoją nuosegų ir aš ir uždaviau"
+      },
+      {
+        "clip_id": "vitaziba_03",
+        "wer": {
+          "baseline": 17.5,
+          "sep_raw": 37.5,
+          "sep_dedup": 40.0
+        },
+        "dbfs": [
+          -30.67,
+          -30.67
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 2.27,
+        "base_text": "kas atsimena egzė žačių karalienė kur veiksmas prasideda kad trys seserys nuogos maudosi baltijos jūroj nebūna kad panos blaivos nuogos maudosi atsakau sesės pripyso špriciukų palangoj pasiėmė ir bnb ir antra sesuo kokia liepa tokia egle pisa mautis nes man pizda",
+        "est1_raw_text": "kas atsimena egzė žačių karalienę kur veiksmas prasideda kad ir seseris nuogos maudosi baltijos jūrai nebūna kad panos blaivos nuogos maudosi atsakau sesės pripyso špriciukų palangoj pasiėmė ir bnb ir antra sesuo kokia liepa tokia egle pvisa mautis nes man pvzda",
+        "est2_raw_text": "veiksmas pras jis"
+      },
+      {
+        "clip_id": "yt_zl7f",
+        "wer": {
+          "baseline": 20.0,
+          "sep_raw": 280.0,
+          "sep_dedup": 280.0
+        },
+        "dbfs": [
+          -28.51,
+          -28.51
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "kas čia toksai eik eik sakau blei eik sakau blei",
+        "est1_raw_text": "kas čia toksai eik eik eik sakau blei eik sakau blei",
+        "est2_raw_text": "mūtent būti į jūsų į kitas čia prieš mūsų jūsų į įešėmę jūsų į jūsų į įdomis jisai nu gi jisai jisai toks visuotis kitas"
+      },
+      {
+        "clip_id": "osrs_twitch_03",
+        "wer": {
+          "baseline": 21.88,
+          "sep_raw": 131.25,
+          "sep_dedup": 131.25
+        },
+        "dbfs": [
+          -30.47,
+          -30.47
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "nes nuomos reikia labiau bliam su ta nuomos kaina notganalai man neatrodė vilniuje tiek brangu nežinau aš vilniuje gyvenau penkiuose gal šešiuose skirtinguose chatuose man kainos panevėžyje atrodo tokios patys",
+        "est1_raw_text": "nes nuomos reikia jau nebam su ta nuomos kaina notganalai man neatrodė vilniuje tiek brangu nežinau aš vilniuje gyvenau penkiuose gal šešiuose skirtinguose chatuose man kainos panevėžyje atrodo tokios patys",
+        "est2_raw_text": "ja ar neinau ne daug ąmorbo buvo dvigto bekubių na na na na na na ta ra to ne jau ba laho na na na na na na na na arba auga tada nuo"
+      },
+      {
+        "clip_id": "yt_shorts_xzgd",
+        "wer": {
+          "baseline": 36.0,
+          "sep_raw": 88.0,
+          "sep_dedup": 80.0
+        },
+        "dbfs": [
+          -28.94,
+          -28.94
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 6.25,
+        "base_text": "dabar bled pamėginsim žiauriausią treidą papadaryt brutaliausia karočiui pamėginsim gaut globsus šansas yra baisus šimtu dešim procentų bus kukeris nes mano sėkmė yra naku",
+        "est1_raw_text": "dabar bled pamėginsim žiauriausią treidą papadaryt brutą sakaročiui šansas yra baisus šimtu dešim procentų bus kukeris nes mano sėkmė yra na kutėlės",
+        "est2_raw_text": "po žiauriausia taip daina padaryt brutaliausia karo pamėginsim gaut glob"
+      },
+      {
+        "clip_id": "belenkaskrc_01",
+        "wer": {
+          "baseline": 20.69,
+          "sep_raw": 37.93,
+          "sep_dedup": 37.93
+        },
+        "dbfs": [
+          -31.39,
+          -31.39
+        ],
+        "gated_stem": null,
+        "raw_leakage_pct": 0.0,
+        "base_text": "o zainiau kur kur tu buvai blet dingęs blet kur aš tave sušaudysiu blet na tu žinai kad aš tave kur sušaudysiu ar ne blet kiek kur dingęs na",
+        "est1_raw_text": "o zainiau kur kur tu buvai blet dingęs blet kur aš tave sušaudysiu blet na tu žinai kad aš tave kur sušaudysiu ar ne blet kiek kur dingęs na",
+        "est2_raw_text": "va kai yra tokia neatsistami"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 # Zalia-Ruta Implementation Plan: Priority 1 & Priority 2
 
-> **Scope status:** Priority 1 (rule & deterministic post-processing improvements) + Priority 2 (long-form podcast & stream expansion + targeted Praat timing audits). **Priority 3 (speaker separation / diarization) is explicitly dropped for now.**
+> **Scope status:** Priority 1 (rule & deterministic post-processing improvements) + Priority 2 (long-form podcast & stream expansion + targeted Praat timing audits). **Priority 3 (speaker separation / diarization) is explicitly dropped after zero-label eval — see [benchmark/reports/overlap_separation_eval.md](benchmark/reports/overlap_separation_eval.md).**
 
 ## How a Fresh Agent Should Execute This Plan
 1. **Read first:** `AGENTS.md` and this `PLAN.md` (everything needed is self-contained here).
