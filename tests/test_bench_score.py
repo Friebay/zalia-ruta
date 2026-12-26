@@ -231,6 +231,178 @@ def test_tiktok_asymmetric_timing_metric():
     assert res.timing is not None
     assert res.timing.within_50ms_pct == 25.0
     assert res.timing.tiktok_pct == 50.0
+    assert res.timing.within_50ms_count == 1
+    assert res.timing.tiktok_count == 2
+
+
+def test_aggregate_system_scores_micro_vs_macro():
+    from zalia_ruta.bench.score import ScoreResult, TimingMetrics, aggregate_system_scores
+
+    # Clip A: 10 matched words, 100% <=50ms (10/10), 100% TikTok (10/10)
+    res_a = ScoreResult(
+        system_id="sys1",
+        clip_id="clip_short",
+        ref_words_count=10,
+        hyp_words_count=10,
+        wer=0.0,
+        cer=0.0,
+        wer_no_diacritics=0.0,
+        timing=TimingMetrics(
+            matched_words=10,
+            start_med_ms=10.0,
+            start_mean_ms=10.0,
+            start_p90_ms=20.0,
+            end_med_ms=10.0,
+            end_mean_ms=10.0,
+            end_p90_ms=20.0,
+            within_25ms_pct=100.0,
+            within_50ms_pct=100.0,
+            within_100ms_pct=100.0,
+            start_bias_ms=0.0,
+            end_bias_ms=0.0,
+            pause_bleed_pct=0.0,
+            tiktok_pct=100.0,
+            within_50ms_count=10,
+            tiktok_count=10,
+        ),
+    )
+
+    # Clip B: 90 matched words, 50% <=50ms (45/90), 80% TikTok (72/90)
+    res_b = ScoreResult(
+        system_id="sys1",
+        clip_id="clip_long",
+        ref_words_count=90,
+        hyp_words_count=90,
+        wer=10.0,
+        cer=5.0,
+        wer_no_diacritics=8.0,
+        timing=TimingMetrics(
+            matched_words=90,
+            start_med_ms=40.0,
+            start_mean_ms=45.0,
+            start_p90_ms=90.0,
+            end_med_ms=40.0,
+            end_mean_ms=45.0,
+            end_p90_ms=90.0,
+            within_25ms_pct=30.0,
+            within_50ms_pct=50.0,
+            within_100ms_pct=90.0,
+            start_bias_ms=5.0,
+            end_bias_ms=10.0,
+            pause_bleed_pct=2.0,
+            tiktok_pct=80.0,
+            within_50ms_count=45,
+            tiktok_count=72,
+        ),
+    )
+
+    # Clip C: timing_audited=False -> must be excluded from both Macro and Micro timing
+    res_c = ScoreResult(
+        system_id="sys1",
+        clip_id="clip_unaudited",
+        ref_words_count=50,
+        hyp_words_count=50,
+        wer=20.0,
+        cer=10.0,
+        wer_no_diacritics=15.0,
+        timing=TimingMetrics(
+            matched_words=50,
+            start_med_ms=5.0,
+            start_mean_ms=5.0,
+            start_p90_ms=10.0,
+            end_med_ms=5.0,
+            end_mean_ms=5.0,
+            end_p90_ms=10.0,
+            within_25ms_pct=0.0,
+            within_50ms_pct=0.0,
+            within_100ms_pct=0.0,
+            start_bias_ms=0.0,
+            end_bias_ms=0.0,
+            pause_bleed_pct=50.0,
+            tiktok_pct=0.0,
+            within_50ms_count=0,
+            tiktok_count=0,
+        ),
+    )
+
+    agg = aggregate_system_scores(
+        [res_a, res_b, res_c],
+        clip_timing_audited={"clip_short": True, "clip_long": True, "clip_unaudited": False},
+    )
+    assert agg["clips"] == 3
+    assert agg["audited_clips"] == 2
+    assert agg["matched_words"] == 100
+    assert agg["within_50"] == pytest.approx(75.0)
+    assert agg["micro_within_50"] == pytest.approx(55.0)
+    assert agg["tiktok"] == pytest.approx(90.0)
+    assert agg["micro_tiktok"] == pytest.approx(82.0)
+
+
+def test_bench_cli_score_renders_micro_and_macro_columns(tmp_path, monkeypatch):
+    import json
+    from click.testing import CliRunner
+    from zalia_ruta.bench import cli as bench_cli
+    from zalia_ruta.bench.srt_io import write_srt
+
+    bench_dir = tmp_path / "benchmark"
+    refs_dir = bench_dir / "references"
+    hyp_dir = bench_dir / "hyp" / "paprika_acoustic"
+    refs_dir.mkdir(parents=True)
+    hyp_dir.mkdir(parents=True)
+
+    manifest = {
+        "clips": [
+            {"id": "c_short", "file": "c_short.mp4", "timing_audited": True},
+            {"id": "c_long", "file": "c_long.mp4", "timing_audited": True},
+        ]
+    }
+    manifest_path = bench_dir / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    # Clip 1: 1 word, exact match (100% <=50ms, 100% TikTok)
+    write_srt([Cue(index=1, start=1.0, end=1.4, text="vienas")], refs_dir / "c_short.srt")
+    (hyp_dir / "c_short.json").write_text(
+        json.dumps([{"word": "vienas", "start": 1.0, "end": 1.4, "score": 0.9}]),
+        encoding="utf-8",
+    )
+
+    # Clip 2: 3 words, 1 exact + 2 off by +200ms (33.3% <=50ms, 33.3% TikTok)
+    write_srt(
+        [
+            Cue(index=1, start=1.0, end=1.4, text="du"),
+            Cue(index=2, start=2.0, end=2.4, text="trys"),
+            Cue(index=3, start=3.0, end=3.4, text="keturi"),
+        ],
+        refs_dir / "c_long.srt",
+    )
+    (hyp_dir / "c_long.json").write_text(
+        json.dumps([
+            {"word": "du", "start": 1.0, "end": 1.4, "score": 0.9},
+            {"word": "trys", "start": 2.2, "end": 2.6, "score": 0.9},
+            {"word": "keturi", "start": 3.2, "end": 3.6, "score": 0.9},
+        ]),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(bench_cli, "BENCH_DIR", bench_dir)
+    monkeypatch.setattr(bench_cli, "MANIFEST_PATH", manifest_path)
+
+    runner = CliRunner()
+    res = runner.invoke(bench_cli.main, ["score", "--system", "paprika_acoustic"])
+    assert res.exit_code == 0, res.output
+    assert "Macro ≤50ms*" in res.output
+    assert "Micro ≤50ms*" in res.output
+    assert "Macro TikTok%*" in res.output
+    assert "Micro TikTok%*" in res.output
+
+    # Macro = (100.0 + 33.3) / 2 = 66.7%, Micro = (1 + 1) / 4 = 50.0%
+    report_md = (bench_dir / "reports" / "results.md").read_text(encoding="utf-8")
+    assert "Macro ≤50ms*" in report_md
+    assert "Micro ≤50ms*" in report_md
+    assert "66.7%" in report_md
+    assert "50.0%" in report_md
+
+
 
 
 

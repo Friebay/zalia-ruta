@@ -1,5 +1,8 @@
+import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
+from typing import List, Tuple
 import numpy as np
 import soundfile as sf
 
@@ -124,3 +127,102 @@ def chunk_audio_file(
         max_chunk_s=max_chunk_s,
     )
     return chunks, sr
+
+
+def load_chunks_from_segments_json(
+    wav_path: Path,
+    segments_json_path: Path,
+) -> Tuple[List[AudioChunk], int]:
+    """
+    Loads pre-computed chunk boundaries from a JSON file and slices the audio WAV
+    into AudioChunk objects matching `chunk_audio_file`'s return signature.
+
+    Expected JSON format:
+        [{"start": 0.0, "end": 24.5}, {"start": 24.5, "end": 49.2}]
+    """
+    wav_path = Path(wav_path)
+    segments_json_path = Path(segments_json_path)
+
+    if not wav_path.exists():
+        raise FileNotFoundError(f"Audio file not found: {wav_path}")
+    if not segments_json_path.exists():
+        raise FileNotFoundError(f"Segments JSON file not found: {segments_json_path}")
+
+    try:
+        raw_data = json.loads(segments_json_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Malformed segments JSON in {segments_json_path}: {exc}") from exc
+
+    if not isinstance(raw_data, list) or len(raw_data) == 0:
+        raise ValueError(
+            f"Segments JSON in {segments_json_path} must be a non-empty list of objects with 'start' and 'end'."
+        )
+
+    validated_segments: List[Tuple[float, float]] = []
+    for i, item in enumerate(raw_data):
+        if not isinstance(item, dict) or "start" not in item or "end" not in item:
+            raise ValueError(
+                f"Segment at index {i} in {segments_json_path} must be an object with 'start' and 'end' keys."
+            )
+        raw_start = item["start"]
+        raw_end = item["end"]
+        if (
+            isinstance(raw_start, bool)
+            or isinstance(raw_end, bool)
+            or not isinstance(raw_start, (int, float))
+            or not isinstance(raw_end, (int, float))
+        ):
+            raise ValueError(
+                f"Segment at index {i} in {segments_json_path} must have numeric 'start' and 'end' values."
+            )
+        start_val = float(raw_start)
+        end_val = float(raw_end)
+        if not (math.isfinite(start_val) and math.isfinite(end_val)):
+            raise ValueError(
+                f"Segment at index {i} in {segments_json_path} contains non-finite 'start' or 'end'."
+            )
+        if start_val < 0.0 or start_val >= end_val:
+            raise ValueError(
+                f"Segment at index {i} in {segments_json_path} has invalid bounds: start={start_val}, end={end_val} (expected 0 <= start < end)."
+            )
+        validated_segments.append((start_val, end_val))
+
+    audio, sr = sf.read(str(wav_path), dtype="float32")
+    if audio.ndim > 1:
+        audio = audio.mean(axis=1)
+
+    total_samples = len(audio)
+    audio_duration = total_samples / sr if sr > 0 else 0.0
+
+    chunks: List[AudioChunk] = []
+    chunk_idx = 0
+    for start_sec, end_sec in validated_segments:
+        if start_sec >= audio_duration:
+            continue
+        clamped_end = min(end_sec, audio_duration)
+        start_sample = int(round(start_sec * sr))
+        end_sample = min(total_samples, int(round(clamped_end * sr)))
+        if end_sample - start_sample < 1:
+            continue
+
+        chunk_audio = audio[start_sample:end_sample]
+        chunks.append(
+            AudioChunk(
+                index=chunk_idx,
+                start_sample=start_sample,
+                end_sample=end_sample,
+                start_sec=start_sec,
+                end_sec=clamped_end,
+                duration_sec=clamped_end - start_sec,
+                audio=chunk_audio,
+            )
+        )
+        chunk_idx += 1
+
+    if not chunks:
+        raise ValueError(
+            f"No valid audio segments produced from {segments_json_path} for audio duration {audio_duration:.3f}s."
+        )
+
+    return chunks, sr
+

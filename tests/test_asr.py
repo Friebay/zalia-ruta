@@ -139,3 +139,167 @@ def test_lithuanian_asr_backend_resolution():
         asr_disabled = LithuanianASR(model_id=str(ct2_path), device="cpu", backend="auto", use_mms_align=False, initial_prompt=None)
         assert asr_disabled.initial_prompt is None
 
+
+def test_detect_repetition_loop_cases():
+    from zalia_ruta.asr import detect_repetition_loop
+
+    # Empty
+    empty_res = detect_repetition_loop([])
+    assert empty_res == {"is_loop": False, "dup_ratio": 0.0, "max_consecutive_run": 0, "reason": ""}
+
+    # Natural Lithuanian sentence
+    natural = [
+        WordTimestamp(w, i * 0.3, (i + 1) * 0.3)
+        for i, w in enumerate(["šiandien", "mes", "einame", "žiūrėti", "naujo", "filmo", "kine", "kartu", "su", "draugais"])
+    ]
+    nat_res = detect_repetition_loop(natural)
+    assert nat_res["is_loop"] is False
+    assert nat_res["max_consecutive_run"] == 1
+
+    # Single-token consecutive repetition >= 5 (with punctuation/case variation)
+    single_rep = [
+        WordTimestamp(w, i * 0.2, (i + 1) * 0.2)
+        for i, w in enumerate(["Taip,", "taip.", "taip!", "TAIP", "taip"])
+    ]
+    rep_res = detect_repetition_loop(single_rep)
+    assert rep_res["is_loop"] is True
+    assert rep_res["max_consecutive_run"] == 5
+
+    # 2-word phrase repeated 4x consecutively
+    phrase2 = [
+        WordTimestamp(w, i * 0.2, (i + 1) * 0.2)
+        for i, w in enumerate(["aš", "nežinau"] * 4)
+    ]
+    assert detect_repetition_loop(phrase2)["is_loop"] is True
+
+    # 3-word phrase repeated 4x consecutively
+    phrase3 = [
+        WordTimestamp(w, i * 0.2, (i + 1) * 0.2)
+        for i, w in enumerate(["kas", "čia", "vyksta"] * 4)
+    ]
+    assert detect_repetition_loop(phrase3)["is_loop"] is True
+
+    # High duplicate ratio >= 0.70 when len(words) >= 12 (non-consecutive)
+    high_dup = [
+        WordTimestamp(w, i * 0.2, (i + 1) * 0.2)
+        for i, w in enumerate(["a", "b", "c", "a", "b", "a", "c", "b", "a", "c", "b", "a"])
+    ]
+    hd_res = detect_repetition_loop(high_dup)
+    assert hd_res["is_loop"] is True
+    assert hd_res["dup_ratio"] >= 0.70
+
+
+def test_transcribe_chunks_loop_recovery_and_drop():
+    from zalia_ruta.asr import LithuanianASR
+    from zalia_ruta.chunker import AudioChunk
+
+    asr = object.__new__(LithuanianASR)
+    asr.device = "cpu"
+
+    chunks = [
+        AudioChunk(0, 0, 16000, 0.0, 1.0, 1.0, np.zeros(16000, dtype=np.float32)),
+        AudioChunk(1, 16000, 32000, 1.0, 2.0, 1.0, np.zeros(16000, dtype=np.float32)),
+    ]
+
+    calls = []
+
+    def fake_transcribe_chunk(audio, sr=16000, time_offset=0.0, initial_prompt=LithuanianASR._SENTINEL):
+        calls.append((time_offset, initial_prompt))
+        if time_offset == 0.0:
+            if initial_prompt == "":
+                # Retry succeeds with clean words
+                return [WordTimestamp("labas", 0.1, 0.4, 0.9), WordTimestamp("rytas", 0.5, 0.9, 0.9)]
+            # Initial call loops
+            return [WordTimestamp("taip", 0.1 * i, 0.1 * (i + 1), 0.5) for i in range(6)]
+        else:
+            # Both initial and retry loop -> should be dropped
+            return [WordTimestamp("nu", 1.0 + 0.1 * i, 1.0 + 0.1 * (i + 1), 0.5) for i in range(6)]
+
+    asr.transcribe_chunk = fake_transcribe_chunk
+    result = asr.transcribe_chunks(chunks, sr=16000)
+
+    assert [w.word for w in result] == ["labas", "rytas"]
+    # Chunk 0 called twice (default + retry ""), chunk 1 called twice (default + retry "")
+    assert len(calls) == 4
+    assert calls[1] == (0.0, "")
+    assert calls[3] == (1.0, "")
+
+
+def test_transcribe_chunks_jsonl_checkpoint_resume_and_mismatch(tmp_path):
+    import json
+    from zalia_ruta.asr import LithuanianASR
+    from zalia_ruta.chunker import AudioChunk
+
+    asr = object.__new__(LithuanianASR)
+    asr.device = "cpu"
+
+    chunks = [
+        AudioChunk(0, 0, 16000, 0.0, 1.0, 1.0, np.zeros(16000, dtype=np.float32)),
+        AudioChunk(1, 16000, 32000, 1.0, 2.0, 1.0, np.zeros(16000, dtype=np.float32)),
+        AudioChunk(2, 32000, 48000, 2.0, 3.0, 1.0, np.zeros(16000, dtype=np.float32)),
+    ]
+
+    ckpt = tmp_path / "sub" / "vod.checkpoint.jsonl"
+    # Pre-populate chunk 0 as already completed
+    ckpt.parent.mkdir(parents=True, exist_ok=True)
+    ckpt.write_text(
+        json.dumps({
+            "chunk_idx": 0,
+            "start_sec": 0.02,  # within 0.05s tolerance
+            "end_sec": 1.0,
+            "words": [{"word": "pirmas", "start": 0.1, "end": 0.5, "score": 0.91}],
+        }) + "\n",
+        encoding="utf-8",
+    )
+
+    transcribed_offsets = []
+
+    def fake_transcribe_chunk(audio, sr=16000, time_offset=0.0, initial_prompt=LithuanianASR._SENTINEL):
+        transcribed_offsets.append(time_offset)
+        word = "antras" if time_offset == 1.0 else "trečias"
+        return [WordTimestamp(word, time_offset + 0.1, time_offset + 0.5, 0.85)]
+
+    asr.transcribe_chunk = fake_transcribe_chunk
+    words = asr.transcribe_chunks(chunks, sr=16000, checkpoint_path=ckpt)
+
+    # Chunk 0 was skipped; chunks 1 and 2 were transcribed and appended
+    assert transcribed_offsets == [1.0, 2.0]
+    assert [w.word for w in words] == ["pirmas", "antras", "trečias"]
+
+    lines = [json.loads(line) for line in ckpt.read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert [entry["chunk_idx"] for entry in lines] == [0, 1, 2]
+
+    # Stale checkpoint mismatch (> 0.05s) must raise ValueError
+    mismatched_chunks = [
+        AudioChunk(0, 0, 16000, 0.5, 1.5, 1.0, np.zeros(16000, dtype=np.float32)),
+        AudioChunk(1, 16000, 32000, 1.5, 2.5, 1.0, np.zeros(16000, dtype=np.float32)),
+        AudioChunk(2, 32000, 48000, 2.5, 3.5, 1.0, np.zeros(16000, dtype=np.float32)),
+    ]
+    with pytest.raises(ValueError, match="Checkpoint mismatch"):
+        asr.transcribe_chunks(mismatched_chunks, sr=16000, checkpoint_path=ckpt)
+
+
+def test_transcribe_chunks_cuda_cache_hygiene(monkeypatch):
+    from unittest.mock import MagicMock
+    from zalia_ruta.asr import LithuanianASR
+    from zalia_ruta.chunker import AudioChunk
+
+    asr = object.__new__(LithuanianASR)
+    asr.device = "cuda"
+    asr.transcribe_chunk = lambda audio, sr=16000, time_offset=0.0, initial_prompt=LithuanianASR._SENTINEL: [
+        WordTimestamp("žodis", time_offset, time_offset + 0.2, 0.9)
+    ]
+
+    mock_empty_cache = MagicMock()
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "empty_cache", mock_empty_cache)
+
+    chunks = [
+        AudioChunk(i, i * 100, (i + 1) * 100, float(i), float(i + 1), 1.0, np.zeros(100, dtype=np.float32))
+        for i in range(50)
+    ]
+    asr.transcribe_chunks(chunks, sr=16000)
+
+    assert mock_empty_cache.call_count == 2
+
+

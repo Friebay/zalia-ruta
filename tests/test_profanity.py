@@ -143,3 +143,48 @@ def test_find_intervals_and_merging():
     assert intervals[0].end_sec == 1.95
     assert "suka" in intervals[0].original_word
     assert "blet" in intervals[0].original_word
+
+
+def test_profanity_pis_tightening_and_sud_diacritics():
+    import unicodedata
+
+    detector = ProfanityDetector()
+
+    # False-positive regressions: mid-word pis/pisk and clean sud-* Lithuanian words
+    for clean_word in [
+        "palapiškį",
+        "episkopas",
+        "spiskas",
+        "įspįsk",
+        "sudaryti",
+        "sudėtinga",
+        "sudie",
+        "suderinti",
+        "sudėtis",
+        "sudeginti",
+        "sudaužyti",
+    ]:
+        assert not detector.is_profanity(clean_word), f"False positive on clean word: {clean_word}"
+
+    # True positives: šūd- inflections (including NFD decomposed input) and valid pis/pys stems
+    for profane_word in [
+        "šūdas",
+        "šūdų",
+        "šūdus",
+        "šūde",
+        "šūdo",
+        "šūdinas",
+        "apšūdytas",
+        unicodedata.normalize("NFD", "šūdų"),
+        "pist",
+        "pyst",
+        "nupiso",
+        "supistas",
+        "atsipisk",
+        "išpisk",
+        "užpiso",
+        "pyzda",
+        "chuj",
+    ]:
+        assert detector.is_profanity(profane_word), f"False negative on profane word: {profane_word}"
+

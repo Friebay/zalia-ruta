@@ -84,10 +84,27 @@ Parametrai:
   --pad-start FLOAT               Apsauginis laiko tarpas sekundėmis prieš keiksmažodžio pradžią. [numatyta: 0.04]
   --pad-end FLOAT                 Apsauginis laiko tarpas sekundėmis po keiksmažodžio pabaigos. [numatyta: 0.04]
   --device [cuda|cpu]             Prietaisas „Whisper“ modeliui vykdyti. [numatyta: automatiškai nustatoma]
-  --mms-align / --no-mms-align    Naudoti MMS priverstinį lygiavimą ribų tikslumui. [numatyta: mms-align]
+  --backend [transformers|faster-whisper|auto]
+                                  ASR vykdymo variklis (`faster-whisper` CT2 INT8_FP16 pasiekia 37x greitį ir geriausią vietinį WER).
+  --mms-align / --no-mms-align    Naudoti MMS priverstinį lygiavimą + Acoustic Refiner v2 ribų tikslumui. [numatyta: mms-align]
   --export-srt / --no-export-srt  Eksportuoti atskirą .srt subtitrų failą. [numatyta: export-srt]
+  --export-json FILE              Eksportuoti suderintus žodžių laikus kaip plokščią UTF-8 JSON sąrašą (`word`, `start`, `end`, `score`).
+  --segments-json FILE            Iš anksto apskaičiuotų garso atkarpų JSON (`[{"start": ..., "end": ...}]`) vietoj numatytojo energijos skaidymo.
+  --checkpoint FILE               JSONL kontrolinių taškų failas ilgų įrašų (VOD) transkripcijos tęsimui po pertraukimo.
+  --transcript FILE               Išorinis UTF-8 teksto failas (pvz., iš „Google AI Studio“); praleidžia „Whisper“ ir lygiuoja tiesiogiai su MMS_FA + Acoustic Refiner v2.
+  --transcribe-only               Tik transkribuoti ir eksportuoti subtitrus (be bleepinimo ir vaizdo perkodavimo).
   --keep-temp / --no-keep-temp    Išsaugoti tarpinius išgautus WAV failus. [numatyta: no-keep-temp]
   -h, --help                      Rodyti šį pranešimą ir išeiti.
+```
+
+### Išorinio teksto lygiavimas ir ilgų VOD transkribavimas
+
+```powershell
+# Išorinio teksto (pvz., iš Google AI Studio) priverstinis lygiavimas su MMS_FA + Acoustic Refiner v2:
+uv run zalia-ruta -i "video.mp4" --transcript "tekstas.txt" --transcribe-only --export-json "words.json"
+
+# Ilgas VOD su faster-whisper CT2 INT8_FP16, iš anksto paskaičiuotais segmentais ir JSONL tęsimu:
+uv run zalia-ruta -i "vod.mp4" --backend faster-whisper --transcribe-only --segments-json "segments.json" --checkpoint "vod.checkpoint.jsonl" --export-json "words.json"
 ```
 
 ### Papildomų žodžių failas
@@ -109,7 +126,9 @@ uv run zalia-ruta -i "video.mp4" --custom-words "custom_words.txt"
 
 ## Lietuvių šnekos žodinio lygio etalonas (`zalia-bench`)
 
-Saugykloje yra empirinis šnekos atpažinimo etalonas, vertinantis lietuvių kalbos ASR tikslumą ir akustinių žodžių ribų tikslumą prieš **170 žmogaus patikrintų etaloninių įrašų** (6 560 etalono žodžių): nuo žinių laidų ir politinių debatų iki „YouTube“ / „TikTok“ vaizdo įrašų bei gausios šnekamosios ir necenzūrinės leksikos.
+Saugykloje yra empirinis šnekos atpažinimo etalonas, vertinantis lietuvių kalbos ASR tikslumą ir akustinių žodžių ribų tikslumą prieš žmogaus patikrintus etaloninius įrašus: nuo žinių laidų ir politinių debatų iki „YouTube“ / „TikTok“ vaizdo įrašų bei gausios šnekamosios ir necenzūrinės leksikos.
+
+> **Naujausi 203 įrašų vietinio etalono rezultatai (GTX 1650):** `paprika_ct2` (INT8_FP16) yra geriausias vietinis ASR modelis (**15.72% Macro WER / 14.25% Micro WER**, **37x** realaus laiko greitis), o `paprika_ct2_fp16` pirmauja keiksmažodžių atpažinime (**92.83% F1**).
 
 Duomenų rinkinys viešai pasiekiamas „Hugging Face“ platformoje: [**Frararo/zalia-ruta-bench-lt**](https://huggingface.co/datasets/Frararo/zalia-ruta-bench-lt).
 
@@ -133,6 +152,7 @@ Duomenų rinkinys viešai pasiekiamas „Hugging Face“ platformoje: [**Frararo
 
 * **Realaus laiko koeficientas (RTF):** Bendros transkripcijos trukmės ir garso trukmės santykis (`trukmė / garso_trukmė`). Kuo mažesnis – tuo greičiau; RTF < 1.0 reiškia greičiau nei realiu laiku.
 * **Greitis:** Pagreitinimo koeficientas (`garso_trukmė / trukmė` = `1 / RTF`).
+* **`TikTok%` laiko tikslumo metrika:** Vertina, kokia dalis suderintų žodžių atitinka subtitrų peržiūros tolerancijas: pradžios paklaida `[-100, +60] ms`, pabaigos paklaida `[-50, +150] ms`. `zalia-bench score` pateikia tiek **Macro** (vidurkis per įrašus), tiek **Micro** (svertinis vidurkis per visus suderintus žodžius) `≤50ms` ir `TikTok%` rodiklius.
 
 ### Keiksmažodžių cenzūravimo lyderių lentelė (Atpažinimo dažnis)
 

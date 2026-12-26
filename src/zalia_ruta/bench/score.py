@@ -64,6 +64,8 @@ class TimingMetrics:
     end_bias_ms: float
     pause_bleed_pct: float
     tiktok_pct: float = 0.0
+    within_50ms_count: Optional[int] = None
+    tiktok_count: Optional[int] = None
 
 
 @dataclass
@@ -315,22 +317,32 @@ def score_system(
     if has_end_times:
         end_diffs = np.array([(m[1].end - m[0].end) * 1000.0 for m in matches])
         end_abs = np.abs(end_diffs)
-        both_25 = np.mean((start_abs <= 25) & (end_abs <= 25)) * 100.0
-        both_50 = np.mean((start_abs <= 50) & (end_abs <= 50)) * 100.0
-        both_100 = np.mean((start_abs <= 100) & (end_abs <= 100)) * 100.0
-        tiktok_pass = np.mean(
-            (start_diffs >= -100) & (start_diffs <= 60) & (end_diffs >= -50) & (end_diffs <= 150)
-        ) * 100.0
+        mask_25 = (start_abs <= 25) & (end_abs <= 25)
+        mask_50 = (start_abs <= 50) & (end_abs <= 50)
+        mask_100 = (start_abs <= 100) & (end_abs <= 100)
+        mask_tiktok = (start_diffs >= -100) & (start_diffs <= 60) & (end_diffs >= -50) & (end_diffs <= 150)
+        both_25 = np.mean(mask_25) * 100.0
+        both_50 = np.mean(mask_50) * 100.0
+        both_100 = np.mean(mask_100) * 100.0
+        tiktok_pass = np.mean(mask_tiktok) * 100.0
+        within_50_count = int(np.sum(mask_50))
+        tiktok_count = int(np.sum(mask_tiktok))
         pause_bleed = calculate_pause_bleed(clean_refs, clean_hyps)
         end_med = float(np.median(end_abs))
         end_mean = float(np.mean(end_abs))
         end_p90 = float(np.percentile(end_abs, 90))
         end_bias = float(np.mean(end_diffs))
     else:
-        both_25 = np.mean(start_abs <= 25) * 100.0
-        both_50 = np.mean(start_abs <= 50) * 100.0
-        both_100 = np.mean(start_abs <= 100) * 100.0
-        tiktok_pass = np.mean((start_diffs >= -100) & (start_diffs <= 60)) * 100.0
+        mask_25 = start_abs <= 25
+        mask_50 = start_abs <= 50
+        mask_100 = start_abs <= 100
+        mask_tiktok = (start_diffs >= -100) & (start_diffs <= 60)
+        both_25 = np.mean(mask_25) * 100.0
+        both_50 = np.mean(mask_50) * 100.0
+        both_100 = np.mean(mask_100) * 100.0
+        tiktok_pass = np.mean(mask_tiktok) * 100.0
+        within_50_count = int(np.sum(mask_50))
+        tiktok_count = int(np.sum(mask_tiktok))
         pause_bleed = 0.0
         end_med = 0.0
         end_mean = 0.0
@@ -352,6 +364,8 @@ def score_system(
         end_bias_ms=round(end_bias, 1),
         pause_bleed_pct=pause_bleed,
         tiktok_pct=round(float(tiktok_pass), 1),
+        within_50ms_count=within_50_count,
+        tiktok_count=tiktok_count,
     )
 
     return ScoreResult(
@@ -364,6 +378,88 @@ def score_system(
         wer_no_diacritics=round(wer_no_dia * 100, 2),
         timing=timing,
     )
+
+
+def aggregate_system_scores(
+    sys_results: List[ScoreResult],
+    clip_timing_audited: Optional[Dict[str, bool]] = None,
+) -> Dict[str, Any]:
+    """
+    Aggregates per-clip ScoreResult entries for a single system into Macro and
+    word-weighted Micro timing metrics across timing-audited clips.
+    """
+    if not sys_results:
+        return {
+            "clips": 0,
+            "audited_clips": 0,
+            "matched_words": 0,
+            "wer": 0.0,
+            "cer": 0.0,
+            "within_50": 0.0,
+            "micro_within_50": 0.0,
+            "tiktok": 0.0,
+            "micro_tiktok": 0.0,
+            "bleed": 0.0,
+        }
+
+    mean_wer = sum(r.wer for r in sys_results) / len(sys_results)
+    mean_cer = sum(r.cer for r in sys_results) / len(sys_results)
+
+    audited_map = clip_timing_audited or {}
+    timing_list = [
+        r.timing
+        for r in sys_results
+        if r.timing and audited_map.get(r.clip_id, True)
+    ]
+
+    within_50 = (
+        sum(t.within_50ms_pct for t in timing_list) / len(timing_list)
+        if timing_list
+        else 0.0
+    )
+    tiktok_avg = (
+        sum(t.tiktok_pct for t in timing_list) / len(timing_list)
+        if timing_list
+        else 0.0
+    )
+    bleed = (
+        sum(t.pause_bleed_pct for t in timing_list) / len(timing_list)
+        if timing_list
+        else 0.0
+    )
+
+    total_matched_words = sum(t.matched_words for t in timing_list)
+    if total_matched_words > 0:
+        total_within_50 = sum(
+            t.within_50ms_count
+            if t.within_50ms_count is not None
+            else (t.within_50ms_pct / 100.0) * t.matched_words
+            for t in timing_list
+        )
+        total_tiktok = sum(
+            t.tiktok_count
+            if t.tiktok_count is not None
+            else (t.tiktok_pct / 100.0) * t.matched_words
+            for t in timing_list
+        )
+        micro_within_50 = (total_within_50 / total_matched_words) * 100.0
+        micro_tiktok = (total_tiktok / total_matched_words) * 100.0
+    else:
+        micro_within_50 = 0.0
+        micro_tiktok = 0.0
+
+    return {
+        "clips": len(sys_results),
+        "audited_clips": len(timing_list),
+        "matched_words": total_matched_words,
+        "wer": mean_wer,
+        "cer": mean_cer,
+        "within_50": within_50,
+        "micro_within_50": micro_within_50,
+        "tiktok": tiktok_avg,
+        "micro_tiktok": micro_tiktok,
+        "bleed": bleed,
+    }
 
 
 @dataclass

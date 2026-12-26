@@ -22,15 +22,36 @@ uv run zalia-ruta -i "<input_path>" --transcribe-only
 - Skips profanity bleeping, sine generation, audio modification, and video remuxing.
 - Directly exports clean, verbatim word-level `.srt` subtitles without `[BLEEP: word]` tags.
 
-### Optional Acceleration: High-Speed CTranslate2 / INT8 Backend
-For memory-constrained GPUs (<=4GB VRAM) or when 5x–8x faster processing is preferred:
+### Workflow C: External Transcript Forced Alignment (`--transcript`)
+When you already have a clean UTF-8 plain-text transcript (e.g., from Google AI Studio) and want tight word-level timestamps without running Whisper ASR:
+
+```powershell
+uv run zalia-ruta -i "<input_path>" --transcript "<transcript.txt>" --transcribe-only
+```
+- Skips Whisper ASR and aligns the external text directly via Phase 5 **MMS_FA** + **Acoustic Refiner v2**.
+
+### Recommended Acceleration: High-Speed CTranslate2 / INT8 Backend
+For all local GPUs (especially <=4GB VRAM cards such as GTX 1650) and long-VOD processing:
 
 ```powershell
 uv run zalia-ruta -i "<input_path>" --backend faster-whisper
 ```
-- Runs `faster-whisper` CTranslate2 INT8 model (`models/paprika-whisper-lt-v3-ct2-int8_float16` or `RobertasTa/paprika-whisper-lt-v3-ct2-int8`).
+- Runs `faster-whisper` CTranslate2 INT8_FP16 (`models/paprika-whisper-lt-v3-ct2-int8_float16` or `RobertasTa/paprika-whisper-lt-v3-ct2-int8`).
 - Uses only ~1.4 GB to 2.1 GB VRAM, completely avoiding Windows RAM paging on 4 GB GPUs.
-- Note: The default backend remains `transformers` (PyTorch FP16) to ensure minimum WER (13.43% WER vs 16.37% INT8).
+- **203-clip Benchmark Ground Truth:** `paprika_ct2` (INT8_FP16) is the best local ASR overall at **15.72% Macro WER / 14.25% Micro WER** and **37x real-time** on GTX 1650 (outperforming HF `transformers` PyTorch FP16 in both speed and accuracy). For maximum profanity catch rate, `paprika_ct2_fp16` leads at **92.83% F1**.
+
+### Pipeline & Long-VOD Integration Flags (`clip_creation` Bridge)
+```powershell
+uv run zalia-ruta -i "<input_path>" \
+  --backend faster-whisper \
+  --transcribe-only \
+  --segments-json "<segments.json>" \
+  --checkpoint "<vod.checkpoint.jsonl>" \
+  --export-json "<words.json>"
+```
+- `--export-json <path>`: Writes final aligned words sorted by `start` ascending as a UTF-8 flat JSON list (`[{"word": "...", "start": 1.24, "end": 1.58, "score": 0.912}]`) in all modes (default bleep, `--transcribe-only`, and `--transcript`).
+- `--segments-json <path>`: Uses pre-computed silence-cut chunk boundaries (`[{"start": 0.0, "end": 24.5}, ...]`) instead of the default 20s–29s energy chunker.
+- `--checkpoint <path>`: Saves completed chunks incrementally to a `.jsonl` file and resumes safely on restart (verifying chunk boundary alignment within `0.05s`). Paired with automatic repetition-loop detection/recovery and periodic CUDA cache cleanup every 25 chunks.
 
 ### Critical Rules for Path Handling
 1. **Always double-quote the input path (`"<path>"`)**:
@@ -78,13 +99,14 @@ uv run zalia-ruta -i "<input_path>" --transcribe-only -o "<output_file.srt>"
 ## 3. How the Pipeline Works
 
 1. **Audio Extraction:** Lossless master audio + 16 kHz mono WAV via FFmpeg.
-2. **Pause-Aligned Chunking:** Slices audio along acoustic energy dips into 20s–29s chunks.
+2. **Pause-Aligned Chunking:** Slices audio along acoustic energy dips into 20s–29s chunks (or loads pre-computed boundaries via `--segments-json`).
 3. **ASR & Precision Alignment:**
-   - Transcribes Lithuanian speech using `kristijonas/paprika-whisper-lt-v3` on CUDA.
-   - Applies **MMS Forced Alignment** (`torchaudio.pipelines.MMS_FA`) to eliminate pause bleed (down to 0%–2%) and align word boundaries within 50 ms of speech onsets/offsets.
-4. **Profanity Detection:** Scans for inflected Lithuanian/Slavic roots, slang, and compound words.
+   - Transcribes Lithuanian speech using `kristijonas/paprika-whisper-lt-v3` (recommended via `--backend faster-whisper` CT2 INT8_FP16) or aligns an external transcript via `--transcript <file.txt>`.
+   - Applies Phase 5 **MMS Forced Alignment** (`torchaudio.pipelines.MMS_FA`) + **Acoustic Refiner v2** to eliminate pause bleed (down to 0%–2%) and align word boundaries tightly to speech onsets/offsets.
+   - Guards long VODs with repetition-loop detection/retry, per-chunk JSONL `--checkpoint` resume, and CUDA cache cleanup every 25 chunks.
+4. **Profanity Detection:** Scans for inflected Lithuanian/Slavic roots, slang, and compound words (using diacritic-preserved rules where needed, e.g. `šūd-` vs clean `sud-`).
 5. **Click-Free Bleeping:** Applies a 1000 Hz sine wave tone with 5 ms crossfading over detected profanity intervals.
-6. **Subtitles & Remux:** Saves word-level `.srt` and remuxes video stream losslessly (`-c:v copy`).
+6. **Subtitles, JSON & Remux:** Saves word-level `.srt` (and optional `--export-json`), and remuxes video stream losslessly (`-c:v copy`).
 
 ---
 
@@ -121,6 +143,7 @@ uv run python scripts/import_praat_textgrid.py --clip <clip_id> --tier Acoustic_
 - **Audio Dataset:** `benchmark/audio/*.wav` contains the self-contained 16 kHz audio files.
 - **References:** [benchmark/references/*.srt](benchmark/references/) stores human-audited ground-truth word cues (1 word per cue).
 - **Reports:** Results with executive summary are written to [benchmark/reports/results.md](benchmark/reports/results.md).
+- **Timing Metrics:** Evaluated strictly on timing-audited clips (`timing_audited: true`), reporting both **Macro** (clip-averaged) and **Micro** (word-weighted) `≤50ms` precision and **`TikTok%`** (`start` error in `[-100, +60] ms`, `end` error in `[-50, +150] ms`).
 
 ---
 

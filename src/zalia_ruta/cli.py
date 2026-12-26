@@ -1,8 +1,9 @@
+import json
 import shutil
 import sys
 import tempfile
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional
 
 # Ensure UTF-8 console output on Windows
 if sys.stdout and hasattr(sys.stdout, "reconfigure"):
@@ -18,9 +19,9 @@ if sys.stderr and hasattr(sys.stderr, "reconfigure"):
 
 import click
 
-from zalia_ruta.asr import LithuanianASR
+from zalia_ruta.asr import LithuanianASR, WordTimestamp
 from zalia_ruta.audio_editor import apply_bleep_intervals
-from zalia_ruta.chunker import chunk_audio_file
+from zalia_ruta.chunker import chunk_audio_file, load_chunks_from_segments_json
 from zalia_ruta.ffmpeg_utils import (
     extract_audio_for_asr,
     extract_audio_lossless,
@@ -30,6 +31,30 @@ from zalia_ruta.ffmpeg_utils import (
 from zalia_ruta.highlights import export_highlight_clip, find_profanity_highlight_windows
 from zalia_ruta.profanity import ProfanityDetector
 from zalia_ruta.subtitles import generate_srt
+
+
+def export_words_json(words: List[WordTimestamp], output_json_path: Path) -> Path:
+    """
+    Exports aligned words as a flat UTF-8 JSON list sorted by `start` ascending:
+    [{"word": "...", "start": 1.24, "end": 1.58, "score": 0.912}, ...]
+    """
+    output_json_path = Path(output_json_path)
+    output_json_path.parent.mkdir(parents=True, exist_ok=True)
+    sorted_words = sorted(words, key=lambda w: float(w.start))
+    payload = [
+        {
+            "word": w.word,
+            "start": round(float(w.start), 3),
+            "end": round(float(w.end), 3),
+            "score": round(float(w.score), 3) if w.score is not None else None,
+        }
+        for w in sorted_words
+    ]
+    output_json_path.write_text(
+        json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    return output_json_path
 
 
 @click.command(context_settings=dict(help_option_names=["-h", "--help"]))
@@ -152,6 +177,27 @@ from zalia_ruta.subtitles import generate_srt
     default=None,
     help="Path to an external UTF-8 plain-text transcript (e.g. from Google AI Studio). Skips Whisper ASR and aligns directly with MMS_FA + Acoustic Refiner v2.",
 )
+@click.option(
+    "--export-json",
+    "export_json_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=None,
+    help="Export final aligned word timestamps as a flat JSON list (word, start, end, score).",
+)
+@click.option(
+    "--segments-json",
+    "segments_json_path",
+    type=click.Path(exists=True, dir_okay=False, path_type=Path),
+    default=None,
+    help="Path to JSON file with pre-computed [{'start': ..., 'end': ...}] chunk boundaries in seconds.",
+)
+@click.option(
+    "--checkpoint",
+    "checkpoint_path",
+    type=click.Path(dir_okay=False, path_type=Path),
+    default=None,
+    help="Path to JSONL checkpoint file for per-chunk long-VOD resume.",
+)
 def main(
     input_path: Path,
     output_path: Optional[Path],
@@ -171,6 +217,9 @@ def main(
     initial_prompt: Optional[str] = None,
     no_prompt: bool = False,
     transcript_path: Optional[Path] = None,
+    export_json_path: Optional[Path] = None,
+    segments_json_path: Optional[Path] = None,
+    checkpoint_path: Optional[Path] = None,
 ) -> None:
     """
     Zalia-Ruta: Automated Lithuanian Video & Audio Profanity Bleeper.
@@ -263,10 +312,15 @@ def main(
             words = refine_word_boundaries(audio_16k, aligned_words, sr=sr)
             click.echo(f"  Aligned {len(words)} words total.")
         else:
-            # Step 2: Pause-Aligned Audio Chunking
-            click.echo(f"\n[3/{total_steps}] Slicing audio into pause-aligned speech chunks...")
-            chunks, sr = chunk_audio_file(asr_wav)
-            click.echo(f"  Created {len(chunks)} speech chunk(s) (20s-29s pause boundaries).")
+            # Step 2: Audio Chunking (pre-computed segments JSON or default energy chunker)
+            if segments_json_path is not None:
+                click.echo(f"\n[3/{total_steps}] Loading pre-computed chunk boundaries from {segments_json_path}...")
+                chunks, sr = load_chunks_from_segments_json(asr_wav, segments_json_path)
+                click.echo(f"  Loaded {len(chunks)} pre-computed speech chunk(s).")
+            else:
+                click.echo(f"\n[3/{total_steps}] Slicing audio into pause-aligned speech chunks...")
+                chunks, sr = chunk_audio_file(asr_wav)
+                click.echo(f"  Created {len(chunks)} speech chunk(s) (20s-29s pause boundaries).")
 
             # Step 3: Transcription & MMS Forced Alignment
             align_desc = "with MMS forced alignment" if mms_align else "(raw Whisper timestamps)"
@@ -300,8 +354,12 @@ def main(
                 backend=backend,
                 initial_prompt=asr_prompt,
             )
-            words = asr.transcribe_chunks(chunks, sr=sr)
+            words = asr.transcribe_chunks(chunks, sr=sr, checkpoint_path=checkpoint_path)
             click.echo(f"  Transcribed {len(words)} words total.")
+
+        if export_json_path is not None:
+            export_words_json(words, export_json_path)
+            click.echo(f"  Exported aligned word JSON to: {export_json_path}")
 
         detector = ProfanityDetector(
             custom_words_file=custom_words,

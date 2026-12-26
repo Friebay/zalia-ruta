@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 import re
@@ -5,7 +6,7 @@ import sys
 import warnings
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional, Union
+from typing import Dict, List, Optional, Union
 import numpy as np
 import torch
 import torchaudio
@@ -488,40 +489,260 @@ class LithuanianASR:
         chunks: List[AudioChunk],
         sr: int = 16000,
         initial_prompt: Optional[Union[str, object]] = _SENTINEL,
+        checkpoint_path: Optional[Path] = None,
     ) -> List[WordTimestamp]:
         """
         Transcribes a sequence of pause-aligned chunks and reconciles them into
         a single contiguous global word timeline with a live tqdm progress bar.
-        """
-        all_words: List[WordTimestamp] = []
-        total = len(chunks)
 
-        with tqdm(
-            total=total,
-            desc="[ASR] Transcribing",
-            unit="chunk",
-            dynamic_ncols=True,
-            file=sys.stdout,
-        ) as pbar:
-            for chunk in chunks:
-                pbar.set_postfix({
-                    "time": f"{chunk.start_sec:.1f}s-{chunk.end_sec:.1f}s",
-                    "words": len(all_words),
-                })
-                chunk_words = self.transcribe_chunk(
-                    chunk.audio,
-                    sr=sr,
-                    time_offset=chunk.start_sec,
-                    initial_prompt=initial_prompt,
-                )
-                all_words.extend(chunk_words)
-                if self.device == "cuda":
-                    torch.cuda.empty_cache()
-                pbar.update(1)
+        Supports per-chunk JSONL checkpointing (resume on restart), automatic
+        repetition-loop detection/recovery, and periodic CUDA cache cleanup.
+        """
+        logger = logging.getLogger(__name__)
+        completed: Dict[int, List[WordTimestamp]] = {}
+        ckpt_file: Optional[Path] = Path(checkpoint_path) if checkpoint_path is not None else None
+
+        if ckpt_file is not None:
+            if ckpt_file.exists():
+                for line_no, raw_line in enumerate(ckpt_file.read_text(encoding="utf-8").splitlines(), start=1):
+                    line = raw_line.strip()
+                    if not line:
+                        continue
+                    try:
+                        entry = json.loads(line)
+                    except json.JSONDecodeError as exc:
+                        raise ValueError(
+                            f"Malformed JSON in checkpoint {ckpt_file} at line {line_no}: {exc}"
+                        ) from exc
+
+                    if not isinstance(entry, dict) or not {"chunk_idx", "start_sec", "end_sec", "words"}.issubset(entry):
+                        raise ValueError(
+                            f"Invalid checkpoint entry in {ckpt_file} at line {line_no}: missing required keys."
+                        )
+
+                    c_idx = entry["chunk_idx"]
+                    if not isinstance(c_idx, int) or isinstance(c_idx, bool) or c_idx < 0 or c_idx >= len(chunks):
+                        raise ValueError(
+                            f"Checkpoint chunk_idx {c_idx} in {ckpt_file} is out of range for {len(chunks)} chunk(s)."
+                        )
+
+                    expected_chunk = chunks[c_idx]
+                    ckpt_start = float(entry["start_sec"])
+                    ckpt_end = float(entry["end_sec"])
+                    if (
+                        abs(ckpt_start - float(expected_chunk.start_sec)) > 0.05
+                        or abs(ckpt_end - float(expected_chunk.end_sec)) > 0.05
+                    ):
+                        raise ValueError(
+                            f"Checkpoint mismatch at chunk {c_idx}: checkpoint has "
+                            f"[{ckpt_start:.3f}s, {ckpt_end:.3f}s] but current audio chunk has "
+                            f"[{expected_chunk.start_sec:.3f}s, {expected_chunk.end_sec:.3f}s]."
+                        )
+
+                    completed[c_idx] = [
+                        WordTimestamp(
+                            word=str(w["word"]),
+                            start=float(w["start"]),
+                            end=float(w["end"]),
+                            score=float(w["score"]) if w.get("score") is not None else None,
+                        )
+                        for w in entry["words"]
+                    ]
+            else:
+                ckpt_file.parent.mkdir(parents=True, exist_ok=True)
+
+        total = len(chunks)
+        total_words_so_far = sum(len(wlist) for wlist in completed.values())
+        processed_chunks = 0
+
+        ckpt_handle = open(ckpt_file, "a", encoding="utf-8") if ckpt_file is not None else None
+        try:
+            with tqdm(
+                total=total,
+                desc="[ASR] Transcribing",
+                unit="chunk",
+                dynamic_ncols=True,
+                file=sys.stdout,
+            ) as pbar:
+                for chunk_idx, chunk in enumerate(chunks):
+                    if chunk_idx in completed:
+                        pbar.set_postfix({
+                            "time": f"{chunk.start_sec:.1f}s-{chunk.end_sec:.1f}s",
+                            "words": total_words_so_far,
+                            "status": "cached",
+                        })
+                        pbar.update(1)
+                        continue
+
+                    pbar.set_postfix({
+                        "time": f"{chunk.start_sec:.1f}s-{chunk.end_sec:.1f}s",
+                        "words": total_words_so_far,
+                    })
+                    chunk_words = self.transcribe_chunk(
+                        chunk.audio,
+                        sr=sr,
+                        time_offset=chunk.start_sec,
+                        initial_prompt=initial_prompt,
+                    )
+
+                    loop_info = detect_repetition_loop(chunk_words)
+                    if loop_info["is_loop"]:
+                        warn_msg = (
+                            f"[ASR] Warning: Repetition loop detected in chunk {chunk_idx} "
+                            f"[{chunk.start_sec:.2f}s, {chunk.end_sec:.2f}s] ({loop_info['reason']}). "
+                            f"Retrying once without initial prompt..."
+                        )
+                        logger.warning(warn_msg)
+                        print(warn_msg)
+
+                        retry_words = self.transcribe_chunk(
+                            chunk.audio,
+                            sr=sr,
+                            time_offset=chunk.start_sec,
+                            initial_prompt="",
+                        )
+                        retry_loop = detect_repetition_loop(retry_words)
+                        if retry_loop["is_loop"]:
+                            drop_msg = (
+                                f"[ASR] Warning: Retry still triggered repetition loop in chunk {chunk_idx} "
+                                f"[{chunk.start_sec:.2f}s, {chunk.end_sec:.2f}s] ({retry_loop['reason']}). "
+                                f"Skipping hallucinated chunk words."
+                            )
+                            logger.warning(drop_msg)
+                            print(drop_msg)
+                            chunk_words = []
+                        else:
+                            chunk_words = retry_words
+
+                    completed[chunk_idx] = chunk_words
+                    total_words_so_far += len(chunk_words)
+
+                    if ckpt_handle is not None:
+                        record = {
+                            "chunk_idx": chunk_idx,
+                            "start_sec": round(float(chunk.start_sec), 3),
+                            "end_sec": round(float(chunk.end_sec), 3),
+                            "words": [
+                                {
+                                    "word": w.word,
+                                    "start": round(float(w.start), 3),
+                                    "end": round(float(w.end), 3),
+                                    "score": round(float(w.score), 3) if w.score is not None else None,
+                                }
+                                for w in chunk_words
+                            ],
+                        }
+                        ckpt_handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                        ckpt_handle.flush()
+
+                    processed_chunks += 1
+                    if processed_chunks % 25 == 0 and torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+
+                    pbar.update(1)
+        finally:
+            if ckpt_handle is not None:
+                ckpt_handle.close()
+
+        all_words: List[WordTimestamp] = []
+        for idx in range(total):
+            all_words.extend(completed.get(idx, []))
 
         from zalia_ruta.postprocess import postprocess_words
 
         return postprocess_words(all_words)
+
+
+_LOOP_TOKEN_STRIP_RE = re.compile(r"[^\w]+", re.UNICODE)
+
+
+def detect_repetition_loop(words: List[WordTimestamp], min_words: int = 8) -> dict:
+    """
+    Detects Whisper repetition/hallucination loops in a single chunk's word output.
+
+    Returns:
+        {
+            "is_loop": bool,
+            "dup_ratio": float,
+            "max_consecutive_run": int,
+            "reason": str,
+        }
+    """
+    tokens = [
+        norm
+        for w in words
+        if (norm := _LOOP_TOKEN_STRIP_RE.sub("", w.word.lower().strip()))
+    ]
+    if not tokens:
+        return {
+            "is_loop": False,
+            "dup_ratio": 0.0,
+            "max_consecutive_run": 0,
+            "reason": "",
+        }
+
+    # 1. Longest consecutive run of the same normalized token
+    max_consecutive_run = 1
+    current_run = 1
+    for i in range(1, len(tokens)):
+        if tokens[i] == tokens[i - 1]:
+            current_run += 1
+            if current_run > max_consecutive_run:
+                max_consecutive_run = current_run
+        else:
+            current_run = 1
+
+    # 2. Duplicate ratio: 1 - (unique_tokens / total_tokens)
+    dup_ratio = round(1.0 - (len(set(tokens)) / len(tokens)), 4)
+
+    if max_consecutive_run >= 5:
+        return {
+            "is_loop": True,
+            "dup_ratio": dup_ratio,
+            "max_consecutive_run": max_consecutive_run,
+            "reason": f"consecutive single-token repetition ({max_consecutive_run}x)",
+        }
+
+    # 3. Consecutive 2-word / 3-word phrase repetition (>= 4x)
+    if len(words) >= min_words:
+        max_phrase_run = 1
+        matched_n = 0
+        for n in (2, 3):
+            if len(tokens) < n * 4:
+                continue
+            for i in range(len(tokens) - n * 4 + 1):
+                phrase = tuple(tokens[i : i + n])
+                run = 1
+                j = i + n
+                while j + n <= len(tokens) and tuple(tokens[j : j + n]) == phrase:
+                    run += 1
+                    j += n
+                if run > max_phrase_run:
+                    max_phrase_run = run
+                    matched_n = n
+        if max_phrase_run >= 4:
+            return {
+                "is_loop": True,
+                "dup_ratio": dup_ratio,
+                "max_consecutive_run": max_consecutive_run,
+                "reason": f"consecutive {matched_n}-word phrase repetition ({max_phrase_run}x)",
+            }
+
+    # 4. High duplicate token ratio on longer chunks
+    if len(words) >= max(min_words, 12) and dup_ratio >= 0.70:
+        return {
+            "is_loop": True,
+            "dup_ratio": dup_ratio,
+            "max_consecutive_run": max_consecutive_run,
+            "reason": f"high duplicate ratio ({dup_ratio:.2f})",
+        }
+
+    return {
+        "is_loop": False,
+        "dup_ratio": dup_ratio,
+        "max_consecutive_run": max_consecutive_run,
+        "reason": "",
+    }
 
 
 def acoustic_refine_words(

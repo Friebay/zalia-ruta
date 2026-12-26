@@ -15,7 +15,11 @@ if sys.stdout and hasattr(sys.stdout, "reconfigure"):
         pass
 
 from zalia_ruta.bench.draft import create_disagreement_draft
-from zalia_ruta.bench.score import compute_profanity_metrics_for_system, score_system
+from zalia_ruta.bench.score import (
+    aggregate_system_scores,
+    compute_profanity_metrics_for_system,
+    score_system,
+)
 from zalia_ruta.bench.srt_io import parse_srt, write_srt
 from zalia_ruta.bench.systems import BenchmarkRunner, KNOWN_MODELS, deserialize_words
 from zalia_ruta.bench.validate import validate_reference_file
@@ -309,24 +313,10 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
         sys_res = [r for r in results if r.system_id == sys_id]
         if not sys_res:
             continue
-        mean_wer = sum(r.wer for r in sys_res) / len(sys_res)
-        mean_cer = sum(r.cer for r in sys_res) / len(sys_res)
-        timing_list = [
-            r.timing for r in sys_res
-            if r.timing and clip_timing_audited.get(r.clip_id, True)
-        ]
-        within_50 = sum(t.within_50ms_pct for t in timing_list) / len(timing_list) if timing_list else 0.0
-        tiktok_avg = sum(t.tiktok_pct for t in timing_list) / len(timing_list) if timing_list else 0.0
-        bleed = sum(t.pause_bleed_pct for t in timing_list) / len(timing_list) if timing_list else 0.0
-        system_aggregates[sys_id] = {
-            "clips": len(sys_res),
-            "audited_clips": len(timing_list),
-            "wer": mean_wer,
-            "cer": mean_cer,
-            "within_50": within_50,
-            "tiktok": tiktok_avg,
-            "bleed": bleed,
-        }
+        system_aggregates[sys_id] = aggregate_system_scores(
+            sys_res,
+            clip_timing_audited=clip_timing_audited,
+        )
 
         # Efficiency metrics
         sys_metrics = runner.load_metrics(sys_id)
@@ -347,16 +337,39 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
 
     # Print Executive Summary table
     click.echo("\n============================== Benchmark Executive Summary ==============================")
-    sum_headers = ["System", "Clips", "Macro WER%", "Macro CER%", "≤50ms Precision*", "TikTok%*", "Pause Bleed%*", "RTF", "Speed", "Peak VRAM"]
-    click.echo("{:<26} {:>6} {:>12} {:>12} {:>18} {:>10} {:>15} {:>8} {:>8} {:>11}".format(*sum_headers))
-    click.echo("-" * 133)
+    sum_headers = [
+        "System",
+        "Clips",
+        "Macro WER%",
+        "Macro CER%",
+        "Macro ≤50ms*",
+        "Micro ≤50ms*",
+        "Macro TikTok%*",
+        "Micro TikTok%*",
+        "Pause Bleed%*",
+        "RTF",
+        "Speed",
+        "Peak VRAM",
+    ]
+    click.echo("{:<26} {:>6} {:>12} {:>12} {:>14} {:>14} {:>15} {:>15} {:>15} {:>8} {:>8} {:>11}".format(*sum_headers))
+    click.echo("-" * 167)
     for sys_id, agg in system_aggregates.items():
-        click.echo("{:<26} {:>6} {:>11.2f}% {:>11.2f}% {:>17.1f}% {:>9.1f}% {:>14.1f}% {:>8} {:>8} {:>11}".format(
-            sys_id, agg["clips"], agg["wer"], agg["cer"], agg["within_50"], agg["tiktok"], agg["bleed"],
-            agg["rtf"], agg["speed"], agg["vram"]
+        click.echo("{:<26} {:>6} {:>11.2f}% {:>11.2f}% {:>13.1f}% {:>13.1f}% {:>14.1f}% {:>14.1f}% {:>14.1f}% {:>8} {:>8} {:>11}".format(
+            sys_id,
+            agg["clips"],
+            agg["wer"],
+            agg["cer"],
+            agg["within_50"],
+            agg["micro_within_50"],
+            agg["tiktok"],
+            agg["micro_tiktok"],
+            agg["bleed"],
+            agg["rtf"],
+            agg["speed"],
+            agg["vram"],
         ))
-    click.echo("-" * 133)
-    click.echo("*Timing metrics computed strictly across human-audited clips (excluding timing_audited=False). TikTok%: start in [-100, +60]ms and end in [-50, +150]ms.")
+    click.echo("-" * 167)
+    click.echo("*Timing metrics computed strictly across human-audited clips (excluding timing_audited=False). Micro metrics are word-weighted across all matched words in audited clips. TikTok%: start in [-100, +60]ms and end in [-50, +150]ms.")
 
     # Profanity Censorship Leaderboard (Swear Word Catch Rate)
     prof_headers = ["System", "Caught / Total", "Missed", "False Alarm", "Recall% (Catch Rate)", "Precision%", "F1%"]
@@ -393,9 +406,9 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
     ]
     for sys_id, agg in system_aggregates.items():
         report_lines.append(
-            f"| {sys_id} | {agg['clips']} | {agg['wer']:.2f}% | {agg['cer']:.2f}% | {agg['within_50']:.1f}% | {agg['tiktok']:.1f}% | {agg['bleed']:.1f}% | {agg['rtf']} | {agg['speed']} | {agg['vram']} |"
+            f"| {sys_id} | {agg['clips']} | {agg['wer']:.2f}% | {agg['cer']:.2f}% | {agg['within_50']:.1f}% | {agg['micro_within_50']:.1f}% | {agg['tiktok']:.1f}% | {agg['micro_tiktok']:.1f}% | {agg['bleed']:.1f}% | {agg['rtf']} | {agg['speed']} | {agg['vram']} |"
         )
-    report_lines.append("\n> \\*Timing precision, TikTok%, and pause bleed metrics are evaluated exclusively on human-audited clips (`timing_audited: true`). `TikTok%` measures words with start error in `[-100, +60] ms` and end error in `[-50, +150] ms` (tolerates slight early starts and longer holds; penalizes early pops and early vanishes). Clips marked `timing_audited: false` are evaluated for WER%/CER% only to prevent circular ground-truth bias.\n")
+    report_lines.append("\n> \\*Timing precision, TikTok%, and pause bleed metrics are evaluated exclusively on human-audited clips (`timing_audited: true`). `Micro ≤50ms*` and `Micro TikTok%*` are word-weighted across all matched words in timing-audited clips; `Macro` averages equally per clip. `TikTok%` measures words with start error in `[-100, +60] ms` and end error in `[-50, +150] ms` (tolerates slight early starts and longer holds; penalizes early pops and early vanishes). Clips marked `timing_audited: false` are evaluated for WER%/CER% only to prevent circular ground-truth bias.\n")
 
     report_lines.append("## Profanity Censorship Leaderboard (Swear Word Catch Rate)\n")
     report_lines.append(f"| {' | '.join(prof_headers)} |")
