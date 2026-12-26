@@ -133,7 +133,7 @@ class ProfanityDetector:
         """
         raw_intervals: List[BleepInterval] = []
 
-        for wt in words:
+        for wt in sorted(words, key=lambda w: (float(w.start), float(w.end))):
             if self.is_profanity(wt.word):
                 start = max(0.0, wt.start - self.pad_start_s)
                 end = wt.end + self.pad_end_s

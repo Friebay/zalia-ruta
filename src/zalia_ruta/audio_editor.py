@@ -48,7 +48,6 @@ def apply_bleep_intervals(
 
     audio, sr = sf.read(str(input_wav_path), dtype="float32")
     is_multichannel = audio.ndim > 1
-    num_channels = audio.shape[1] if is_multichannel else 1
     total_samples = len(audio)
 
     fade_samples = max(1, int((fade_ms / 1000.0) * sr))
@@ -77,13 +76,15 @@ def apply_bleep_intervals(
 
             if is_multichannel:
                 audio[start_idx : start_idx + curr_fade] *= audio_fade_out[:, None]
+                audio[start_idx + curr_fade : end_idx - curr_fade] = 0.0
                 audio[end_idx - curr_fade : end_idx] *= audio_fade_in[:, None]
-                # Insert tone across all channels
-                audio[start_idx:end_idx] = tone[:, None]
+                # Mix tone across all channels without overwriting faded edges
+                audio[start_idx:end_idx] += tone[:, None]
             else:
                 audio[start_idx : start_idx + curr_fade] *= audio_fade_out
+                audio[start_idx + curr_fade : end_idx - curr_fade] = 0.0
                 audio[end_idx - curr_fade : end_idx] *= audio_fade_in
-                audio[start_idx:end_idx] = tone
+                audio[start_idx:end_idx] += tone
         else:
             if is_multichannel:
                 audio[start_idx:end_idx] = tone[:, None]

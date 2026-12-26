@@ -10,7 +10,8 @@
 
 ---
 
-## Current Baseline (170 Clips, 6 560 Words, 417 GT Profanities)
+## Historical Baseline Snapshot (170 Clips, 6 560 Words, 417 GT Profanities)
+*(See [benchmark/reports/results.md](benchmark/reports/results.md) for current 203-clip numbers; `benchmark/manifest.json` now tracks 240 total entries = 203 scored + 2 audited `np_*` + 35 fenced `draft: true` clips.)*
 
 | Metric / System | `paprika_ct2_fp16_acoustic` | `paprika_ct2_acoustic` | `upelis_acoustic` |
 |---|---:|---:|---:|
@@ -148,9 +149,9 @@ Do **Phase 0 (Baseline Audit & Clean-Speech Guard)** first, then **Phase 1 (Prio
     - ~8–12 high-profanity social clips from the 38 unaudited additions (`driveris_*`, `klajumas_01`, `lukasdaah_*`, `veltiepatys_*`)
     - ~7–13 new podcast clips (fast turns + clean banter)
   - Export paired `.wav` + `.TextGrid` (`Etalonas`, `MMS_Refined`, `Acoustic_Refined` tiers).
-- [ ] **P2-3.3 — Human Praat boundary adjustment & re-import:**
-  - Human adjusts boundaries on `Acoustic_Refined` (or `Etalonas`) tier and saves `praat_samples/<clip_id>_adjusted.TextGrid`.
-  - Agent imports via `uv run python scripts/import_praat_textgrid.py --clip <clip_id> --tier Acoustic_Refined`, flips `"timing_audited": true` in [`benchmark/manifest.json`](benchmark/manifest.json), and adds the clip IDs to `PRAAT_AUDITED_CLIPS` in [`scripts/export_hf_dataset.py`](scripts/export_hf_dataset.py).
+- [ ] **P2-3.3 — Human Praat / Boundary Editor adjustment & re-import:**
+  - Human adjusts boundaries on `Acoustic_Refined` (or `Etalonas`) tier in Praat and saves `praat_samples/<clip_id>_adjusted.TextGrid` (or uses the local web tool `uv run python scripts/boundary_editor.py`, which writes validated SRTs and updates `timing_audited: true` directly).
+  - Agent imports Praat files via `uv run python scripts/import_praat_textgrid.py --clip <clip_id> --tier Acoustic_Refined --mark-audited`, and adds the clip IDs to `PRAAT_AUDITED_CLIPS` in [`scripts/export_hf_dataset.py`](scripts/export_hf_dataset.py).
 
 ---
 

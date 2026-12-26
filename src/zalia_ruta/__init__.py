@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from zalia-ruta!")
+"""Lithuanian speech transcription, MMS forced alignment, automated profanity bleeping, and ASR benchmark suite."""

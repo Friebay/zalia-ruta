@@ -2,7 +2,7 @@ from pathlib import Path
 from typing import List, Optional
 
 from zalia_ruta.asr import WordTimestamp
-from zalia_ruta.profanity import BleepInterval, clean_token
+from zalia_ruta.profanity import clean_token
 
 
 def format_srt_timestamp(seconds: float) -> str:

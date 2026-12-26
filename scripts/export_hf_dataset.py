@@ -29,6 +29,7 @@ import click
 import soundfile as sf
 
 from zalia_ruta.bench.srt_io import parse_srt
+from zalia_ruta.bench.validate import is_draft_clip
 from zalia_ruta.profanity import ProfanityDetector
 
 
@@ -143,7 +144,7 @@ def normalize_transcript(text: str) -> str:
     return " ".join(norm_tokens)
 
 
-DATASET_CARD_TEMPLATE = """---
+DATASET_CARD_TEMPLATE = r"""---
 language:
 - lt
 license: cc-by-nc-4.0
@@ -284,7 +285,7 @@ print(f"Įrašai su keiksmažodžiais: {len(profane_clips)} / {len(dataset)}")
 """
 
 
-def load_and_validate_records() -> List[Dict[str, Any]]:
+def load_and_validate_records(include_drafts: bool = False) -> List[Dict[str, Any]]:
     """Loads manifest and cross-verifies audio files, SRT references, and profanity tags."""
     manifest_file = BENCH_DIR / "manifest.json"
     if not manifest_file.exists():
@@ -296,6 +297,8 @@ def load_and_validate_records() -> List[Dict[str, Any]]:
     detector = ProfanityDetector()
 
     for c in clips:
+        if not include_drafts and is_draft_clip(c):
+            continue
         cid = c["id"]
         wav_path = BENCH_DIR / "audio" / f"{cid}.wav"
         srt_path = BENCH_DIR / "references" / f"{cid}.srt"
@@ -309,7 +312,7 @@ def load_and_validate_records() -> List[Dict[str, Any]]:
         duration = round(info.duration, 3)
 
         cues = parse_srt(srt_path.read_text(encoding="utf-8-sig"))
-        is_praat_audited = (cid in PRAAT_AUDITED_CLIPS) or (c.get("timing_audited") is True)
+        is_praat_audited = (cid in PRAAT_AUDITED_CLIPS) or bool(c.get("timing_audited", True))
 
         spoken_tokens = []
         words_list = []
@@ -384,16 +387,23 @@ def load_and_validate_records() -> List[Dict[str, Any]]:
     default=None,
     help="Hugging Face API token (defaults to HF_TOKEN environment variable).",
 )
+@click.option(
+    "--include-drafts",
+    is_flag=True,
+    default=False,
+    help="Include unreviewed draft clips in export.",
+)
 def export_dataset(
     output_dir: Path,
     push: bool,
     repo_id: str,
     private: bool,
     token: Optional[str],
+    include_drafts: bool,
 ):
-    """Packages the 170-clip benchmark dataset for Hugging Face and optionally pushes to the Hub."""
+    """Packages the benchmark dataset for Hugging Face and optionally pushes to the Hub."""
     click.echo(f"Validating and preparing dataset from {BENCH_DIR}...")
-    records = load_and_validate_records()
+    records = load_and_validate_records(include_drafts=include_drafts)
     praat_count = sum(1 for r in records if r["alignment_tier"] == "human_praat_audited")
     profane_count = sum(1 for r in records if r["contains_profanity"])
     click.echo(f"Loaded {len(records)} clips ({praat_count} human Praat-audited, {profane_count} with profanity).")

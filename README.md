@@ -9,9 +9,9 @@ Automatizuotas vaizdo ir garso įrašų necenzūrinės leksikos cenzūravimo (i�
 ## Pagrindinės savybės
 
 1. **0 % vaizdo kokybės praradimas**: Naudojamas tiesioginis FFmpeg srauto kopijavimas (`-c:v copy`), todėl vaizdo įrašas neperkoduojamas, neprarandama kokybė ir negaištamas laikas.
-2. **Specializuotas lietuvių kalbos ASR**: Veikia su `kristijonas/paprika-whisper-lt-v3` modeliu NVIDIA CUDA aplinkoje (`float16`), pasiekiančiu ~3,5 % vidutinį WER lietuvių šnekai.
+2. **Specializuotas lietuvių kalbos ASR**: Veikia su `kristijonas/paprika-whisper-lt-v3` modeliu NVIDIA CUDA aplinkoje (`faster-whisper` CT2 INT8_FP16 pagal nutylėjimą: **15.72% Macro WER / 14.25% Micro WER**, **37x** realaus laiko greitis 203 įrašų etalone).
 3. **MMS priverstinio lygiavimo tikslumas**: Naudojamas `torchaudio.pipelines.MMS_FA`, kuris pašalina pauzių užgriebimą (tylos pauzių perteklinį bleepinimą sumažina nuo 35 %–100 % iki **0 %–2 %**), užtikrindamas, kad garsinis signalas pasibaigtų tiksliai kartu su ištartu žodžiu.
-4. **Išmanus skaidymas pagal akustines pauzes**: Ilgi garso įrašai automatiškai karpomi ties natūraliais energijos minimumais (20,0 s – 29,0 s intervalais), taip išvengiama CTC lygiavimo poslinkių, o VRAM naudojimas išlieka mažesnis nei 50 MB bet kokio ilgio vaizdo įrašams.
+4. **Išmanus skaidymas pagal akustines pauzes ir žemas VRAM**: Ilgi garso įrašai automatiškai karpomi ties natūraliais energijos minimumais (20,0 s – 29,0 s intervalais), o `<= 6 GB` VRAM vaizdo plokštėse automatiškai įjungiamas dviejų fazių (Whisper → unload → MMS) vykdymas (~2.1 GB piko VRAM).
 5. **Linksnių ir žargono atpažinimo variklis**:
    - Diakritikams nejautri paieška (`NFKD` normalizavimas), atpažįstanti tokias šaknis kaip `blėt`, `blet`, `bliat`, `buliot`, `šūdas` ir kt.
    - Dūrinių ir priesagų aptikimas (pvz., `sukanachų`).
@@ -38,7 +38,7 @@ cd zalia-ruta
 # Sinchronizuokite aplinką su fiksuotomis CUDA PyTorch priklausomybėmis
 uv sync
 
-# Pasirinktinai: įtraukite testavimo (benchmark) priklausomybes (jiwer, rapidfuzz)
+# Pasirinktinai: įtraukite testavimo (benchmark) priklausomybes (datasets, jiwer, onnx-asr)
 uv sync --extra bench
 ```
 
@@ -85,7 +85,13 @@ Parametrai:
   --pad-end FLOAT                 Apsauginis laiko tarpas sekundėmis po keiksmažodžio pabaigos. [numatyta: 0.04]
   --device [cuda|cpu]             Prietaisas „Whisper“ modeliui vykdyti. [numatyta: automatiškai nustatoma]
   --backend [transformers|faster-whisper|auto]
-                                  ASR vykdymo variklis (`faster-whisper` CT2 INT8_FP16 pasiekia 37x greitį ir geriausią vietinį WER).
+                                  ASR vykdymo variklis (`auto` pagal nutylėjimą pasirenka `faster-whisper` CT2 INT8_FP16: 37x greitis, ~2.1 GB VRAM, 15.72% Macro WER).
+  --model TEXT                    Pasirinktinis modelio kelias arba Hugging Face ID. [numatyta: paprika-whisper-lt-v3]
+  --highlight-clips INTEGER       Iškirpti Top N ~1 min. atkarpų su didžiausiu keiksmažodžių tankiu (MP4 + WAV + SRT).
+  --two-pass / --no-two-pass      Vykdyti Whisper ir MMS lygiavimą atskiromis fazėmis (automatiškai įjungiama `<= 6 GB` VRAM GPU).
+  --initial-prompt TEXT           Pasirinktinis pradinis raginimas „Whisper“ dekoderiui (numatyta: išjungta, kad sutaptų su `zalia-bench`).
+  --use-default-prompt            Įjungti numatytąjį lietuviško žargono ir keiksmažodžių raginimą.
+  --no-prompt                     Visiškai išjungti pradinį „Whisper“ raginimą.
   --mms-align / --no-mms-align    Naudoti MMS priverstinį lygiavimą + Acoustic Refiner v2 ribų tikslumui. [numatyta: mms-align]
   --export-srt / --no-export-srt  Eksportuoti atskirą .srt subtitrų failą. [numatyta: export-srt]
   --export-json FILE              Eksportuoti suderintus žodžių laikus kaip plokščią UTF-8 JSON sąrašą (`word`, `start`, `end`, `score`).
@@ -132,7 +138,7 @@ Saugykloje yra empirinis šnekos atpažinimo etalonas, vertinantis lietuvių kal
 
 Duomenų rinkinys viešai pasiekiamas „Hugging Face“ platformoje: [**Frararo/zalia-ruta-bench-lt**](https://huggingface.co/datasets/Frararo/zalia-ruta-bench-lt).
 
-### Oficiali lyderių lentelė (170 įrašų)
+### Istorinė oficiali lyderių lentelė (170 įrašų)
 
 | Vieta | Modelis | Modelio tipas | Mikro WER% (visas korpusas) | Makro WER% | Mikro CER% | WER (be diakritikų) | RTF | Greitis | Aparatinė įranga |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |

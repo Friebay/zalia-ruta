@@ -433,6 +433,61 @@ def test_bench_cli_score_renders_micro_and_macro_columns(tmp_path, monkeypatch):
     assert "50.0%" in report_md
 
 
+def test_is_draft_clip_and_score_skips_drafts_by_default(tmp_path, monkeypatch):
+    import json
+    from click.testing import CliRunner
+    from zalia_ruta.bench import cli as bench_cli
+    from zalia_ruta.bench.srt_io import write_srt
+    from zalia_ruta.bench.validate import is_draft_clip
+
+    assert is_draft_clip({"id": "a", "draft": True}) is True
+    assert is_draft_clip({"id": "b", "notes": "[DRAFT - needs human review]"}) is True
+    assert is_draft_clip({"id": "c", "notes": "audited"}) is False
+
+    bench_dir = tmp_path / "benchmark"
+    refs_dir = bench_dir / "references"
+    hyp_dir = bench_dir / "hyp" / "paprika_acoustic"
+    refs_dir.mkdir(parents=True)
+    hyp_dir.mkdir(parents=True)
+
+    manifest = {
+        "clips": [
+            {"id": "c_real", "file": "c_real.mp4", "timing_audited": True},
+            {"id": "c_draft", "file": "c_draft.mp4", "timing_audited": False, "draft": True, "notes": "[DRAFT]"},
+        ]
+    }
+    manifest_path = bench_dir / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    write_srt([Cue(index=1, start=1.0, end=1.4, text="labas")], refs_dir / "c_real.srt")
+    write_srt([Cue(index=1, start=1.0, end=1.4, text="blet")], refs_dir / "c_draft.srt")
+
+    (hyp_dir / "c_real.json").write_text(
+        json.dumps([{"word": "labas", "start": 1.0, "end": 1.4, "score": 0.9}]),
+        encoding="utf-8",
+    )
+    (hyp_dir / "c_draft.json").write_text(
+        json.dumps([{"word": "blet", "start": 1.0, "end": 1.4, "score": 0.9}]),
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(bench_cli, "BENCH_DIR", bench_dir)
+    monkeypatch.setattr(bench_cli, "MANIFEST_PATH", manifest_path)
+
+    runner = CliRunner()
+    res_default = runner.invoke(bench_cli.main, ["score", "--system", "paprika_acoustic"])
+    assert res_default.exit_code == 0, res_default.output
+    assert "Skipping 1 draft clip(s)" in res_default.output
+    assert "c_real" in res_default.output
+    assert "c_draft" not in res_default.output
+    assert "0/0" in res_default.output  # profanity GT from draft excluded
+
+    res_inc = runner.invoke(bench_cli.main, ["score", "--system", "paprika_acoustic", "--include-drafts"])
+    assert res_inc.exit_code == 0, res_inc.output
+    assert "c_draft" in res_inc.output
+    assert "1/1" in res_inc.output
+
+
 
 
 

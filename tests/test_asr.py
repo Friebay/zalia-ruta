@@ -129,7 +129,7 @@ def test_lithuanian_asr_backend_resolution():
         asr = LithuanianASR(model_id=str(ct2_path), device="cpu", backend="auto", use_mms_align=False)
         assert asr.effective_backend == "faster-whisper"
         assert asr.compute_type == "int8"
-        assert asr.initial_prompt == DEFAULT_INITIAL_PROMPT
+        assert asr.initial_prompt is None
 
         # Custom prompt
         asr_custom = LithuanianASR(model_id=str(ct2_path), device="cpu", backend="auto", use_mms_align=False, initial_prompt="blet nachui")
@@ -542,6 +542,158 @@ def test_two_pass_checkpoint_resume_legacy_pass1_and_pass2(tmp_path, monkeypatch
     assert w_log == []
     assert a_log == [1, 2]
     assert [w.word for w in res_p2] == ["aligned0", "aligned1", "aligned2"]
+
+
+def test_two_pass_multi_call_reloads_whisper_cleanly(monkeypatch):
+    from types import SimpleNamespace
+    import zalia_ruta.asr as asr_mod
+    from zalia_ruta.asr import LithuanianASR
+    from zalia_ruta.chunker import AudioChunk
+
+    load_count = 0
+    unload_count = 0
+    aligner_count = 0
+
+    class FakeFWModel:
+        def __init__(self):
+            self.model = SimpleNamespace(unload_model=self._unload)
+
+        def _unload(self):
+            nonlocal unload_count
+            unload_count += 1
+
+        def transcribe(self, audio, **kwargs):
+            seg = SimpleNamespace(
+                words=[SimpleNamespace(word="labas", start=0.1, end=0.5, probability=0.9)]
+            )
+            return [seg], SimpleNamespace()
+
+    class FakeMMSAligner:
+        def __init__(self, device=None):
+            nonlocal aligner_count
+            aligner_count += 1
+            self.model = object()
+
+        def align(self, audio, words, sr=16000, time_offset=0.0):
+            return words
+
+    monkeypatch.setattr(asr_mod, "MMSWordAligner", FakeMMSAligner)
+    monkeypatch.setattr(
+        "zalia_ruta.acoustic_refiner.refine_word_boundaries",
+        lambda audio, words, sr=16000: words,
+    )
+
+    asr = object.__new__(LithuanianASR)
+    asr.model_id = "fake-ct2"
+    asr.device = "cpu"
+    asr.effective_backend = "faster-whisper"
+    asr.use_mms_align = True
+    asr.two_pass = True
+    asr.initial_prompt = None
+    asr._aligner = None
+    asr._fw_model = None
+    asr.pipe = None
+    asr.model = None
+    asr._prompt_ids_tensor = None
+
+    def fake_load_whisper():
+        nonlocal load_count
+        load_count += 1
+        asr._fw_model = FakeFWModel()
+
+    asr._load_whisper = fake_load_whisper
+
+    chunks = [
+        AudioChunk(0, 0, 16000, 0.0, 1.0, 1.0, np.zeros(16000, dtype=np.float32)),
+    ]
+
+    # Call 1: loads Whisper, transcribes, unloads Whisper, loads MMS, aligns, unloads MMS
+    res1 = asr.transcribe_chunks(chunks, sr=16000)
+    assert [w.word for w in res1] == ["labas"]
+    assert asr._fw_model is None
+    assert asr._aligner is None
+    assert (load_count, unload_count, aligner_count) == (1, 1, 1)
+
+    # Call 2: must auto-reload Whisper via _ensure_whisper_loaded() instead of crashing
+    res2 = asr.transcribe_chunks(chunks, sr=16000)
+    assert [w.word for w in res2] == ["labas"]
+    assert asr._fw_model is None
+    assert asr._aligner is None
+    assert (load_count, unload_count, aligner_count) == (2, 2, 2)
+
+
+def test_mms_aligner_raises_on_str_failure_instead_of_dummy_timestamps():
+    aligner = object.__new__(MMSWordAligner)
+    aligner.device = "cpu"
+    aligner.tokenizer = lambda words: [[1] for _ in words]
+    aligner.aligner = lambda emission, tokens: (_ for _ in ()).throw(RuntimeError("CUDA out of memory"))
+    aligner.model = lambda wav: (torch.zeros((1, max(1, wav.size(1) // 320), 28)), None)
+
+    audio = np.zeros(16000, dtype=np.float32)
+
+    # Plain string transcript (no fallback timestamps) must fail loudly
+    with pytest.raises(RuntimeError, match="MMS forced alignment failed"):
+        aligner.align(audio, ["labas", "rytas"], sr=16000)
+
+    # Non-alignable-only plain string transcript must also fail loudly
+    with pytest.raises(RuntimeError, match="no alignable characters"):
+        aligner.align(audio, ["123", "???"], sr=16000)
+
+    # WordTimestamp inputs (from Whisper) still fall back safely to original timestamps
+    wt_in = [WordTimestamp("labas", 0.2, 0.5), WordTimestamp("rytas", 0.6, 0.9)]
+    wt_out = aligner.align(audio, wt_in, sr=16000)
+    assert [(w.start, w.end) for w in wt_out] == [(0.2, 0.5), (0.6, 0.9)]
+
+
+def test_mms_aligner_windowed_emissions_long_audio():
+    aligner = object.__new__(MMSWordAligner)
+    aligner.device = "cpu"
+
+    seen_window_lengths = []
+
+    def fake_model(wav_tensor):
+        n_samp = wav_tensor.size(1)
+        seen_window_lengths.append(n_samp)
+        # 50 Hz emissions: 1 frame per 320 samples
+        n_frames = max(1, n_samp // 320)
+        return torch.zeros((1, n_frames, 28), dtype=torch.float32), None
+
+    aligner.model = fake_model
+
+    # 65 seconds at 16 kHz with 30s windows + 2s context -> 3 bounded GPU windows
+    sr = 16000
+    long_wav = torch.zeros((1, 65 * sr), dtype=torch.float32)
+    emissions = aligner._compute_emissions(long_wav, sr=sr, max_window_s=30.0, context_s=2.0)
+
+    assert len(seen_window_lengths) == 3
+    # No single GPU call exceeds (30s + 2*2s) = 34s of samples
+    assert max(seen_window_lengths) <= 34 * sr
+    # Stitched frame count matches ~65s * 50 Hz = 3250 frames
+    assert abs(emissions.size(0) - 3250) <= 5
+
+
+def test_mms_aligner_interpolates_unaligned_str_tokens():
+    from types import SimpleNamespace
+
+    aligner = object.__new__(MMSWordAligner)
+    aligner.device = "cpu"
+    aligner.tokenizer = lambda words: [[1] for _ in words]
+    # 10s audio at 16 kHz -> 500 frames (50 Hz). Place "labas" at frames 50..100 (1.0s..2.0s)
+    # and "rytas" at frames 200..250 (4.0s..5.0s).
+    aligner.model = lambda wav: (torch.zeros((1, wav.size(1) // 320, 28)), None)
+    aligner.aligner = lambda emission, tokens: [
+        [SimpleNamespace(start=50, end=100)],
+        [SimpleNamespace(start=200, end=250)],
+    ]
+
+    audio = np.zeros(16000 * 10, dtype=np.float32)
+    out = aligner.align(audio, ["labas", "123", "rytas"], sr=16000)
+
+    assert [w.word for w in out] == ["labas", "123", "rytas"]
+    assert (out[0].start, out[0].end) == (1.0, 2.0)
+    assert (out[2].start, out[2].end) == (4.0, 5.0)
+    # "123" must be interpolated between 2.0s and 4.0s, not stuck at 0.0s-0.3s
+    assert 2.0 <= out[1].start < out[1].end <= 4.0
 
 
 

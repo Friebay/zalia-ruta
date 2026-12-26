@@ -86,7 +86,14 @@ def burn_comparison_video(
 
     try:
         import os
-        ass_filter_path = os.path.relpath(temp_ass.resolve()).replace("\\", "/")
+
+        try:
+            ass_filter_path = os.path.relpath(temp_ass.resolve())
+        except ValueError:
+            ass_filter_path = str(temp_ass.resolve())
+        ass_filter_path = ass_filter_path.replace("\\", "/")
+        for ch in (":", "'", "[", "]", ",", ";"):
+            ass_filter_path = ass_filter_path.replace(ch, f"\\{ch}")
 
         cmd = [
             "ffmpeg",
@@ -105,7 +112,7 @@ def burn_comparison_video(
             "copy",
             str(output_path),
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if res.returncode != 0:
             raise RuntimeError(f"FFmpeg burning failed (code {res.returncode}):\n{res.stderr[-1000:]}")
     finally:

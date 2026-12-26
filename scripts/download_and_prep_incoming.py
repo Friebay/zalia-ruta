@@ -292,12 +292,12 @@ def download_video(cid: str, url: str) -> Path:
 
     print(f"[{cid}] Downloading from {url}...")
     cmd = [
-        "uv", "run", "yt-dlp",
+        "yt-dlp",
         "--no-playlist",
         "-o", out_tmpl,
         url
     ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if res.returncode != 0:
         print(f"[{cid}] ERROR downloading: {res.stderr}")
         return None
@@ -319,7 +319,7 @@ def trim_and_extract_audio(cid: str, video_path: Path, start: float, end: float)
         cmd += ["-t", str(dur)]
     cmd += ["-vn", "-acodec", "pcm_s16le", "-ar", "16000", "-ac", "1", str(wav_out)]
 
-    res = subprocess.run(cmd, capture_output=True, text=True)
+    res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if res.returncode != 0:
         print(f"[{cid}] ffmpeg error: {res.stderr}")
         return None

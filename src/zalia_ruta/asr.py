@@ -102,18 +102,82 @@ class MMSWordAligner:
         self.model = self.bundle.get_model(with_star=False).to(self.device)
         self.model.eval()
 
+    def _compute_emissions(
+        self,
+        wav_tensor: torch.Tensor,
+        sr: int = 16000,
+        max_window_s: float = 30.0,
+        context_s: float = 2.0,
+    ) -> torch.Tensor:
+        """
+        Computes frame-level CTC emissions on CPU from a (1, num_samples) waveform tensor.
+        For audio longer than `max_window_s`, runs sliding GPU windows with `context_s`
+        acoustic padding on each side and stitches trimmed CPU emissions so peak VRAM
+        stays bounded on <=4 GB GPUs regardless of total audio length.
+        """
+        num_samples = wav_tensor.size(1)
+        max_window_samples = max(1, int(round(max_window_s * sr)))
+
+        if num_samples <= max_window_samples:
+            gpu_wav = wav_tensor.to(self.device)
+            with torch.inference_mode():
+                emission, _ = self.model(gpu_wav)
+            return emission[0].cpu()
+
+        context_samples = max(0, int(round(context_s * sr)))
+        emission_parts: List[torch.Tensor] = []
+
+        for core_start in range(0, num_samples, max_window_samples):
+            core_end = min(num_samples, core_start + max_window_samples)
+            win_start = max(0, core_start - context_samples)
+            win_end = min(num_samples, core_end + context_samples)
+
+            win_tensor = wav_tensor[:, win_start:win_end].to(self.device)
+            with torch.inference_mode():
+                win_emission, _ = self.model(win_tensor)
+
+            win_emission_cpu = win_emission[0].cpu()
+            del win_tensor, win_emission
+            if self.device == "cuda" and torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
+            win_len = win_end - win_start
+            n_frames = win_emission_cpu.size(0)
+            f_start = int(round((core_start - win_start) * n_frames / win_len))
+            f_end = int(round((core_end - win_start) * n_frames / win_len))
+            f_start = max(0, min(n_frames - 1, f_start))
+            f_end = max(f_start + 1, min(n_frames, f_end))
+            emission_parts.append(win_emission_cpu[f_start:f_end])
+
+        return torch.cat(emission_parts, dim=0)
+
     def align(
         self,
         audio: Union[np.ndarray, torch.Tensor],
         words: Union[List[WordTimestamp], List[str]],
         sr: int = 16000,
         time_offset: float = 0.0,
+        raise_on_error: Optional[bool] = None,
+        max_window_s: float = 30.0,
     ) -> List[WordTimestamp]:
         """
         Aligns words onto audio and returns WordTimestamp list with precision start and end times.
-        If alignment fails or tokens cannot be extracted, falls back to original timestamps.
+
+        For WordTimestamp inputs (e.g. from Whisper), `raise_on_error` defaults to False so
+        rare CTC errors fall back to existing Whisper timestamps.
+        For plain `str` inputs (e.g. `--transcript` with no prior timestamps), `raise_on_error`
+        defaults to True so OOM or alignment failures raise RuntimeError instead of silently
+        returning dummy 0.0s-0.3s timestamps.
         """
-        if not words or len(audio) == 0:
+        if not words:
+            return []
+
+        has_fallback_timestamps = all(isinstance(w, WordTimestamp) for w in words)
+        should_raise = (not has_fallback_timestamps) if raise_on_error is None else bool(raise_on_error)
+
+        if len(audio) == 0:
+            if should_raise:
+                raise RuntimeError("MMS forced alignment failed: audio is empty.")
             return [
                 w if isinstance(w, WordTimestamp) else WordTimestamp(word=str(w), start=round(time_offset, 3), end=round(time_offset + 0.3, 3))
                 for w in words
@@ -136,6 +200,8 @@ class MMSWordAligner:
                 cleaned_words.append(cw)
 
         if not cleaned_words:
+            if should_raise:
+                raise RuntimeError("MMS forced alignment failed: no alignable characters found in transcript.")
             return results
 
         try:
@@ -151,24 +217,22 @@ class MMSWordAligner:
                     if wav_tensor.shape[0] > 1 and wav_tensor.shape[1] == 1:
                         wav_tensor = wav_tensor.transpose(0, 1)
                 else:
+                    if should_raise:
+                        raise ValueError(f"Unsupported audio array shape: {audio.shape}")
                     return results
             else:
                 wav_tensor = audio
                 if wav_tensor.ndim == 1:
                     wav_tensor = wav_tensor.unsqueeze(0)
 
-            wav_tensor = wav_tensor.to(self.device)
-
-            with torch.inference_mode():
-                emission, _ = self.model(wav_tensor)
-
-            emission = emission[0].cpu()  # (T, num_tokens)
+            emission = self._compute_emissions(wav_tensor, sr=sr, max_window_s=max_window_s)
             spans_list = self.aligner(emission, tokens)
 
             num_samples = wav_tensor.size(1)
             num_frames = emission.size(0)
             ratio = num_samples / num_frames
 
+            aligned_mask = [False] * len(results)
             for orig_idx, span in zip(valid_indices, spans_list):
                 if not span:
                     continue
@@ -184,8 +248,32 @@ class MMSWordAligner:
 
                 results[orig_idx].start = round(float(start_sec), 3)
                 results[orig_idx].end = round(float(end_sec), 3)
+                aligned_mask[orig_idx] = True
+
+            # For plain-text inputs without prior timestamps, place unaligned tokens
+            # (e.g. digits like "123") between neighboring aligned words rather than at 0.0s.
+            if not has_fallback_timestamps and not all(aligned_mask):
+                total_end = round(time_offset + (num_samples / sr), 3)
+                n_res = len(results)
+                for idx in range(n_res):
+                    if aligned_mask[idx]:
+                        continue
+                    prev_t = next((results[j].end for j in range(idx - 1, -1, -1) if aligned_mask[j]), round(time_offset, 3))
+                    next_t = next((results[j].start for j in range(idx + 1, n_res) if aligned_mask[j]), total_end)
+                    if next_t <= prev_t:
+                        s_val = prev_t
+                        e_val = round(prev_t + 0.05, 3)
+                    else:
+                        s_val = round(prev_t, 3)
+                        e_val = round(min(next_t, prev_t + 0.3), 3)
+                        if e_val <= s_val:
+                            e_val = round(s_val + 0.05, 3)
+                    results[idx].start = s_val
+                    results[idx].end = e_val
 
         except Exception as exc:
+            if should_raise:
+                raise RuntimeError(f"MMS forced alignment failed: {exc}") from exc
             print(f"[ASR] MMS alignment fallback triggered: {exc}")
 
         return results
@@ -238,7 +326,7 @@ class LithuanianASR:
         use_mms_align: bool = True,
         backend: str = "auto",
         compute_type: Optional[str] = None,
-        initial_prompt: Optional[str] = DEFAULT_INITIAL_PROMPT,
+        initial_prompt: Optional[str] = None,
         two_pass: Optional[bool] = None,
     ):
         self.model_id = str(model_id)
@@ -251,6 +339,8 @@ class LithuanianASR:
         self.use_mms_align = use_mms_align
         self.two_pass = should_use_two_pass(self.device, self.use_mms_align, two_pass)
         self.initial_prompt = initial_prompt.strip() if isinstance(initial_prompt, str) and initial_prompt.strip() else None
+        self._init_torch_dtype = torch_dtype
+        self._init_compute_type = compute_type
         self._prompt_ids_tensor: Optional[torch.Tensor] = None
         self._aligner: Optional[MMSWordAligner] = None
         self._fw_model = None
@@ -270,6 +360,24 @@ class LithuanianASR:
         else:
             self.effective_backend = self.backend
 
+        self._load_whisper()
+
+        if self.use_mms_align:
+            if self.two_pass:
+                print(
+                    "[ASR] Two-pass low-VRAM mode enabled "
+                    "(deferring MMS Forced Aligner until Pass 2)."
+                )
+            else:
+                print(f"[ASR] Initializing MMS Forced Aligner on {self.device}...")
+                self._aligner = MMSWordAligner(device=self.device)
+                print("[ASR] MMS Forced Aligner ready.")
+
+    def _load_whisper(self) -> None:
+        """
+        Loads Whisper ASR weights for the configured backend (faster-whisper or transformers).
+        Safe to call again after unload_whisper() when reusing a LithuanianASR instance across clips.
+        """
         if self.effective_backend == "faster-whisper":
             setup_cuda_dll_path()
             try:
@@ -280,6 +388,7 @@ class LithuanianASR:
                     "Install it via `uv add faster-whisper`."
                 ) from e
 
+            compute_type = getattr(self, "_init_compute_type", None)
             if compute_type is None:
                 if "float16" in self.model_id.lower() and "int8" not in self.model_id.lower():
                     self.compute_type = "float16" if self.device == "cuda" else "float32"
@@ -296,6 +405,7 @@ class LithuanianASR:
             )
             print("[ASR] faster-whisper model loaded.")
         else:
+            torch_dtype = getattr(self, "_init_torch_dtype", None)
             if torch_dtype is None:
                 self.torch_dtype = torch.float16 if self.device == "cuda" else torch.float32
             else:
@@ -303,11 +413,12 @@ class LithuanianASR:
 
             print(f"[ASR] Loading transformers model '{self.model_id}' on {self.device} ({self.torch_dtype})...")
 
-            self.processor = AutoProcessor.from_pretrained(
-                self.model_id,
-                language="lithuanian",
-                task="transcribe",
-            )
+            if self.processor is None:
+                self.processor = AutoProcessor.from_pretrained(
+                    self.model_id,
+                    language="lithuanian",
+                    task="transcribe",
+                )
             self.model = AutoModelForSpeechSeq2Seq.from_pretrained(
                 self.model_id,
                 torch_dtype=self.torch_dtype,
@@ -347,16 +458,13 @@ class LithuanianASR:
             )
             print("[ASR] Whisper model loaded.")
 
-        if self.use_mms_align:
-            if self.two_pass:
-                print(
-                    "[ASR] Two-pass low-VRAM mode enabled "
-                    "(deferring MMS Forced Aligner until Pass 2)."
-                )
-            else:
-                print(f"[ASR] Initializing MMS Forced Aligner on {self.device}...")
-                self._aligner = MMSWordAligner(device=self.device)
-                print("[ASR] MMS Forced Aligner ready.")
+    def _ensure_whisper_loaded(self) -> None:
+        if self.effective_backend == "faster-whisper":
+            if self._fw_model is None:
+                self._load_whisper()
+        else:
+            if self.pipe is None:
+                self._load_whisper()
 
     def unload_whisper(self) -> None:
         """
@@ -459,6 +567,8 @@ class LithuanianASR:
             effective_prompt = initial_prompt.strip() if isinstance(initial_prompt, str) and initial_prompt.strip() else None
 
         words: List[WordTimestamp] = []
+
+        self._ensure_whisper_loaded()
 
         if self.effective_backend == "faster-whisper":
             fw_kwargs = {

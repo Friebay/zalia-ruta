@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 
 from zalia_ruta.asr import setup_cuda_dll_path
+from zalia_ruta.subtitles import format_srt_timestamp
 setup_cuda_dll_path()
 
 from faster_whisper import WhisperModel
@@ -15,12 +16,9 @@ DRAFTS_DIR.mkdir(parents=True, exist_ok=True)
 MODEL_DIR = Path("models/paprika-whisper-lt-v3-ct2-int8_float16")
 MODEL_ID = str(MODEL_DIR) if MODEL_DIR.exists() else "RobertasTa/paprika-whisper-lt-v3-ct2-int8"
 
+
 def format_timestamp(seconds: float) -> str:
-    millis = int(round((seconds - int(seconds)) * 1000))
-    s = int(seconds)
-    m, s = divmod(s, 60)
-    h, m = divmod(m, 60)
-    return f"{h:02d}:{m:02d}:{s:02d},{millis:03d}"
+    return format_srt_timestamp(seconds)
 
 def main():
     print(f"Loading faster-whisper model: {MODEL_ID} on CUDA...")

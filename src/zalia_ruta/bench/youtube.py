@@ -34,7 +34,7 @@ def fetch_youtube_captions(
     ]
 
     try:
-        res = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
         expected_file = output_path.parent / f"tmp_{youtube_id}.lt-orig.json3"
         if expected_file.exists():
             if output_path.exists():

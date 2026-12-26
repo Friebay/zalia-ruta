@@ -22,7 +22,7 @@ from zalia_ruta.bench.score import (
 )
 from zalia_ruta.bench.srt_io import parse_srt, write_srt
 from zalia_ruta.bench.systems import BenchmarkRunner, KNOWN_MODELS, deserialize_words
-from zalia_ruta.bench.validate import validate_reference_file
+from zalia_ruta.bench.validate import is_draft_clip, validate_reference_file
 from zalia_ruta.bench.youtube import fetch_youtube_captions
 
 
@@ -93,7 +93,8 @@ def prepare(clip: Optional[str]):
 @click.option("--model", default=None, help="Run a specific model (e.g. whisper_small_lt, paprika, azuolas, turbo).")
 @click.option("--clip", default=None, help="Process only a specific clip ID.")
 @click.option("--force", is_flag=True, default=False, help="Overwrite cached hypotheses.")
-def run(system: Optional[str], model: Optional[str], clip: Optional[str], force: bool):
+@click.option("--include-drafts", is_flag=True, default=False, help="Include unreviewed draft clips (draft: true).")
+def run(system: Optional[str], model: Optional[str], clip: Optional[str], force: bool, include_drafts: bool):
     """Run ASR systems and cache word timestamps to benchmark/hyp/."""
     manifest = load_manifest()
     runner = BenchmarkRunner(BENCH_DIR)
@@ -102,7 +103,15 @@ def run(system: Optional[str], model: Optional[str], clip: Optional[str], force:
     selected_model = model or ("whisper_small_lt" if system and "whisper_small" in system else None)
 
     all_clips = manifest.get("clips", [])
-    clips = [c for c in all_clips if not clip or c["id"] == clip]
+    if clip:
+        clips = [c for c in all_clips if c["id"] == clip]
+    elif include_drafts:
+        clips = list(all_clips)
+    else:
+        clips = [c for c in all_clips if not is_draft_clip(c)]
+        skipped = len(all_clips) - len(clips)
+        if skipped:
+            click.echo(f"Skipping {skipped} draft clip(s) (pass --include-drafts or --clip <id> to include).")
     tag = system or selected_model or "paprika"
     pbar = tqdm(clips, desc=f"Benchmarking ({tag})", unit="clip")
 
@@ -231,7 +240,8 @@ def validate(clip: Optional[str]):
 @click.option("--clip", default=None, help="Score only a specific clip ID.")
 @click.option("--all-systems", is_flag=True, default=False, help="Include legacy/experimental baselines (paprika_raw, youtube_auto).")
 @click.option("--postprocess/--no-postprocess", default=True, show_default=True, help="Apply deterministic token post-processing over cached hypotheses.")
-def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_systems: bool, postprocess: bool):
+@click.option("--include-drafts", is_flag=True, default=False, help="Include unreviewed draft clips (draft: true) in scoring.")
+def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_systems: bool, postprocess: bool, include_drafts: bool):
     """Score systems against validated references and generate reports/results.md."""
     manifest = load_manifest()
     runner = BenchmarkRunner(BENCH_DIR)
@@ -271,12 +281,20 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
             systems = acoustic_systems + refined_systems + raw_systems + other_systems
         else:
             systems = acoustic_systems + refined_systems
+    all_manifest_clips = manifest.get("clips", [])
+    eval_clips = [
+        c for c in all_manifest_clips
+        if (clip and c["id"] == clip) or (not clip and (include_drafts or not is_draft_clip(c)))
+    ]
+    if not clip and not include_drafts:
+        skipped_drafts = len(all_manifest_clips) - len(eval_clips)
+        if skipped_drafts:
+            click.echo(f"Skipping {skipped_drafts} draft clip(s) (pass --include-drafts or --clip <id> to include).")
+
     results = []
 
-    for c in manifest.get("clips", []):
+    for c in eval_clips:
         cid = c["id"]
-        if clip and cid != clip:
-            continue
         ref_file = refs_dir / f"{cid}.srt"
         if not ref_file.exists():
             continue
@@ -305,7 +323,7 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
 
     # Compute aggregate macro averages per system
     clip_timing_audited = {
-        c["id"]: c.get("timing_audited", True) for c in manifest.get("clips", [])
+        c["id"]: c.get("timing_audited", True) for c in eval_clips
     }
 
     system_aggregates = {}
@@ -376,7 +394,7 @@ def score(system: Optional[str], model: Optional[str], clip: Optional[str], all_
     prof_results = {}
     for sys_id in systems:
         prof_results[sys_id] = compute_profanity_metrics_for_system(
-            manifest.get("clips", []),
+            eval_clips,
             BENCH_DIR,
             runner,
             sys_id,

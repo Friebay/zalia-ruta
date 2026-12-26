@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import List, Optional, Tuple
 
 from zalia_ruta.asr import WordTimestamp
-from zalia_ruta.profanity import ProfanityDetector, clean_token
+from zalia_ruta.profanity import ProfanityDetector
 from zalia_ruta.subtitles import generate_srt
 
 

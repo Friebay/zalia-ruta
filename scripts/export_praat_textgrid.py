@@ -33,6 +33,7 @@ import soundfile as sf
 
 from zalia_ruta.bench.srt_io import parse_srt
 from zalia_ruta.bench.systems import BenchmarkRunner
+from zalia_ruta.bench.validate import is_draft_clip
 
 DEFAULT_BENCH_DIR = Path("benchmark")
 DEFAULT_OUT_DIR = Path("praat_samples")
@@ -105,6 +106,8 @@ def select_stratified_batch(
 
     candidates: List[Dict[str, Any]] = []
     for c in clips:
+        if is_draft_clip(c):
+            continue
         if c.get("timing_audited", True) is not False:
             continue
         cid = c["id"]

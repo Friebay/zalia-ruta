@@ -239,3 +239,30 @@ def test_select_stratified_batch_balances_groups_and_skips_audited(tmp_path: Pat
     cats = [c["category"] for c in selected]
     assert cats.count("profanity") == 2
     assert cats.count("speech") == 2
+
+
+def test_draft_clips_skipped_by_praat_batch_and_hf_export(tmp_path: Path, monkeypatch):
+    bench_dir = tmp_path / "benchmark"
+    out_dir = tmp_path / "praat_samples"
+    out_dir.mkdir(parents=True)
+
+    clips = [
+        {"id": "real_01", "category": "speech", "timing_audited": False, "notes": "reviewed"},
+        {"id": "draft_01", "category": "speech", "timing_audited": False, "draft": True, "notes": "[DRAFT]"},
+    ]
+    for c in clips:
+        _write_wav(bench_dir / "audio" / f"{c['id']}.wav", duration_s=1.0)
+        _write_srt(bench_dir / "references" / f"{c['id']}.srt", [("00:00:00,100", "00:00:00,500", "labas")])
+    (bench_dir / "manifest.json").write_text(json.dumps({"clips": clips}), encoding="utf-8")
+
+    # Praat stratified selector must never pick draft clips
+    selected = export_tg_mod.select_stratified_batch(bench_dir=bench_dir, out_dir=out_dir, count=5)
+    assert [c["id"] for c in selected] == ["real_01"]
+
+    # Hugging Face exporter skips drafts by default and includes them with include_drafts=True
+    export_hf_mod = _load_script("export_hf_dataset")
+    monkeypatch.setattr(export_hf_mod, "BENCH_DIR", bench_dir)
+    default_recs = export_hf_mod.load_and_validate_records()
+    assert [r["id"] for r in default_recs] == ["real_01"]
+    all_recs = export_hf_mod.load_and_validate_records(include_drafts=True)
+    assert [r["id"] for r in all_recs] == ["real_01", "draft_01"]

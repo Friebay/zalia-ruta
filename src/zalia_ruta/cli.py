@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -23,6 +24,7 @@ from zalia_ruta.asr import LithuanianASR, WordTimestamp
 from zalia_ruta.audio_editor import apply_bleep_intervals
 from zalia_ruta.chunker import chunk_audio_file, load_chunks_from_segments_json
 from zalia_ruta.ffmpeg_utils import (
+    encode_audio_file,
     extract_audio_for_asr,
     extract_audio_lossless,
     probe_media,
@@ -146,9 +148,9 @@ def export_words_json(words: List[WordTimestamp], output_json_path: Path) -> Pat
 @click.option(
     "--backend",
     type=click.Choice(["transformers", "faster-whisper", "auto"], case_sensitive=False),
-    default="transformers",
+    default="auto",
     show_default=True,
-    help="ASR backend engine (transformers for highest accuracy 13.4% WER, or faster-whisper for 5x speed and low VRAM).",
+    help="ASR backend engine ('auto' defaults to faster-whisper CTranslate2 INT8_FP16 for 37x speed, ~2.1 GB VRAM, and 15.72% Macro WER; or 'transformers' for PyTorch FP16).",
 )
 @click.option(
     "--model",
@@ -167,7 +169,13 @@ def export_words_json(words: List[WordTimestamp], output_json_path: Path) -> Pat
     "--initial-prompt",
     type=str,
     default=None,
-    help="Custom initial prompt to prime Whisper decoder (defaults to built-in Lithuanian streamer vocabulary).",
+    help="Custom initial prompt to prime Whisper decoder (default: disabled to match zalia-bench).",
+)
+@click.option(
+    "--use-default-prompt",
+    is_flag=True,
+    default=False,
+    help="Prime Whisper decoder with built-in Lithuanian streamer/profanity prompt.",
 )
 @click.option(
     "--no-prompt",
@@ -221,6 +229,7 @@ def main(
     transcribe_only: bool,
     highlight_clips: Optional[int] = None,
     initial_prompt: Optional[str] = None,
+    use_default_prompt: bool = False,
     no_prompt: bool = False,
     transcript_path: Optional[Path] = None,
     export_json_path: Optional[Path] = None,
@@ -251,6 +260,30 @@ def main(
     else:
         output_path.parent.mkdir(parents=True, exist_ok=True)
     click.echo(f"Output: {output_path}")
+
+    # Fast-fail path & custom regex validation before probing media or loading GPU models
+    if input_path.resolve() == output_path.resolve():
+        click.secho("Error: Output path cannot be the same as input path.", fg="red", err=True)
+        sys.exit(1)
+
+    if not transcribe_only and output_path.suffix.lower() == ".srt":
+        click.secho(
+            "Error: Output path ends with '.srt' without '--transcribe-only'. "
+            "Pass '--transcribe-only' or choose a media output file.",
+            fg="red",
+            err=True,
+        )
+        sys.exit(1)
+
+    try:
+        detector = ProfanityDetector(
+            custom_words_file=custom_words,
+            pad_start_s=pad_start,
+            pad_end_s=pad_end,
+        )
+    except re.error as e:
+        click.secho(f"Error compiling regex in --custom-words: {e}", fg="red", err=True)
+        sys.exit(1)
 
     # Verify input has audio streams
     total_steps = 4 if transcribe_only else 6
@@ -313,9 +346,25 @@ def main(
             audio_16k, sr = sf.read(str(asr_wav), dtype="float32")
             if audio_16k.ndim > 1:
                 audio_16k = audio_16k.mean(axis=1)
-            aligner = MMSWordAligner(device=device)
-            aligned_words = aligner.align(audio_16k, transcript_words, sr=sr, time_offset=0.0)
+            aligner = None
+            try:
+                aligner = MMSWordAligner(device=device)
+                aligned_words = aligner.align(audio_16k, transcript_words, sr=sr, time_offset=0.0)
+            except Exception as e:
+                click.secho(f"Error aligning external transcript: {e}", fg="red", err=True)
+                sys.exit(1)
+            finally:
+                if aligner is not None and hasattr(aligner, "model"):
+                    aligner.model = None
+                try:
+                    import torch
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+                except Exception:
+                    pass
             words = refine_word_boundaries(audio_16k, aligned_words, sr=sr)
+            from zalia_ruta.postprocess import postprocess_words
+            words = postprocess_words(words)
             click.echo(f"  Aligned {len(words)} words total.")
         else:
             # Step 2: Audio Chunking (pre-computed segments JSON or default energy chunker)
@@ -334,7 +383,7 @@ def main(
             click.echo(f"\n[4/{total_steps}] Transcribing Lithuanian speech {align_desc} on {device or 'auto'}{backend_desc}...")
 
             if model_id is None:
-                if backend == "faster-whisper":
+                if backend.lower() in ("faster-whisper", "auto"):
                     local_ct2 = Path("models/paprika-whisper-lt-v3-ct2-int8_float16")
                     resolved_model = str(local_ct2) if local_ct2.exists() else "RobertasTa/paprika-whisper-lt-v3-ct2-int8"
                 else:
@@ -342,7 +391,7 @@ def main(
             else:
                 resolved_model = model_id
 
-            if device != "cpu" and backend == "transformers":
+            if device != "cpu" and backend.lower() == "transformers":
                 try:
                     import torch
                     if torch.cuda.is_available() and torch.cuda.get_device_properties(0).total_memory <= 4.5 * (1024 ** 3):
@@ -351,7 +400,14 @@ def main(
                     pass
 
             from zalia_ruta.asr import DEFAULT_INITIAL_PROMPT
-            asr_prompt = "" if no_prompt else (initial_prompt if initial_prompt is not None else DEFAULT_INITIAL_PROMPT)
+            if no_prompt:
+                asr_prompt = None
+            elif initial_prompt is not None:
+                asr_prompt = initial_prompt
+            elif use_default_prompt:
+                asr_prompt = DEFAULT_INITIAL_PROMPT
+            else:
+                asr_prompt = None
 
             asr = LithuanianASR(
                 model_id=resolved_model,
@@ -367,12 +423,6 @@ def main(
         if export_json_path is not None:
             export_words_json(words, export_json_path)
             click.echo(f"  Exported aligned word JSON to: {export_json_path}")
-
-        detector = ProfanityDetector(
-            custom_words_file=custom_words,
-            pad_start_s=pad_start,
-            pad_end_s=pad_end,
-        )
 
         if highlight_clips and highlight_clips > 0:
             click.echo(f"\n[Highlights] Finding Top {highlight_clips} pause-aligned profanity highlight windows...")
@@ -438,10 +488,10 @@ def main(
         if not intervals:
             click.secho("\n✨ No profanities detected! The audio is clean.", fg="green")
             click.echo("Creating output copy without modifications...")
-            if has_video:
+            if input_path.suffix.lower() == output_path.suffix.lower() or has_video:
                 shutil.copyfile(input_path, output_path)
             else:
-                shutil.copyfile(input_path, output_path)
+                encode_audio_file(master_wav, output_path)
             if export_srt:
                 generate_srt(words, profanity_detector=detector, output_srt_path=srt_path)
                 click.echo(f"Saved subtitles: {srt_path}")
@@ -482,7 +532,7 @@ def main(
         else:
             # Audio-only file
             click.echo("  Saving cleaned audio file...")
-            shutil.copyfile(clean_wav, output_path)
+            encode_audio_file(clean_wav, output_path)
 
         if not export_srt and srt_path.exists():
             srt_path.unlink()

@@ -16,6 +16,7 @@ from zalia_ruta.acoustic_refiner import refine_word_boundaries
 from zalia_ruta.bench.score import score_system
 from zalia_ruta.bench.srt_io import parse_srt
 from zalia_ruta.bench.systems import BenchmarkRunner
+from zalia_ruta.bench.validate import is_draft_clip
 
 
 BENCH_DIR = Path("benchmark")
@@ -39,6 +40,8 @@ def load_all_benchmark_data() -> List[ClipData]:
 
     data = []
     for c in manifest.get("clips", []):
+        if is_draft_clip(c) or c.get("timing_audited", True) is not True:
+            continue
         cid = c["id"]
         ref_file = refs_dir / f"{cid}.srt"
         wav_file = audio_dir / f"{cid}.wav"
@@ -135,8 +138,8 @@ def main():
     print(f"  End Med:          {np.mean(mms_end_meds):.2f} ms")
     print(f"  Pause Bleed:      {np.mean(mms_bleeds):.2f}%")
 
-    # Current defaults
-    curr = evaluate_params(dataset, energy_thresh=0.16, max_offset=0.060, max_onset=0.030, min_clearance=0.030)
+    # Current v2 defaults (matching src/zalia_ruta/acoustic_refiner.py)
+    curr = evaluate_params(dataset, energy_thresh=0.12, max_offset=0.045, max_onset=0.030, min_clearance=0.025)
     print("\n--- CURRENT (paprika_acoustic defaults) ---")
     print(f"  Accuracy (<=50ms): {curr['avg_acc']:.2f}%")
     print(f"  End Bias:         {curr['avg_bias']:+.2f} ms")

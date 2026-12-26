@@ -4,6 +4,14 @@ from typing import List, Optional
 from zalia_ruta.bench.srt_io import Cue, parse_srt
 
 
+def is_draft_clip(clip: dict) -> bool:
+    """Returns True if a manifest clip entry is marked as an unreviewed draft."""
+    if bool(clip.get("draft", False)):
+        return True
+    notes = str(clip.get("notes", "") or "")
+    return "[DRAFT" in notes.upper()
+
+
 def validate_cues(cues: List[Cue], max_duration: Optional[float] = None) -> List[str]:
     """
     Validates a list of word cues.

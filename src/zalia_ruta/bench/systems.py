@@ -8,7 +8,7 @@ import soundfile as sf
 import torch
 
 from zalia_ruta.acoustic_refiner import refine_word_boundaries
-from zalia_ruta.asr import LithuanianASR, WordTimestamp, acoustic_refine_words
+from zalia_ruta.asr import LithuanianASR, WordTimestamp
 from zalia_ruta.bench.mms_align import MMSAligner
 from zalia_ruta.bench.youtube import parse_youtube_json3
 

@@ -5,6 +5,7 @@
       "file": "original_videos/Sinkevičius apie nukritusį droną Pasvalio rajone_ tikėkimės, kad tai netaps įprasta.mp4",
       "youtube_id": "_bwhLk-Hxl0",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Short, clean speech, drone news commentary (48.2s)"
     },
     {
@@ -12,6 +13,7 @@
       "file": "original_videos/stubbas_AYzmpjtX-90.mp4",
       "youtube_id": "AYzmpjtX-90",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Alexander Stubb news short (11.3s)"
     },
     {
@@ -19,6 +21,7 @@
       "file": "original_videos/jav_kariai_EhGdOHHJHPw.mp4",
       "youtube_id": "EhGdOHHJHPw",
       "category": "speech",
+      "timing_audited": true,
       "notes": "JAV kariu rotacija Lietuvoje news short"
     },
     {
@@ -26,6 +29,7 @@
       "file": "original_videos/paramedikas_CPISslmJLBo.mp4",
       "youtube_id": "CPISslmJLBo",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Paramediko nuzudymo byla news short"
     },
     {
@@ -33,6 +37,7 @@
       "file": "original_videos/sinica_KPClYRxYBdc.mp4",
       "youtube_id": "KPClYRxYBdc",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Sinica apie ivykius prie Kauno mecetes news short"
     },
     {
@@ -40,6 +45,7 @@
       "file": "original_videos/Gečas： ūkiškam Sinkevičiui reikėtų daugiau kalbėti apie tikslus ir ateitį_DfsE7_GNqrc.mp4",
       "youtube_id": "DfsE7_GNqrc",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Mindaugas Gecas apie Sinkeviciu news short (39.1s, 76 words)"
     },
     {
@@ -47,6 +53,7 @@
       "file": "original_videos/PRITRŪKO TAIKLUMO🤣 #lturepublic #tubelis #zalgiris #gta5 #gtav_4NaxoovQnVM.mp4",
       "youtube_id": "4NaxoovQnVM",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Tubelis GTA5 / gaming short (19.4s)"
     },
     {
@@ -54,6 +61,7 @@
       "file": "original_videos/KOMENTARĄ PRAŠYČIAU😤#lturepublic #cs2 #lietuva #lietuviskai #tubelis_0MrfLsnNqR8.mp4",
       "youtube_id": "0MrfLsnNqR8",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Tubelis CS2 / gaming short (21.2s)"
     },
     {
@@ -61,6 +69,7 @@
       "file": "original_videos/＂Ten parašytos kvailystės＂ - Kaimo komiteto pozicija apie vyriausybės programą... 🤣_bo4S9ehYTtM.mp4",
       "youtube_id": "bo4S9ehYTtM",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Kaimo komiteto pozicija news short (21.8s)"
     },
     {
@@ -68,6 +77,7 @@
       "file": "original_videos/karalius_short_01_110s_141s.mp4",
       "youtube_id": "dSObkwfw2MA",
       "category": "reaction",
+      "timing_audited": true,
       "notes": "Karalius Reaguoja reaction short, heavy slang/profanities (31.7s, 79 words)"
     },
     {
@@ -75,42 +85,49 @@
       "file": "original_videos/karalius_short_04_1722s_1743s.mp4",
       "youtube_id": "dSObkwfw2MA",
       "category": "reaction",
+      "timing_audited": true,
       "notes": "Karalius Reaguoja reaction short (20.4s, 50 words)"
     },
     {
       "id": "karalius_10s_01",
       "file": "original_videos/karalius_10s_01.mp4",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Karalius fast speech, opinions on spending (9.3s)"
     },
     {
       "id": "karalius_10s_02",
       "file": "original_videos/karalius_10s_02.mp4",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Karalius commentary on Tapinas influence (10.3s)"
     },
     {
       "id": "karalius_10s_03",
       "file": "original_videos/karalius_10s_03.mp4",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Karalius US politics commentary (10.2s)"
     },
     {
       "id": "karalius_10s_04",
       "file": "original_videos/karalius_10s_04.mp4",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Karalius sparse deliberate speech (9.8s)"
     },
     {
       "id": "karalius_10s_05",
       "file": "original_videos/karalius_10s_05.mp4",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Karalius LFF and basketball clubs discussion (10.6s)"
     },
     {
       "id": "karalius_prof_01",
       "file": "original_videos/karalius_prof_01.mp4",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius political commentary, 'laižeką pisa' (6.0s)"
     },
     {
@@ -118,6 +135,7 @@
       "file": "original_videos/orlauskas_prof_02.mp4",
       "youtube_id": "nGMb_oEVGJk",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Orlauskas commentary, 'kad pistų protą' (3.18s, clean start in pause before 'Kaip')"
     },
     {
@@ -125,6 +143,7 @@
       "file": "original_videos/orlauskas_prof_03.mp4",
       "youtube_id": "nGMb_oEVGJk",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Orlauskas commentary, 'kaip prisipist ant valstybių' (5.00s, clean start before 'į')"
     },
     {
@@ -132,6 +151,7 @@
       "file": "original_videos/orlauskas_prof_04.mp4",
       "youtube_id": "nGMb_oEVGJk",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Orlauskas commentary, 'o iš esmės kurvės visi' (3.65s, clean start in pause before 'O')"
     },
     {
@@ -139,6 +159,7 @@
       "file": "original_videos/orlauskas_prof_05.mp4",
       "youtube_id": "nGMb_oEVGJk",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Orlauskas commentary, 'ne šitas ble kažkoks' (2.92s, clean start in pause before 'Tai')"
     },
     {
@@ -146,6 +167,7 @@
       "file": "original_videos/karalius_prof_02.mp4",
       "youtube_id": "B7Mygu8uiYM",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'Pas mus achujienai padėtis... achujiena' (2 profanities) (5.25s, words: \"pas mus achujenai padėtis migrantų žiauriai mažai ekonominė padėtis achujena migrantų žiauriai mažai tai jie\")"
     },
     {
@@ -153,6 +175,7 @@
       "file": "original_videos/karalius_prof_03.mp4",
       "youtube_id": "B7Mygu8uiYM",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'šiek tiek, nes jis piso protą... proto pisimas' (2 profanities) (5.65s, words: \"šiek tiek nes jis piso protą dėl visko bet o koks skirtumas dabar tas proto pėsimas\")"
     },
     {
@@ -160,6 +183,7 @@
       "file": "original_videos/karalius_prof_04.mp4",
       "youtube_id": "B7Mygu8uiYM",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'pastoviai eina ir sako ble trūksta darbo jėgos' (1 profanity) (4.50s, words: \"aišku pastoviai eina ir sako ble trūksta darbo jėgos mes galėtumėm gal ir plėstis ir aišku nu\")"
     },
     {
@@ -167,6 +191,7 @@
       "file": "original_videos/karalius_prof_05.mp4",
       "youtube_id": "B7Mygu8uiYM",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'gerai nepiskit proto jūs leistumėt žaginti' (1 profanity) (6.20s, words: \"smurtas prieš moteris gerai nepiskit proto jūs leistumėt žaginti ir puldinėti šimtą moterų jei\")"
     },
     {
@@ -174,6 +199,7 @@
       "file": "original_videos/karalius_prof_06.mp4",
       "youtube_id": "B7Mygu8uiYM",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'kad biškį labiau pasiekti tuos dalbajobus' (1 profanity) (7.90s, words: \"bet kad biškį labiau pasiekti tuos dalbajobus tai reik sakyti tokios kokią sinicą apibrėžia pavyzdžiui tikrai nėra\")"
     },
     {
@@ -181,6 +207,7 @@
       "file": "original_videos/karalius_silence_01.mp4",
       "youtube_id": "B7Mygu8uiYM",
       "category": "silence",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'OK... dominasi apie kitą esmę' (5.1s silence gap) (7.05s, words: \"okei okei dabar jis apie kitą esmę tyrimai\")"
     },
     {
@@ -188,6 +215,7 @@
       "file": "original_videos/karalius_silence_02.mp4",
       "youtube_id": "B7Mygu8uiYM",
       "category": "silence",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'ir tada... dvidešim antrais metais' (4.8s silence gap) (7.35s, words: \"ir tada dvi dvidešim antrais metais\")"
     },
     {
@@ -195,6 +223,7 @@
       "file": "original_videos/karalius_silence_03.mp4",
       "youtube_id": "B7Mygu8uiYM",
       "category": "silence",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'Labas, Emi... labas.' (4.8s silence gap) (6.90s, words: \"labas emi labas labas\")"
     },
     {
@@ -202,6 +231,7 @@
       "file": "original_videos/karalius_silence_04.mp4",
       "youtube_id": "B7Mygu8uiYM",
       "category": "silence",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'terminas yra... OK. Gerai.' (4.3s silence gap) (6.80s, words: \"terminas yra okei\")"
     },
     {
@@ -209,6 +239,7 @@
       "file": "original_videos/karalius_silence_05.mp4",
       "youtube_id": "B7Mygu8uiYM",
       "category": "silence",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'apie 6,5 tūkstančio... su 24' (4.1s silence gap) (7.75s, words: \"apie šeši kablelis penki tūkstančiai ar čia dvidešim trečius lygina su dvidešim ketvirtais\")"
     },
     {
@@ -216,6 +247,7 @@
       "file": "original_videos/vaziuok_nachuj.mp4",
       "youtube_id": "CT0GB0vd1RI",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Viral clip, 'vaziuok nachuj is cia' street argument (18.5s, heavy profanity)"
     },
     {
@@ -223,6 +255,7 @@
       "file": "original_videos/karalius_prof_07.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'What the fuck? Kodėl? Kas jum yra' (7.00s, ~240ms start / >1000ms end silence)"
     },
     {
@@ -230,6 +263,7 @@
       "file": "original_videos/karalius_prof_08.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius commentary, 'man net nereikia nieko sakyt... blet blet kaip užpisa' (7.05s, ~150ms start / ~200ms end silence)"
     },
     {
@@ -237,6 +271,7 @@
       "file": "original_videos/karalius_prof_09.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius reaction, 'žodžiu faking hel ten aš nežinau' (6.40s, ~310ms start / ~270ms end silence)"
     },
     {
@@ -244,6 +279,7 @@
       "file": "original_videos/karalius_prof_10.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius commentary, 'visiškai su šūdais tave maišys' (5.95s, ~190ms start / >1000ms end silence)"
     },
     {
@@ -251,6 +287,7 @@
       "file": "original_videos/karalius_prof_11.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "profanity",
+      "timing_audited": true,
       "notes": "Karalius rant, 'išrinks kokį debilą, kuris žadės' (6.75s, ~275ms start / ~310ms end silence)"
     },
     {
@@ -258,6 +295,7 @@
       "file": "original_videos/karalius_silence_06.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "silence",
+      "timing_audited": true,
       "notes": "Karalius sparse speech, 'galbūt būt' (2.8s leading silence, 3.7s trailing silence, 2 words, 7.50s)"
     },
     {
@@ -265,6 +303,7 @@
       "file": "original_videos/karalius_silence_07.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "silence",
+      "timing_audited": true,
       "notes": "Karalius long silence gap, '28ais bus Seimo rinkimai. Jo,' (6.3s leading silence, 5 words, 8.80s)"
     },
     {
@@ -272,6 +311,7 @@
       "file": "original_videos/karalius_silence_08.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "silence",
+      "timing_audited": true,
       "notes": "Karalius sparse speech, 'ne žinau' (4.4s trailing silence, 2 words, 5.10s)"
     },
     {
@@ -279,6 +319,7 @@
       "file": "original_videos/karalius_silence_09.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "silence",
+      "timing_audited": true,
       "notes": "Karalius sparse speech, 'šitie jauni žmonės, čia jum' (>1.3s leading/trailing silence, 5 words, 5.50s)"
     },
     {
@@ -286,6 +327,7 @@
       "file": "original_videos/karalius_silence_10.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "silence",
+      "timing_audited": true,
       "notes": "Karalius question with dead silence, 'Pala, kur mes tą žiūrėjom?' (3.6s trailing silence, 5 words, 5.50s)"
     },
     {
@@ -293,6 +335,7 @@
       "file": "original_videos/karalius_broken_01.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Karalius broken ASR, 'vapšė pizda mums, actually vapšė pizda' (ASR: 'akščia vabščia pizda')"
     },
     {
@@ -300,6 +343,7 @@
       "file": "original_videos/karalius_broken_02.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Karalius broken ASR, 'visiškai viskas, nu fuck this, sakau' (ASR: 'na fak dis')"
     },
     {
@@ -307,6 +351,7 @@
       "file": "original_videos/karalius_broken_05.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Karalius broken ASR, 'tiesiog nu už debiles nelaikyt... visuomenėj nežinau' (ASR: 'debilės nelaikytai gies')"
     },
     {
@@ -314,6 +359,7 @@
       "file": "original_videos/karalius_broken_07.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Karalius broken ASR, 'žodžiu fucking hell ten aš nežinau' (ASR: 'žodžiu faking hel')"
     },
     {
@@ -321,6 +367,7 @@
       "file": "original_videos/karalius_broken_08.mp4",
       "youtube_id": "7og_55op5Kg",
       "category": "speech",
+      "timing_audited": true,
       "notes": "Karalius broken ASR, 'nes čia nu actually ragai būtų bet socdemam pochui ir' (ASR: 'akšli ragai būtų bet susidavom')"
     },
     {
@@ -1555,6 +1602,7 @@
       "youtube_id": "CxI2xg90QXI",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] NaujienuPortalas female speaker Skaiva, rare verb forms (neskaiciuodavau, neciupinedavau, pasispaudziant)"
     },
     {
@@ -1563,45 +1611,51 @@
       "youtube_id": "rd78Tt8EMso",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] NaujienuPortalas bullying/tech (programelemis, ismaniaisiais, diskutuotumem, sviesmeciais)"
     },
     {
       "id": "pod_m5vk_01",
       "file": "original_videos/pod_m5vk_01.mp4",
+      "youtube_id": "_m5VKfbmBdI",
       "category": "profanity",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 55w)",
-      "youtube_id": "_m5VKfbmBdI"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 55w)"
     },
     {
       "id": "pod_m5vk_02",
       "file": "original_videos/pod_m5vk_02.mp4",
+      "youtube_id": "_m5VKfbmBdI",
       "category": "profanity",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 63w)",
-      "youtube_id": "_m5VKfbmBdI"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 63w)"
     },
     {
       "id": "pod_m5vk_03",
       "file": "original_videos/pod_m5vk_03.mp4",
+      "youtube_id": "_m5VKfbmBdI",
       "category": "profanity",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 52w)",
-      "youtube_id": "_m5VKfbmBdI"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 52w)"
     },
     {
       "id": "pod_m5vk_04",
       "file": "original_videos/pod_m5vk_04.mp4",
+      "youtube_id": "_m5VKfbmBdI",
       "category": "profanity",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 63w)",
-      "youtube_id": "_m5VKfbmBdI"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] podcast clip (20.0s, 63w)"
     },
     {
       "id": "tt_aimazing97_01",
       "file": "original_videos/tt_aimazing97_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (18.3s, 34w)"
     },
     {
@@ -1609,6 +1663,7 @@
       "file": "original_videos/tt_automobsupirkimas_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (44.0s, 95w)"
     },
     {
@@ -1616,6 +1671,7 @@
       "file": "original_videos/tt_brahamas_01.mp4",
       "category": "profanity",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (27.0s, 58w)"
     },
     {
@@ -1623,6 +1679,7 @@
       "file": "original_videos/tt_brahamas_02.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (63.0s, 135w)"
     },
     {
@@ -1630,6 +1687,7 @@
       "file": "original_videos/tt_brahamas_03.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (37.9s, 89w)"
     },
     {
@@ -1637,6 +1695,7 @@
       "file": "original_videos/tt_brahamas_04.mp4",
       "category": "profanity",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (10.6s, 24w)"
     },
     {
@@ -1644,6 +1703,7 @@
       "file": "original_videos/tt_danas_stasiunas_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (12.6s, 23w)"
     },
     {
@@ -1651,6 +1711,7 @@
       "file": "original_videos/tt_forumcinemas_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (20.6s, 50w)"
     },
     {
@@ -1658,6 +1719,7 @@
       "file": "original_videos/tt_ginas_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (15.1s, 26w)"
     },
     {
@@ -1665,6 +1727,7 @@
       "file": "original_videos/tt_ginas_02.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (15.3s, 33w)"
     },
     {
@@ -1672,6 +1735,7 @@
       "file": "original_videos/tt_lietuvalt_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (5.2s, 9w)"
     },
     {
@@ -1679,6 +1743,7 @@
       "file": "original_videos/tt_lietuvoslegendos_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (19.1s, 18w)"
     },
     {
@@ -1686,6 +1751,7 @@
       "file": "original_videos/tt_lietuvoslegendos_02.mp4",
       "category": "profanity",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (25.7s, 57w)"
     },
     {
@@ -1693,6 +1759,7 @@
       "file": "original_videos/tt_mindaugaslaskovas_01.mp4",
       "category": "profanity",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (60.0s, 115w)"
     },
     {
@@ -1700,6 +1767,7 @@
       "file": "original_videos/tt_murzius_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (13.0s, 23w)"
     },
     {
@@ -1707,6 +1775,7 @@
       "file": "original_videos/tt_namukurejas_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (27.4s, 77w)"
     },
     {
@@ -1714,6 +1783,7 @@
       "file": "original_videos/tt_perliukai_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (36.8s, 59w)"
     },
     {
@@ -1721,6 +1791,7 @@
       "file": "original_videos/tt_radijasbegalvos_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (5.0s, 8w)"
     },
     {
@@ -1728,6 +1799,7 @@
       "file": "original_videos/tt_songokuno_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (13.7s, 25w)"
     },
     {
@@ -1735,6 +1807,7 @@
       "file": "original_videos/tt_spinta_spintele_01.mp4",
       "category": "profanity",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (17.8s, 52w)"
     },
     {
@@ -1742,6 +1815,7 @@
       "file": "original_videos/tt_the138_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (12.1s, 6w)"
     },
     {
@@ -1749,63 +1823,71 @@
       "file": "original_videos/tt_vilniauspaukstynas_01.mp4",
       "category": "speech",
       "timing_audited": false,
+      "draft": true,
       "notes": "[DRAFT - needs human review] tiktok clip (41.2s, 101w)"
     },
     {
       "id": "yt_short_2bWRBFKDov4",
       "file": "original_videos/yt_short_2bWRBFKDov4.mp4",
+      "youtube_id": "2bWRBFKDov4",
       "category": "speech",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] yt_short clip (30.1s, 74w)",
-      "youtube_id": "2bWRBFKDov4"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] yt_short clip (30.1s, 74w)"
     },
     {
       "id": "yt_short_9L613rjWUCk",
       "file": "original_videos/yt_short_9L613rjWUCk.mp4",
+      "youtube_id": "9L613rjWUCk",
       "category": "speech",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] yt_short clip (41.3s, 93w)",
-      "youtube_id": "9L613rjWUCk"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] yt_short clip (41.3s, 93w)"
     },
     {
       "id": "yt_short_FKfnsxY9wgk",
       "file": "original_videos/yt_short_FKfnsxY9wgk.mp4",
+      "youtube_id": "FKfnsxY9wgk",
       "category": "speech",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] yt_short clip (30.8s, 54w)",
-      "youtube_id": "FKfnsxY9wgk"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] yt_short clip (30.8s, 54w)"
     },
     {
       "id": "yt_short_nGT_mTQYVM0",
       "file": "original_videos/yt_short_nGT_mTQYVM0.mp4",
+      "youtube_id": "nGT_mTQYVM0",
       "category": "speech",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] yt_short clip (32.0s, 90w)",
-      "youtube_id": "nGT_mTQYVM0"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] yt_short clip (32.0s, 90w)"
     },
     {
       "id": "yt_short_O3r_wHzHG4c",
       "file": "original_videos/yt_short_O3r_wHzHG4c.mp4",
+      "youtube_id": "O3r_wHzHG4c",
       "category": "speech",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] yt_short clip (18.4s, 25w)",
-      "youtube_id": "O3r_wHzHG4c"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] yt_short clip (18.4s, 25w)"
     },
     {
       "id": "yt_short_oI3jJs5qqg",
       "file": "original_videos/yt_short_oI3jJs5qqg.mp4",
+      "youtube_id": "oI3jJs5qqg",
       "category": "speech",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] yt_short clip (42.7s, 88w)",
-      "youtube_id": "oI3jJs5qqg"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] yt_short clip (42.7s, 88w)"
     },
     {
       "id": "yt_short_PdOTKbmY4xE",
       "file": "original_videos/yt_short_PdOTKbmY4xE.mp4",
+      "youtube_id": "PdOTKbmY4xE",
       "category": "speech",
       "timing_audited": false,
-      "notes": "[DRAFT - needs human review] yt_short clip (53.1s, 90w)",
-      "youtube_id": "PdOTKbmY4xE"
+      "draft": true,
+      "notes": "[DRAFT - needs human review] yt_short clip (53.1s, 90w)"
     }
   ]
 }

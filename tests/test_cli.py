@@ -337,5 +337,174 @@ def test_cli_two_pass_flag_wiring(tmp_path, monkeypatch):
     assert seen_two_pass == [None, True, False]
 
 
+def test_cli_defaults_backend_auto_and_prompt_none(tmp_path, monkeypatch):
+    import numpy as np
+    import soundfile as sf
+    from zalia_ruta.asr import DEFAULT_INITIAL_PROMPT, WordTimestamp
+
+    input_video = tmp_path / "clip.mp4"
+    input_video.write_bytes(b"dummy")
+
+    monkeypatch.setattr(
+        "zalia_ruta.cli.probe_media",
+        lambda p: {"streams": [{"codec_type": "audio"}]},
+    )
+    monkeypatch.setattr(
+        "zalia_ruta.cli.extract_audio_for_asr",
+        lambda inp, out: sf.write(str(out), np.zeros(16000, dtype=np.float32), 16000),
+    )
+    monkeypatch.setattr("zalia_ruta.cli.chunk_audio_file", lambda p: ([], 16000))
+
+    init_calls = []
+
+    class _FakeASR:
+        def __init__(self, **kwargs):
+            init_calls.append(kwargs)
+
+        def transcribe_chunks(self, chunks, sr=16000, checkpoint_path=None):
+            return [WordTimestamp(word="labas", start=0.1, end=0.5, score=0.9)]
+
+    monkeypatch.setattr("zalia_ruta.cli.LithuanianASR", _FakeASR)
+
+    runner = CliRunner()
+    res_default = runner.invoke(
+        main,
+        ["-i", str(input_video), "-o", str(tmp_path / "out1.srt"), "--transcribe-only"],
+    )
+    assert res_default.exit_code == 0, res_default.output
+    assert init_calls[0]["backend"] == "auto"
+    assert "ct2" in init_calls[0]["model_id"].lower()
+    assert init_calls[0]["initial_prompt"] is None
+
+    res_prompt = runner.invoke(
+        main,
+        ["-i", str(input_video), "-o", str(tmp_path / "out2.srt"), "--transcribe-only", "--use-default-prompt"],
+    )
+    assert res_prompt.exit_code == 0, res_prompt.output
+    assert init_calls[1]["initial_prompt"] == DEFAULT_INITIAL_PROMPT
+
+
+def test_cli_fast_fail_validation_before_asr(tmp_path, monkeypatch):
+    from unittest.mock import MagicMock
+
+    input_video = tmp_path / "clip.mp4"
+    input_video.write_bytes(b"dummy")
+    bad_words = tmp_path / "bad_words.txt"
+    bad_words.write_text("[unclosed_regex\n", encoding="utf-8")
+
+    mock_probe = MagicMock()
+    mock_asr = MagicMock()
+    monkeypatch.setattr("zalia_ruta.cli.probe_media", mock_probe)
+    monkeypatch.setattr("zalia_ruta.cli.LithuanianASR", mock_asr)
+
+    runner = CliRunner()
+
+    # 1. Self-overwrite guard
+    res_same = runner.invoke(main, ["-i", str(input_video), "-o", str(input_video)])
+    assert res_same.exit_code != 0
+    assert "cannot be the same" in res_same.output
+
+    # 2. .srt output without --transcribe-only
+    res_srt = runner.invoke(main, ["-i", str(input_video), "-o", str(tmp_path / "out.srt")])
+    assert res_srt.exit_code != 0
+    assert "--transcribe-only" in res_srt.output
+
+    # 3. Invalid regex in --custom-words fails fast
+    res_rx = runner.invoke(
+        main,
+        ["-i", str(input_video), "-o", str(tmp_path / "out.mp4"), "--custom-words", str(bad_words)],
+    )
+    assert res_rx.exit_code != 0
+    assert "regex" in res_rx.output.lower()
+
+    mock_probe.assert_not_called()
+    mock_asr.assert_not_called()
+
+
+def test_cli_audio_only_mp3_uses_encode_audio_file(tmp_path, monkeypatch):
+    from unittest.mock import MagicMock
+    import numpy as np
+    import soundfile as sf
+    from zalia_ruta.asr import WordTimestamp
+
+    input_mp3 = tmp_path / "song.mp3"
+    input_mp3.write_bytes(b"ID3dummy")
+    out_mp3 = tmp_path / "song_bleeped.mp3"
+
+    monkeypatch.setattr(
+        "zalia_ruta.cli.probe_media",
+        lambda p: {"streams": [{"codec_type": "audio"}]},
+    )
+
+    def _fake_extract(inp, out):
+        sf.write(str(out), np.zeros(16000, dtype=np.float32), 16000)
+
+    monkeypatch.setattr("zalia_ruta.cli.extract_audio_for_asr", _fake_extract)
+    monkeypatch.setattr("zalia_ruta.cli.extract_audio_lossless", _fake_extract)
+    monkeypatch.setattr("zalia_ruta.cli.chunk_audio_file", lambda p: ([], 16000))
+    monkeypatch.setattr("zalia_ruta.cli.apply_bleep_intervals", lambda **kwargs: None)
+
+    mock_encode = MagicMock()
+    monkeypatch.setattr("zalia_ruta.cli.encode_audio_file", mock_encode)
+
+    mock_asr = MagicMock()
+    mock_asr.transcribe_chunks.return_value = [
+        WordTimestamp(word="kurva", start=0.2, end=0.6, score=0.9),
+    ]
+    monkeypatch.setattr("zalia_ruta.cli.LithuanianASR", lambda **kwargs: mock_asr)
+
+    runner = CliRunner()
+    res = runner.invoke(main, ["-i", str(input_mp3), "-o", str(out_mp3)])
+    assert res.exit_code == 0, res.output
+    mock_encode.assert_called_once()
+    assert mock_encode.call_args[0][1] == out_mp3
+
+
+def test_cli_external_transcript_alignment_failure_exits_nonzero(tmp_path, monkeypatch):
+    import numpy as np
+    import soundfile as sf
+
+    input_video = tmp_path / "clip.mp4"
+    input_video.write_bytes(b"dummy")
+    transcript_file = tmp_path / "clip.txt"
+    transcript_file.write_text("labas rytas", encoding="utf-8")
+    out_srt = tmp_path / "clip.srt"
+    out_json = tmp_path / "clip.json"
+
+    monkeypatch.setattr(
+        "zalia_ruta.cli.probe_media",
+        lambda p: {"streams": [{"codec_type": "audio"}]},
+    )
+    monkeypatch.setattr(
+        "zalia_ruta.cli.extract_audio_for_asr",
+        lambda inp, out: sf.write(str(out), np.zeros(16000, dtype=np.float32), 16000),
+    )
+
+    class _FailingAligner:
+        def __init__(self, device=None):
+            self.model = object()
+
+        def align(self, audio, words, sr=16000, time_offset=0.0):
+            raise RuntimeError("MMS forced alignment failed: CUDA out of memory")
+
+    monkeypatch.setattr("zalia_ruta.asr.MMSWordAligner", _FailingAligner)
+
+    runner = CliRunner()
+    res = runner.invoke(
+        main,
+        [
+            "-i", str(input_video),
+            "--transcript", str(transcript_file),
+            "-o", str(out_srt),
+            "--export-json", str(out_json),
+            "--transcribe-only",
+        ],
+    )
+    assert res.exit_code != 0
+    assert "Error aligning external transcript" in res.output
+    assert not out_srt.exists()
+    assert not out_json.exists()
+
+
 
 

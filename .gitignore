@@ -202,6 +202,7 @@ models/
 .trim_backups/
 incoming_clips/
 incoming_podcasts/
+incoming_tiktoks/
 trim_plan.json
 test_video.mp4
 phase2_transcripts/

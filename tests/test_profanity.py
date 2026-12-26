@@ -195,3 +195,17 @@ def test_profanity_pis_tightening_and_sud_diacritics():
     ]:
         assert detector.is_profanity(profane_word), f"False negative on profane word: {profane_word}"
 
+
+def test_find_intervals_sorts_unsorted_words():
+    detector = ProfanityDetector(pad_start_s=0.05, pad_end_s=0.05, merge_gap_s=0.10)
+
+    unsorted_words = [
+        WordTimestamp("blet", 1.5, 1.9),
+        WordTimestamp("sveiki", 0.0, 0.5),
+        WordTimestamp("suka", 1.0, 1.4),
+    ]
+    intervals = detector.find_intervals(unsorted_words)
+    assert len(intervals) == 1
+    assert intervals[0].start_sec == 0.95
+    assert intervals[0].end_sec == 1.95
+

@@ -31,7 +31,7 @@ uv run zalia-ruta -i "<input_path>" --transcript "<transcript.txt>" --transcribe
 - Skips Whisper ASR and aligns the external text directly via Phase 5 **MMS_FA** + **Acoustic Refiner v2**.
 
 ### Recommended Acceleration: High-Speed CTranslate2 / INT8 Backend
-For all local GPUs (especially <=4GB VRAM cards such as GTX 1650) and long-VOD processing:
+`--backend auto` (the CLI default) now automatically selects `faster-whisper` CT2 INT8_FP16 for the default model and runs with `initial_prompt=None` (matching `zalia-bench`; use `--use-default-prompt` or `--initial-prompt` to opt in). You can still pass it explicitly for all local GPUs (especially <=4GB VRAM cards such as GTX 1650) and long-VOD processing:
 
 ```powershell
 uv run zalia-ruta -i "<input_path>" --backend faster-whisper
@@ -136,7 +136,7 @@ uv run zalia-bench score --all-systems
 # 5. Importing Audited Praat TextGrids
 When human adjustments are saved to `praat_samples/<clip_id>_adjusted.TextGrid`:
 ```powershell
-uv run python scripts/import_praat_textgrid.py --clip <clip_id> --tier Acoustic_Refined
+uv run python scripts/import_praat_textgrid.py --clip <clip_id> --tier Acoustic_Refined --mark-audited
 ```
 
 - **Manifest:** [benchmark/manifest.json](benchmark/manifest.json) lists all active test clips.
