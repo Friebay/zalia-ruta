@@ -121,6 +121,11 @@ def export_words_json(words: List[WordTimestamp], output_json_path: Path) -> Pat
     help="Use MMS forced alignment for word boundary precision (replaces raw Whisper timestamps).",
 )
 @click.option(
+    "--two-pass/--no-two-pass",
+    default=None,
+    help="Run Whisper ASR (Pass 1) and MMS alignment (Pass 2) sequentially to reduce peak VRAM. Auto-enabled on <=6 GB VRAM GPUs when --mms-align is active.",
+)
+@click.option(
     "--export-srt/--no-export-srt",
     default=True,
     show_default=True,
@@ -210,6 +215,7 @@ def main(
     backend: str,
     model_id: Optional[str],
     mms_align: bool,
+    two_pass: Optional[bool],
     export_srt: bool,
     keep_temp: bool,
     transcribe_only: bool,
@@ -353,6 +359,7 @@ def main(
                 use_mms_align=mms_align,
                 backend=backend,
                 initial_prompt=asr_prompt,
+                two_pass=two_pass,
             )
             words = asr.transcribe_chunks(chunks, sr=sr, checkpoint_path=checkpoint_path)
             click.echo(f"  Transcribed {len(words)} words total.")

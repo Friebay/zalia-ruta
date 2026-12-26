@@ -296,4 +296,46 @@ def test_cli_segments_json_and_checkpoint_wiring(tmp_path, monkeypatch):
     assert captured["checkpoint_path"] == ckpt_path
 
 
+def test_cli_two_pass_flag_wiring(tmp_path, monkeypatch):
+    import numpy as np
+    import soundfile as sf
+    from zalia_ruta.asr import WordTimestamp
+
+    input_video = tmp_path / "vod.mp4"
+    input_video.write_bytes(b"dummy")
+
+    monkeypatch.setattr(
+        "zalia_ruta.cli.probe_media",
+        lambda p: {"streams": [{"codec_type": "audio"}]},
+    )
+
+    def _fake_extract(inp, out):
+        sf.write(str(out), np.zeros(16000, dtype=np.float32), 16000)
+
+    monkeypatch.setattr("zalia_ruta.cli.extract_audio_for_asr", _fake_extract)
+    monkeypatch.setattr("zalia_ruta.cli.chunk_audio_file", lambda p: ([], 16000))
+
+    seen_two_pass = []
+
+    class _FakeASR:
+        def __init__(self, **kwargs):
+            seen_two_pass.append(kwargs.get("two_pass"))
+
+        def transcribe_chunks(self, chunks, sr=16000, checkpoint_path=None):
+            return [WordTimestamp(word="labas", start=0.1, end=0.5, score=0.9)]
+
+    monkeypatch.setattr("zalia_ruta.cli.LithuanianASR", _FakeASR)
+
+    runner = CliRunner()
+    for extra_args in ([], ["--two-pass"], ["--no-two-pass"]):
+        res = runner.invoke(
+            main,
+            ["-i", str(input_video), "-o", str(tmp_path / "vod.srt"), "--transcribe-only", *extra_args],
+        )
+        assert res.exit_code == 0, res.output
+
+    assert seen_two_pass == [None, True, False]
+
+
+
 

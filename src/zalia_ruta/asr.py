@@ -1,3 +1,4 @@
+import gc
 import json
 import logging
 import os
@@ -6,7 +7,7 @@ import sys
 import warnings
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Optional, Union
+from typing import Dict, List, Optional, Set, Tuple, Union
 import numpy as np
 import torch
 import torchaudio
@@ -195,6 +196,31 @@ DEFAULT_INITIAL_PROMPT = (
     "Actually, fuck this, mind fucked, I guess."
 )
 
+# GPUs with <= 6 GiB VRAM automatically use two-pass inference when MMS alignment is enabled
+LOW_VRAM_TWO_PASS_THRESHOLD_BYTES = 6 * (1024 ** 3)
+
+
+def should_use_two_pass(
+    device: str,
+    use_mms_align: bool,
+    two_pass: Optional[bool] = None,
+) -> bool:
+    """
+    Determines whether to run two-pass inference (Pass 1: Whisper ASR -> unload,
+    Pass 2: MMSWordAligner -> unload) so Whisper and MMS_FA are never co-resident in VRAM.
+    """
+    if not use_mms_align:
+        return False
+    if two_pass is not None:
+        return bool(two_pass)
+    if device == "cuda" and torch.cuda.is_available():
+        try:
+            total_mem = torch.cuda.get_device_properties(0).total_memory
+            return total_mem <= LOW_VRAM_TWO_PASS_THRESHOLD_BYTES
+        except Exception:
+            return False
+    return False
+
 
 class LithuanianASR:
     """
@@ -213,6 +239,7 @@ class LithuanianASR:
         backend: str = "auto",
         compute_type: Optional[str] = None,
         initial_prompt: Optional[str] = DEFAULT_INITIAL_PROMPT,
+        two_pass: Optional[bool] = None,
     ):
         self.model_id = str(model_id)
         if device is None:
@@ -222,9 +249,14 @@ class LithuanianASR:
 
         self.backend = backend
         self.use_mms_align = use_mms_align
+        self.two_pass = should_use_two_pass(self.device, self.use_mms_align, two_pass)
         self.initial_prompt = initial_prompt.strip() if isinstance(initial_prompt, str) and initial_prompt.strip() else None
         self._prompt_ids_tensor: Optional[torch.Tensor] = None
         self._aligner: Optional[MMSWordAligner] = None
+        self._fw_model = None
+        self.model = None
+        self.pipe = None
+        self.processor = None
 
         # Resolve effective backend
         model_path = Path(self.model_id)
@@ -316,9 +348,55 @@ class LithuanianASR:
             print("[ASR] Whisper model loaded.")
 
         if self.use_mms_align:
-            print(f"[ASR] Initializing MMS Forced Aligner on {self.device}...")
-            self._aligner = MMSWordAligner(device=self.device)
-            print("[ASR] MMS Forced Aligner ready.")
+            if self.two_pass:
+                print(
+                    "[ASR] Two-pass low-VRAM mode enabled "
+                    "(deferring MMS Forced Aligner until Pass 2)."
+                )
+            else:
+                print(f"[ASR] Initializing MMS Forced Aligner on {self.device}...")
+                self._aligner = MMSWordAligner(device=self.device)
+                print("[ASR] MMS Forced Aligner ready.")
+
+    def unload_whisper(self) -> None:
+        """
+        Unloads Whisper ASR model weights (faster-whisper or transformers) and
+        releases GPU VRAM before Pass 2 MMS alignment.
+        """
+        fw_model = getattr(self, "_fw_model", None)
+        if fw_model is not None:
+            inner = getattr(fw_model, "model", None)
+            if inner is not None and hasattr(inner, "unload_model"):
+                try:
+                    inner.unload_model()
+                except Exception:
+                    pass
+            self._fw_model = None
+
+        if getattr(self, "pipe", None) is not None:
+            self.pipe = None
+        if getattr(self, "model", None) is not None:
+            self.model = None
+        if getattr(self, "_prompt_ids_tensor", None) is not None:
+            self._prompt_ids_tensor = None
+
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+    def unload_aligner(self) -> None:
+        """
+        Unloads the MMSWordAligner model and releases GPU VRAM.
+        """
+        aligner = getattr(self, "_aligner", None)
+        if aligner is not None:
+            if hasattr(aligner, "model"):
+                aligner.model = None
+            self._aligner = None
+
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
     def align_words(
         self,
@@ -364,10 +442,12 @@ class LithuanianASR:
         sr: int = 16000,
         time_offset: float = 0.0,
         initial_prompt: Optional[Union[str, object]] = _SENTINEL,
+        apply_mms_align: Optional[bool] = None,
     ) -> List[WordTimestamp]:
         """
         Transcribes a single audio chunk and returns word timestamps with global time offset added.
-        If use_mms_align is True, precision forced alignment is applied to the chunk.
+        If use_mms_align is True (and apply_mms_align is not False), precision forced alignment
+        is applied to the chunk.
         """
         if audio.dtype != np.float32:
             audio = audio.astype(np.float32)
@@ -472,7 +552,8 @@ class LithuanianASR:
                 )
 
         # Align timestamps using MMS Forced Alignment if enabled
-        if self.use_mms_align and words:
+        effective_mms_align = self.use_mms_align if apply_mms_align is None else apply_mms_align
+        if effective_mms_align and words:
             words = self.align_words(
                 audio=audio,
                 words=words,
@@ -484,171 +565,382 @@ class LithuanianASR:
 
         return postprocess_words(words)
 
+    @staticmethod
+    def _load_checkpoint(
+        ckpt_file: Path,
+        chunks: List[AudioChunk],
+    ) -> Tuple[Dict[int, List[WordTimestamp]], Set[int]]:
+        """
+        Loads per-chunk JSONL checkpoint entries, validating schema and chunk boundaries.
+        Returns (completed_words_by_chunk, aligned_chunk_indices).
+
+        Legacy entries without an 'aligned' key are treated as aligned=True for full
+        backward compatibility with single-pass checkpoints.
+        """
+        completed: Dict[int, List[WordTimestamp]] = {}
+        aligned_chunks: Set[int] = set()
+
+        if ckpt_file.exists():
+            for line_no, raw_line in enumerate(ckpt_file.read_text(encoding="utf-8").splitlines(), start=1):
+                line = raw_line.strip()
+                if not line:
+                    continue
+                try:
+                    entry = json.loads(line)
+                except json.JSONDecodeError as exc:
+                    raise ValueError(
+                        f"Malformed JSON in checkpoint {ckpt_file} at line {line_no}: {exc}"
+                    ) from exc
+
+                if not isinstance(entry, dict) or not {"chunk_idx", "start_sec", "end_sec", "words"}.issubset(entry):
+                    raise ValueError(
+                        f"Invalid checkpoint entry in {ckpt_file} at line {line_no}: missing required keys."
+                    )
+
+                c_idx = entry["chunk_idx"]
+                if not isinstance(c_idx, int) or isinstance(c_idx, bool) or c_idx < 0 or c_idx >= len(chunks):
+                    raise ValueError(
+                        f"Checkpoint chunk_idx {c_idx} in {ckpt_file} is out of range for {len(chunks)} chunk(s)."
+                    )
+
+                expected_chunk = chunks[c_idx]
+                ckpt_start = float(entry["start_sec"])
+                ckpt_end = float(entry["end_sec"])
+                if (
+                    abs(ckpt_start - float(expected_chunk.start_sec)) > 0.05
+                    or abs(ckpt_end - float(expected_chunk.end_sec)) > 0.05
+                ):
+                    raise ValueError(
+                        f"Checkpoint mismatch at chunk {c_idx}: checkpoint has "
+                        f"[{ckpt_start:.3f}s, {ckpt_end:.3f}s] but current audio chunk has "
+                        f"[{expected_chunk.start_sec:.3f}s, {expected_chunk.end_sec:.3f}s]."
+                    )
+
+                completed[c_idx] = [
+                    WordTimestamp(
+                        word=str(w["word"]),
+                        start=float(w["start"]),
+                        end=float(w["end"]),
+                        score=float(w["score"]) if w.get("score") is not None else None,
+                    )
+                    for w in entry["words"]
+                ]
+                if bool(entry.get("aligned", True)):
+                    aligned_chunks.add(c_idx)
+                else:
+                    aligned_chunks.discard(c_idx)
+        else:
+            ckpt_file.parent.mkdir(parents=True, exist_ok=True)
+
+        return completed, aligned_chunks
+
+    @staticmethod
+    def _write_checkpoint_record(
+        ckpt_handle,
+        chunk_idx: int,
+        chunk: AudioChunk,
+        chunk_words: List[WordTimestamp],
+        aligned: Optional[bool] = None,
+    ) -> None:
+        record = {
+            "chunk_idx": chunk_idx,
+            "start_sec": round(float(chunk.start_sec), 3),
+            "end_sec": round(float(chunk.end_sec), 3),
+            "words": [
+                {
+                    "word": w.word,
+                    "start": round(float(w.start), 3),
+                    "end": round(float(w.end), 3),
+                    "score": round(float(w.score), 3) if w.score is not None else None,
+                }
+                for w in chunk_words
+            ],
+        }
+        if aligned is not None:
+            record["aligned"] = bool(aligned)
+        ckpt_handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        ckpt_handle.flush()
+
+    def _run_chunk_with_loop_recovery(
+        self,
+        chunk_idx: int,
+        chunk: AudioChunk,
+        sr: int,
+        initial_prompt: Optional[Union[str, object]],
+        logger: logging.Logger,
+        apply_mms_align: Optional[bool] = None,
+    ) -> List[WordTimestamp]:
+        call_kwargs = {
+            "sr": sr,
+            "time_offset": chunk.start_sec,
+            "initial_prompt": initial_prompt,
+        }
+        retry_kwargs = {
+            "sr": sr,
+            "time_offset": chunk.start_sec,
+            "initial_prompt": "",
+        }
+        if apply_mms_align is not None:
+            call_kwargs["apply_mms_align"] = apply_mms_align
+            retry_kwargs["apply_mms_align"] = apply_mms_align
+
+        chunk_words = self.transcribe_chunk(chunk.audio, **call_kwargs)
+
+        loop_info = detect_repetition_loop(chunk_words)
+        if loop_info["is_loop"]:
+            warn_msg = (
+                f"[ASR] Warning: Repetition loop detected in chunk {chunk_idx} "
+                f"[{chunk.start_sec:.2f}s, {chunk.end_sec:.2f}s] ({loop_info['reason']}). "
+                f"Retrying once without initial prompt..."
+            )
+            logger.warning(warn_msg)
+            print(warn_msg)
+
+            retry_words = self.transcribe_chunk(chunk.audio, **retry_kwargs)
+            retry_loop = detect_repetition_loop(retry_words)
+            if retry_loop["is_loop"]:
+                drop_msg = (
+                    f"[ASR] Warning: Retry still triggered repetition loop in chunk {chunk_idx} "
+                    f"[{chunk.start_sec:.2f}s, {chunk.end_sec:.2f}s] ({retry_loop['reason']}). "
+                    f"Skipping hallucinated chunk words."
+                )
+                logger.warning(drop_msg)
+                print(drop_msg)
+                chunk_words = []
+            else:
+                chunk_words = retry_words
+
+        return chunk_words
+
     def transcribe_chunks(
         self,
         chunks: List[AudioChunk],
         sr: int = 16000,
         initial_prompt: Optional[Union[str, object]] = _SENTINEL,
         checkpoint_path: Optional[Path] = None,
+        two_pass: Optional[bool] = None,
     ) -> List[WordTimestamp]:
         """
         Transcribes a sequence of pause-aligned chunks and reconciles them into
         a single contiguous global word timeline with a live tqdm progress bar.
 
         Supports per-chunk JSONL checkpointing (resume on restart), automatic
-        repetition-loop detection/recovery, and periodic CUDA cache cleanup.
+        repetition-loop detection/recovery, periodic CUDA cache cleanup, and
+        two-pass low-VRAM GPU inference (Pass 1: Whisper ASR -> unload ->
+        Pass 2: MMSWordAligner + acoustic refinement -> unload).
         """
         logger = logging.getLogger(__name__)
-        completed: Dict[int, List[WordTimestamp]] = {}
         ckpt_file: Optional[Path] = Path(checkpoint_path) if checkpoint_path is not None else None
+        completed: Dict[int, List[WordTimestamp]] = {}
+        aligned_chunks: Set[int] = set()
 
         if ckpt_file is not None:
-            if ckpt_file.exists():
-                for line_no, raw_line in enumerate(ckpt_file.read_text(encoding="utf-8").splitlines(), start=1):
-                    line = raw_line.strip()
-                    if not line:
-                        continue
-                    try:
-                        entry = json.loads(line)
-                    except json.JSONDecodeError as exc:
-                        raise ValueError(
-                            f"Malformed JSON in checkpoint {ckpt_file} at line {line_no}: {exc}"
-                        ) from exc
+            completed, aligned_chunks = self._load_checkpoint(ckpt_file, chunks)
 
-                    if not isinstance(entry, dict) or not {"chunk_idx", "start_sec", "end_sec", "words"}.issubset(entry):
-                        raise ValueError(
-                            f"Invalid checkpoint entry in {ckpt_file} at line {line_no}: missing required keys."
-                        )
-
-                    c_idx = entry["chunk_idx"]
-                    if not isinstance(c_idx, int) or isinstance(c_idx, bool) or c_idx < 0 or c_idx >= len(chunks):
-                        raise ValueError(
-                            f"Checkpoint chunk_idx {c_idx} in {ckpt_file} is out of range for {len(chunks)} chunk(s)."
-                        )
-
-                    expected_chunk = chunks[c_idx]
-                    ckpt_start = float(entry["start_sec"])
-                    ckpt_end = float(entry["end_sec"])
-                    if (
-                        abs(ckpt_start - float(expected_chunk.start_sec)) > 0.05
-                        or abs(ckpt_end - float(expected_chunk.end_sec)) > 0.05
-                    ):
-                        raise ValueError(
-                            f"Checkpoint mismatch at chunk {c_idx}: checkpoint has "
-                            f"[{ckpt_start:.3f}s, {ckpt_end:.3f}s] but current audio chunk has "
-                            f"[{expected_chunk.start_sec:.3f}s, {expected_chunk.end_sec:.3f}s]."
-                        )
-
-                    completed[c_idx] = [
-                        WordTimestamp(
-                            word=str(w["word"]),
-                            start=float(w["start"]),
-                            end=float(w["end"]),
-                            score=float(w["score"]) if w.get("score") is not None else None,
-                        )
-                        for w in entry["words"]
-                    ]
-            else:
-                ckpt_file.parent.mkdir(parents=True, exist_ok=True)
+        effective_use_mms = bool(getattr(self, "use_mms_align", False))
+        if two_pass is None:
+            use_two_pass = bool(getattr(self, "two_pass", False)) and effective_use_mms
+        else:
+            use_two_pass = bool(two_pass) and effective_use_mms
 
         total = len(chunks)
-        total_words_so_far = sum(len(wlist) for wlist in completed.values())
-        processed_chunks = 0
+        from zalia_ruta.postprocess import postprocess_words
 
-        ckpt_handle = open(ckpt_file, "a", encoding="utf-8") if ckpt_file is not None else None
-        try:
-            with tqdm(
-                total=total,
-                desc="[ASR] Transcribing",
-                unit="chunk",
-                dynamic_ncols=True,
-                file=sys.stdout,
-            ) as pbar:
-                for chunk_idx, chunk in enumerate(chunks):
-                    if chunk_idx in completed:
+        if not use_two_pass:
+            total_words_so_far = sum(len(wlist) for wlist in completed.values())
+            processed_chunks = 0
+
+            ckpt_handle = open(ckpt_file, "a", encoding="utf-8") if ckpt_file is not None else None
+            try:
+                with tqdm(
+                    total=total,
+                    desc="[ASR] Transcribing",
+                    unit="chunk",
+                    dynamic_ncols=True,
+                    file=sys.stdout,
+                ) as pbar:
+                    for chunk_idx, chunk in enumerate(chunks):
+                        if chunk_idx in completed:
+                            pbar.set_postfix({
+                                "time": f"{chunk.start_sec:.1f}s-{chunk.end_sec:.1f}s",
+                                "words": total_words_so_far,
+                                "status": "cached",
+                            })
+                            pbar.update(1)
+                            continue
+
                         pbar.set_postfix({
                             "time": f"{chunk.start_sec:.1f}s-{chunk.end_sec:.1f}s",
                             "words": total_words_so_far,
-                            "status": "cached",
                         })
-                        pbar.update(1)
-                        continue
-
-                    pbar.set_postfix({
-                        "time": f"{chunk.start_sec:.1f}s-{chunk.end_sec:.1f}s",
-                        "words": total_words_so_far,
-                    })
-                    chunk_words = self.transcribe_chunk(
-                        chunk.audio,
-                        sr=sr,
-                        time_offset=chunk.start_sec,
-                        initial_prompt=initial_prompt,
-                    )
-
-                    loop_info = detect_repetition_loop(chunk_words)
-                    if loop_info["is_loop"]:
-                        warn_msg = (
-                            f"[ASR] Warning: Repetition loop detected in chunk {chunk_idx} "
-                            f"[{chunk.start_sec:.2f}s, {chunk.end_sec:.2f}s] ({loop_info['reason']}). "
-                            f"Retrying once without initial prompt..."
+                        chunk_words = self._run_chunk_with_loop_recovery(
+                            chunk_idx=chunk_idx,
+                            chunk=chunk,
+                            sr=sr,
+                            initial_prompt=initial_prompt,
+                            logger=logger,
                         )
-                        logger.warning(warn_msg)
-                        print(warn_msg)
 
-                        retry_words = self.transcribe_chunk(
-                            chunk.audio,
+                        completed[chunk_idx] = chunk_words
+                        total_words_so_far += len(chunk_words)
+
+                        if ckpt_handle is not None:
+                            self._write_checkpoint_record(ckpt_handle, chunk_idx, chunk, chunk_words)
+
+                        processed_chunks += 1
+                        if processed_chunks % 25 == 0 and torch.cuda.is_available():
+                            torch.cuda.empty_cache()
+
+                        pbar.update(1)
+            finally:
+                if ckpt_handle is not None:
+                    ckpt_handle.close()
+
+            all_words: List[WordTimestamp] = []
+            for idx in range(total):
+                all_words.extend(completed.get(idx, []))
+
+            return postprocess_words(all_words)
+
+        # --- Two-Pass Low-VRAM Inference ---
+        # Pass 1: Run Whisper ASR across all un-transcribed chunks (without MMS alignment)
+        total_words_so_far = sum(len(wlist) for wlist in completed.values())
+        processed_chunks = 0
+        pending_asr = [idx for idx in range(total) if idx not in completed]
+
+        if pending_asr:
+            ckpt_handle = open(ckpt_file, "a", encoding="utf-8") if ckpt_file is not None else None
+            try:
+                with tqdm(
+                    total=total,
+                    desc="[ASR] Pass 1/2 Whisper",
+                    unit="chunk",
+                    dynamic_ncols=True,
+                    file=sys.stdout,
+                ) as pbar:
+                    for chunk_idx, chunk in enumerate(chunks):
+                        if chunk_idx in completed:
+                            pbar.set_postfix({
+                                "time": f"{chunk.start_sec:.1f}s-{chunk.end_sec:.1f}s",
+                                "words": total_words_so_far,
+                                "status": "cached",
+                            })
+                            pbar.update(1)
+                            continue
+
+                        pbar.set_postfix({
+                            "time": f"{chunk.start_sec:.1f}s-{chunk.end_sec:.1f}s",
+                            "words": total_words_so_far,
+                        })
+                        chunk_words = self._run_chunk_with_loop_recovery(
+                            chunk_idx=chunk_idx,
+                            chunk=chunk,
+                            sr=sr,
+                            initial_prompt=initial_prompt,
+                            logger=logger,
+                            apply_mms_align=False,
+                        )
+
+                        completed[chunk_idx] = chunk_words
+                        is_empty = len(chunk_words) == 0
+                        if is_empty:
+                            aligned_chunks.add(chunk_idx)
+                        total_words_so_far += len(chunk_words)
+
+                        if ckpt_handle is not None:
+                            self._write_checkpoint_record(
+                                ckpt_handle,
+                                chunk_idx,
+                                chunk,
+                                chunk_words,
+                                aligned=is_empty,
+                            )
+
+                        processed_chunks += 1
+                        if processed_chunks % 25 == 0 and torch.cuda.is_available():
+                            torch.cuda.empty_cache()
+
+                        pbar.update(1)
+            finally:
+                if ckpt_handle is not None:
+                    ckpt_handle.close()
+
+        # Unload Whisper before loading MMSWordAligner so both are never co-resident
+        print("[ASR] Pass 1 complete. Unloading Whisper and releasing VRAM...")
+        self.unload_whisper()
+
+        # Mark any empty chunks as trivially aligned
+        for idx in range(total):
+            if not completed.get(idx):
+                aligned_chunks.add(idx)
+
+        pending_align = [idx for idx in range(total) if idx not in aligned_chunks]
+
+        # Pass 2: Load MMSWordAligner once, align + acoustically refine all pending chunks, then unload
+        if pending_align:
+            if getattr(self, "_aligner", None) is None:
+                print(f"[ASR] Pass 2/2: Loading MMS Forced Aligner on {self.device}...")
+                self._aligner = MMSWordAligner(device=self.device)
+                print("[ASR] MMS Forced Aligner ready.")
+
+            ckpt_handle = open(ckpt_file, "a", encoding="utf-8") if ckpt_file is not None else None
+            try:
+                with tqdm(
+                    total=total,
+                    desc="[ASR] Pass 2/2 MMS Align",
+                    unit="chunk",
+                    dynamic_ncols=True,
+                    file=sys.stdout,
+                ) as pbar:
+                    for chunk_idx, chunk in enumerate(chunks):
+                        if chunk_idx in aligned_chunks:
+                            pbar.set_postfix({
+                                "time": f"{chunk.start_sec:.1f}s-{chunk.end_sec:.1f}s",
+                                "status": "cached",
+                            })
+                            pbar.update(1)
+                            continue
+
+                        pbar.set_postfix({
+                            "time": f"{chunk.start_sec:.1f}s-{chunk.end_sec:.1f}s",
+                            "words": len(completed[chunk_idx]),
+                        })
+                        aligned_words = self.align_words(
+                            audio=chunk.audio,
+                            words=completed[chunk_idx],
                             sr=sr,
                             time_offset=chunk.start_sec,
-                            initial_prompt="",
                         )
-                        retry_loop = detect_repetition_loop(retry_words)
-                        if retry_loop["is_loop"]:
-                            drop_msg = (
-                                f"[ASR] Warning: Retry still triggered repetition loop in chunk {chunk_idx} "
-                                f"[{chunk.start_sec:.2f}s, {chunk.end_sec:.2f}s] ({retry_loop['reason']}). "
-                                f"Skipping hallucinated chunk words."
+                        aligned_words = postprocess_words(aligned_words)
+                        completed[chunk_idx] = aligned_words
+                        aligned_chunks.add(chunk_idx)
+
+                        if ckpt_handle is not None:
+                            self._write_checkpoint_record(
+                                ckpt_handle,
+                                chunk_idx,
+                                chunk,
+                                aligned_words,
+                                aligned=True,
                             )
-                            logger.warning(drop_msg)
-                            print(drop_msg)
-                            chunk_words = []
-                        else:
-                            chunk_words = retry_words
 
-                    completed[chunk_idx] = chunk_words
-                    total_words_so_far += len(chunk_words)
+                        # Flush PyTorch caching allocator after each variable-length chunk in Pass 2
+                        # to prevent multi-size activation block fragmentation on <=6 GB GPUs.
+                        if torch.cuda.is_available():
+                            torch.cuda.empty_cache()
 
-                    if ckpt_handle is not None:
-                        record = {
-                            "chunk_idx": chunk_idx,
-                            "start_sec": round(float(chunk.start_sec), 3),
-                            "end_sec": round(float(chunk.end_sec), 3),
-                            "words": [
-                                {
-                                    "word": w.word,
-                                    "start": round(float(w.start), 3),
-                                    "end": round(float(w.end), 3),
-                                    "score": round(float(w.score), 3) if w.score is not None else None,
-                                }
-                                for w in chunk_words
-                            ],
-                        }
-                        ckpt_handle.write(json.dumps(record, ensure_ascii=False) + "\n")
-                        ckpt_handle.flush()
+                        pbar.update(1)
+            finally:
+                if ckpt_handle is not None:
+                    ckpt_handle.close()
+                print("[ASR] Pass 2 complete. Unloading MMS Forced Aligner and releasing VRAM...")
+                self.unload_aligner()
+        elif getattr(self, "_aligner", None) is not None:
+            self.unload_aligner()
 
-                    processed_chunks += 1
-                    if processed_chunks % 25 == 0 and torch.cuda.is_available():
-                        torch.cuda.empty_cache()
-
-                    pbar.update(1)
-        finally:
-            if ckpt_handle is not None:
-                ckpt_handle.close()
-
-        all_words: List[WordTimestamp] = []
+        all_words = []
         for idx in range(total):
             all_words.extend(completed.get(idx, []))
-
-        from zalia_ruta.postprocess import postprocess_words
 
         return postprocess_words(all_words)
 
